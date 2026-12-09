@@ -505,3 +505,12 @@ a { color: var(--blue); }
 .btn-primary, a.btn-primary { color: #fff; }
 .on-blue a.btn-primary, .on-blue .btn-primary { color: var(--blue-deep); }
 .status { font-size: 0.8125rem; }
+
+/* ---------- affiliations ---------- */
+.affil { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s6); list-style: none; margin: 0 0 var(--s6); padding: var(--s3) var(--s5); background: #fff; border-radius: var(--r-md); color: var(--ink); width: fit-content; max-width: 100%; }
+.affil li { display: flex; align-items: center; gap: var(--s3); font-size: 0.875rem; line-height: 1.25; font-weight: 600; color: var(--ink); }
+.affil img { display: block; height: 40px; width: auto; flex: none; }
+.affil .affil-usc img { height: 34px; }
+.affil-hero { margin-top: var(--s2); }
+@media (max-width: 520px) { .affil { gap: var(--s3) var(--s5); padding: var(--s3) var(--s4); } .affil img { height: 34px; } .affil .affil-usc img { height: 28px; } }
+@media print { .affil { padding: 0; } }

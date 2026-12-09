@@ -1,156 +1,610 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Three worked Decision-Process Cards: DPO, PPO-RLHF, and GRPO."><title>Decision-Process Cards · Worked examples</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet"><style>
-:root{--paper:#F3EFE3;--card:#FBF9F3;--ink:#211F1A;--muted:#6B6656;--rule:#C9BD9C;--accent:#A23B2E}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--accent)}
-button{font-family:'IBM Plex Mono',monospace;font-size:.74rem;cursor:pointer;padding:.5rem .85rem;border:1px solid var(--ink);color:var(--ink);background:transparent;border-radius:2px}
-button:hover{background:var(--ink);color:var(--paper)}
-button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.shell{max-width:760px;margin:auto;padding:4.5rem 1.5rem 5rem}
-header{margin-bottom:2.2rem}
-.kicker{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.02em;color:var(--accent);margin:0 0 .9rem}
-h1{font-size:2.1rem;line-height:1.28;font-weight:700;margin:0 0 1.1rem;max-width:22ch}
-.lead{font-size:1.02rem;color:var(--muted);max-width:65ch;margin:0 0 .9rem}
-.meta-line{font-size:.88rem;color:var(--muted);margin:0}
-hr{border:none;border-top:1px solid var(--rule);margin:2.2rem 0}
-.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
-.stepnum{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--accent);display:block;margin-bottom:.4rem}
-.guide b{font-size:.97rem;display:block;margin-bottom:.3rem;font-weight:600}
-.guide p{font-size:.9rem;color:var(--muted);margin:0}
-.note{font-size:.9rem;color:var(--muted);max-width:70ch;margin:0}
-.backlink{font-size:.85rem;margin:0 0 1.8rem}
-.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem;margin:1.6rem 0 1.2rem}
-.filters{display:flex;gap:.5rem;flex-wrap:wrap}
-.filters a{font-family:'IBM Plex Mono',monospace;font-size:.74rem;padding:.5rem .85rem;border:1px solid var(--ink);color:var(--ink);text-decoration:none;border-radius:2px;display:inline-block}
-.filters a:hover{background:var(--ink);color:var(--paper)}
-.status{color:var(--muted);font-size:.85rem;margin:0 0 1.6rem}
-.cards{display:flex;flex-direction:column}
-.card{border-top:1px solid var(--rule);padding:1.9rem 0;scroll-margin-top:20px}
-.cardhead{margin-bottom:1rem}
-.num{font:italic 1.2rem 'Source Serif 4',Georgia,serif;color:var(--rule);margin-right:.6rem}
-.titleline{display:flex;align-items:baseline}
-h2{font-size:1.4rem;font-weight:700;margin:0;letter-spacing:-.01em;display:inline}
-.full{color:var(--muted);font-size:.86rem;margin:.25rem 0 0}
-.intro{font-size:.92rem;margin:.6rem 0 0;max-width:60ch}
-.fields{display:grid;grid-template-columns:1fr;margin:1.1rem 0 0;padding:0;border-top:1px solid var(--rule)}
-.field{display:grid;grid-template-columns:190px 1fr;gap:1.2rem;padding:.6rem 0;border-bottom:1px solid var(--rule)}
-dt{font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--accent);padding-top:.05rem}
-dd{margin:0;font-size:.9rem;line-height:1.5}
-.ceiling{margin-top:1rem;font-size:.92rem;max-width:65ch}
-.ceiling b{color:var(--accent);font-weight:600}
-.compare{overflow:auto;border:1px solid var(--rule);border-radius:3px;margin:1rem 0}
-table{border-collapse:collapse;width:100%;min-width:760px;font-size:.82rem}
-caption{text-align:left;padding:1.1rem 1.2rem;font-size:1rem;font-weight:600}
-th,td{padding:.8rem .95rem;vertical-align:top;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);text-align:left}
-thead th{background:var(--ink);color:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:.7rem;font-weight:600}
-tbody th{min-width:170px;background:var(--card);font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--muted);font-weight:600}
-footer{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--rule);font-size:.8rem;color:var(--muted)}
-footer a{display:inline-block;margin-top:.5rem}
-[hidden]{display:none!important}
-@media(max-width:800px){.guide{grid-template-columns:1fr;gap:1.2rem}.field{grid-template-columns:1fr;gap:.2rem}}
-@media(max-width:520px){.shell{padding:3rem 1.2rem 3.5rem}h1{font-size:1.65rem}}
-@media print{@page{size:A4;margin:13mm}body{background:#fff;font-size:11px}.shell{padding:0;max-width:none}.guide,.toolbar,.status,.meta-line{display:none}.card{break-before:page}.card:first-child{break-before:auto}.compare{overflow:visible}table{min-width:0;font-size:8px}}
-</style></head><body><div class="shell">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked examples: claims before and after a Decision-Process Card</title>
+<meta name="description" content="PPO-RLHF, DPO, GRPO, DeepSeek-R1, DAPO, Agent Lightning and Reflexion: what each paper claimed, shown in excerpts from the paper, and what the same result supports once a Decision-Process Card is attached.">
+<meta property="og:title" content="Worked examples: claims before and after a Decision-Process Card">
+<meta property="og:description" content="Seven well-known results, each shown as the paper stated it and as a Decision-Process Card would report it.">
+<meta property="og:type" content="article">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* ---------- title band ---------- */
+  .ex-band { padding-block: var(--s7) var(--s6); }
+  .ex-band .tagline { margin: 0; font-weight: 500; }
+  .ex-intro-strip { padding-block: var(--s6) 0; }
+  .ex-intro-strip .lede { max-width: 66ch; margin: 0 0 var(--s3); color: var(--ink); }
+  .ex-band h1 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); max-width: 18ch; margin-bottom: var(--s5); }
+  .ex-band .lede { max-width: 62ch; margin-bottom: var(--s4); }
+  .ex-fineprint { max-width: 70ch; font-size: 0.95rem; color: var(--ink-2); margin: 0; }
+  .ex-key { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: var(--s5) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .ex-key li { padding: var(--s4) var(--s5) 0 0; font-size: 0.95rem; line-height: 1.45; color: var(--ink-2); }
+  .ex-key li + li { padding-left: var(--s5); border-left: 1px solid var(--line); }
+  .ex-key strong { display: flex; align-items: center; gap: var(--s2); color: var(--ink); font-weight: 600; margin-bottom: var(--s1); }
+  .ex-key .mark { width: 12px; height: 12px; flex: none; }
+  .ex-key .mark.reported { background: var(--ok); }
+  .ex-key .mark.filled { background: var(--fill); }
+  .ex-key .mark.reported { border-radius: 50%; }
+  .ex-key .mark.filled { transform: rotate(45deg); width: 10px; height: 10px; }
+  .ex-key .mark.missing { background: transparent; border: 2.5px solid var(--miss); border-radius: 50%; }
+  .ex-key .mark.ceiling { background: var(--amber); height: 5px; width: 22px; border-radius: 2px; }
 
-<p class="backlink"><a href="index.html">&larr; Back to paper overview</a></p>
+  /* ---------- picker ---------- */
+  .ex-controls { position: sticky; top: var(--nav-h); z-index: 40; background: rgba(244,246,251,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .ex-controls .wrap { display: flex; align-items: center; gap: var(--s4); padding-block: var(--s3); }
+  .ex-tabs { display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; padding: 3px; margin: -3px; }
+  .ex-tabs::-webkit-scrollbar { display: none; }
+  .ex-tab { font: inherit; text-align: left; line-height: 1.2; padding: 8px 14px; min-height: 46px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; flex: none; transition: background-color .15s var(--ease-out), border-color .15s var(--ease-out); }
+  .ex-tab span { display: block; font-weight: 600; font-size: 0.95rem; }
+  .ex-tab small { display: block; font-size: 0.8rem; color: var(--ink-2); margin-top: 1px; }
+  @media (hover: hover) and (pointer: fine) { .ex-tab:hover { border-color: var(--accent); background: var(--accent-tint); } }
+  .ex-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .ex-tab[aria-selected="true"] small { color: #D5DBFF; }
+  .ex-modes { display: flex; gap: var(--s2); flex: none; }
 
-<header>
-<p class="kicker">Decision Process Cards — Examples</p>
-<h1>Three claims, three decision processes</h1>
-<p class="lead">DPO, PPO-RLHF, and GRPO are all described as "RL." Filled out as Decision-Process Cards, they turn out to license different conclusions.</p>
-<p class="meta-line">Three worked examples, nine DPC fields each.</p>
-</header>
+  /* ---------- card ---------- */
+  .ex-cards { padding-block: var(--s7) var(--s9); }
+  .ex-card:not([hidden]) ~ .ex-card:not([hidden]) { margin-top: var(--s9); padding-top: var(--s8); border-top: 1px solid var(--line); }
+  .ex-card:focus { outline: none; }
 
-<section class="guide" aria-label="How to read a card">
-<div><span class="stepnum">01</span><b>Specify the process</b><p>Each field names one part of the decision process, not a quality score.</p></div>
-<div><span class="stepnum">02</span><b>Read the ceiling</b><p>The last line states the strongest claim the fields actually support.</p></div>
-<div><span class="stepnum">03</span><b>Compare across methods</b><p>The same field, filled differently, is why "RL" means different things.</p></div>
-</section>
+  .ex-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s7); align-items: end; margin-bottom: var(--s7); }
+  .ex-method { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.98; }
+  .ex-meta { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin: var(--s3) 0 0; color: var(--ink-2); font-size: 0.98rem; }
+  .ex-meta a { font-family: var(--font-mono); font-size: 0.9rem; }
+  .ex-tags { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0 0 var(--s3); }
+  .ex-summary { margin: 0; max-width: 60ch; }
 
-<hr>
-<!-- <p class="note">These are condensed illustrations of Table 12 (DPO), and Table 6 / Table 9 / Section 4 (PPO-RLHF, GRPO) from the manuscript — not the full appendix wording.</p> -->
+  /* the claim, loose and bounded */
+  .ex-claim { max-width: 920px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sheet); }
+  .ex-claim-main { padding: var(--s6) var(--s6) var(--s6); min-width: 0; }
+  .ex-label { font-size: 0.9rem; font-weight: 600; color: var(--ink-2); margin: 0 0 var(--s2); }
+  .ex-loose { font-family: var(--font-display); font-size: clamp(1.3rem, 2.2vw, 1.75rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; color: var(--ink-2); margin: 0; }
+  .ex-loose s { text-decoration-color: var(--miss); text-decoration-thickness: 2.5px; }
+  .ex-ceiling-rule { position: relative; height: 6px; background: var(--amber); margin: var(--s5) calc(-1 * var(--s6)); }
+  .ex-ceiling-rule span { position: absolute; right: var(--s6); top: 50%; transform: translateY(-50%); background: var(--amber); color: var(--ink); font-size: 0.82rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .ex-bounded { font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.15rem); font-weight: 700; line-height: 1.16; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+  .ex-claim-side { background: var(--amber-tint); padding: var(--s6); border-left: 1px solid var(--line); min-width: 0; }
+  .ex-claim-side h3 { font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; letter-spacing: 0; color: #6A4A00; margin: 0 0 var(--s2); }
+  .ex-claim-side h3 + p { margin: 0 0 var(--s5); font-weight: 500; line-height: 1.45; }
+  .ex-blocked { list-style: none; margin: 0; padding: 0; }
+  .ex-blocked { columns: 2; column-gap: var(--s6); }
+  .ex-blocked li { position: relative; padding: 3px 0 3px 24px; line-height: 1.4; font-size: 0.98rem; color: var(--miss); break-inside: avoid; }
+  .ex-label-miss { margin-top: var(--s4); }
+  .ex-ceiling-rule { margin-top: var(--s5); }
+  .ex-blocked li::before { content: ""; position: absolute; left: 2px; top: 1.05em; width: 13px; height: 2.5px; background: var(--miss); border-radius: 2px; }
 
-<div class="toolbar">
-<div class="filters"><a href="#dpo">DPO</a><a href="#ppo">PPO-RLHF</a><a href="#grpo">GRPO</a></div>
-<div class="filters"><button type="button" id="view" aria-pressed="false">Compare all three</button><button type="button" id="print">Print / Save PDF</button></div>
-</div>
-<!-- <p id="status" class="status" role="status" aria-live="polite">Showing 3 methods, all nine fields visible</p> -->
+  /* steps */
+  .ex-step { margin-top: var(--s8); }
+  .ex-step-head { display: flex; align-items: baseline; gap: var(--s3); margin-bottom: var(--s2); }
+  .ex-step-n { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: inline-grid; place-items: center; flex: none; transform: translateY(-2px); }
+  .ex-step h3 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); }
+  .ex-step-lede { color: var(--ink-2); max-width: 66ch; margin: 0 0 var(--s5) calc(30px + var(--s3)); }
 
-<div id="cards" class="cards">
+  /* paper excerpts */
+  .ex-paper { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: var(--s7); align-items: start; }
+  .ex-shots { display: grid; gap: var(--s6); min-width: 0; }
+  .ex-shot { margin: 0; }
+  .ex-shot-frame { display: block; width: 100%; padding: 0; border: 1px solid var(--line); background: #fff; border-radius: 4px; box-shadow: 0 1px 0 rgba(13,19,38,.05), 0 14px 30px -18px rgba(13,19,38,.4); cursor: zoom-in; overflow: hidden; transition: box-shadow .2s var(--ease-out), transform .2s var(--ease-out); }
+  .ex-shot-frame img { display: block; width: 100%; height: auto; }
+  @media (hover: hover) and (pointer: fine) { .ex-shot-frame:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(13,19,38,.05), 0 22px 40px -20px rgba(13,19,38,.5); } }
+  .ex-shot figcaption { margin-top: var(--s3); font-size: 0.92rem; color: var(--ink-2); line-height: 1.45; }
+  .ex-shot figcaption b { color: var(--ink); font-weight: 600; }
+  .ex-quote-only { margin: 0; padding: var(--s4) var(--s5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+  .ex-quote-only p { font-size: 1.05rem; line-height: 1.5; margin: 0 0 var(--s2); }
+  .ex-quote-only cite { font-style: normal; font-size: 0.92rem; color: var(--ink-2); }
+  .ex-aside h4 { margin: 0 0 var(--s2); }
+  .ex-aside p { color: var(--ink); margin: 0 0 var(--s5); line-height: 1.6; }
+  .ex-aside .ex-hint { font-size: 0.92rem; color: var(--ink-2); display: flex; gap: var(--s2); align-items: center; margin-bottom: var(--s5); }
+  .ex-swatch { width: 26px; height: 12px; border-radius: 3px; background: #FFE978; flex: none; }
+  .ex-facts { margin: 0; display: grid; grid-template-columns: 130px minmax(0, 1fr); border-top: 1px solid var(--line); font-size: 0.94rem; }
+  .ex-facts dt, .ex-facts dd { margin: 0; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .ex-facts dt { color: var(--ink-2); padding-right: var(--s4); }
+  .ex-facts dd { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
-<article class="card" id="dpo">
-<div class="cardhead"><div class="titleline"><span class="num">01</span><h2>DPO</h2></div><p class="full">Direct Preference Optimization</p><p class="intro">A response policy fit to fixed pairwise preferences, derived from a KL-regularized preference-RL objective.</p></div>
-<dl class="fields">
-<div class="field"><dt>Claim tier</dt><dd>Fixed-data preference optimization derived from a KL-regularized preference-RL objective.</dd></div>
-<div class="field"><dt>State or belief</dt><dd>Prompt or dialogue context; no external environment state or learned belief.</dd></div>
-<div class="field"><dt>Action granularity and horizon</dt><dd>Whole responses or response pairs; terminal comparison, no within-episode discount.</dd></div>
-<div class="field"><dt>Reward and cost</dt><dd>Pairwise preferences imply a log-ratio reward; report any judge used for evaluation.</dd></div>
-<div class="field"><dt>Prompt/task support</dt><dd>Prompts drawn from the preference dataset and the paper's reported eval sets.</dd></div>
-<div class="field"><dt>Response/trajectory support</dt><dd>Support comes from logged chosen/rejected responses and base-policy likelihood.</dd></div>
-<div class="field"><dt>Value and uncertainty</dt><dd>No learned critic; uncertainty enters only via preference noise and judge disagreement.</dd></div>
-<div class="field"><dt>Model interface</dt><dd>No transition, observation, reward, or cost model for an external environment.</dd></div>
-<div class="field"><dt>Adaptation surface</dt><dd>Persistent weight update only; no memory write or tool-state change claimed.</dd></div>
-</dl>
-<p class="ceiling"><b>Claim ceiling:</b> supports fixed-data preference alignment — not exploration, online control, or safe deployment adaptation.</p>
-</article>
+  /* the card rows */
+  .ex-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s4); }
+  .ex-filter { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .ex-filter button { font: inherit; font-size: 0.92rem; font-weight: 500; display: inline-flex; align-items: center; gap: var(--s2); min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
+  .ex-filter button b { font-family: var(--font-mono); font-weight: 500; font-size: 0.86rem; color: var(--ink-2); }
+  .ex-filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .ex-filter button[aria-pressed="true"] b { color: #C9D0E6; }
+  .ex-filter .dot { width: 9px; height: 9px; flex: none; }
+  .ex-filter .dot.reported { background: var(--ok); border-radius: 50%; }
+  .ex-filter .dot.filled { background: var(--fill); transform: rotate(45deg); }
+  .ex-filter .dot.missing { border: 2px solid var(--miss); border-radius: 50%; }
+  .ex-filter button[aria-pressed="true"] .dot.missing { border-color: #FF9AAB; }
+  .ex-expand { font: inherit; font-size: 0.92rem; background: none; border: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; padding: var(--s2); }
 
-<article class="card" id="ppo">
-<div class="cardhead"><div class="titleline"><span class="num">02</span><h2>PPO-RLHF</h2></div><p class="full">Response-level RLHF via PPO</p><p class="intro">A policy optimized against a learned reward model with reference-policy KL regularization.</p></div>
-<dl class="fields">
-<div class="field"><dt>Claim tier</dt><dd>Reward-driven policy optimization at the response-level RLHF stage.</dd></div>
-<div class="field"><dt>State or belief</dt><dd>Prompt plus generated prefix, treated as one terminal decision under stated conditions.</dd></div>
-<div class="field"><dt>Action granularity and horizon</dt><dd>Token generation collapsed to a whole-response action; reward is terminal, not token-wise.</dd></div>
-<div class="field"><dt>Reward and cost</dt><dd>Learned reward model plus fixed-reference KL; KL and PPO clipping play different roles.</dd></div>
-<div class="field"><dt>Prompt/task support</dt><dd>Training prompt distribution; report task and user coverage of that set.</dd></div>
-<div class="field"><dt>Response/trajectory support</dt><dd>Policy-sampled completions and base-policy reachability, not exhaustive prompt coverage.</dd></div>
-<div class="field"><dt>Value and uncertainty</dt><dd>PPO critic estimates return; reward-model uncertainty is a separate, often unreported, question.</dd></div>
-<div class="field"><dt>Model interface</dt><dd>Known token concatenation only; no external transition model required.</dd></div>
-<div class="field"><dt>Adaptation surface</dt><dd>Policy updated between episodes; a changing reward model needs its own versioning report.</dd></div>
-</dl>
-<p class="ceiling"><b>Claim ceiling:</b> supports response-level reward-driven alignment — not long-horizon control or a safety guarantee from KL alone.</p>
-</article>
+  .ex-sheet { border-radius: var(--r-lg); }
+  .ex-row { border-bottom: 1px solid var(--line); }
+  .ex-row:last-of-type { border-bottom: 0; }
+  .ex-row > summary { list-style: none; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.4fr) auto 20px; gap: var(--s5); align-items: center; padding: var(--s4) var(--s5); cursor: pointer; }
+  .ex-row > summary::-webkit-details-marker { display: none; }
+  @media (hover: hover) and (pointer: fine) { .ex-row > summary:hover { background: var(--paper); } }
+  .ex-row > summary:focus-visible { outline-offset: -3px; }
+  .ex-field { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; line-height: 1.25; letter-spacing: -0.005em; }
+  .ex-short { font-size: 1.02rem; line-height: 1.4; }
+  .ex-ok { font-size: 0.8125rem; color: var(--ink-2); }
+  .ex-row[data-status="missing"] .ex-short { color: var(--miss); font-weight: 500; }
+  .ex-chev { width: 10px; height: 10px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(45deg) translate(-2px, -2px); transition: transform .18s var(--ease-out); justify-self: center; }
+  .ex-row[open] .ex-chev { transform: rotate(225deg) translate(-2px, -2px); }
+  .ex-row[data-status="missing"] > summary { background: linear-gradient(90deg, var(--miss-tint), transparent 55%); }
+  .ex-row[data-status="filled"] > summary { background: linear-gradient(90deg, var(--fill-tint), transparent 55%); }
+  .ex-body { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s5); padding: 0 var(--s5) var(--s5); }
+  .ex-body > div:first-child { grid-column: 2; }
+  .ex-body p { margin: 0; line-height: 1.55; }
+  .ex-src { margin-top: var(--s2) !important; font-size: 0.9rem; color: var(--ink-2); }
+  .ex-cons { background: var(--paper); border-radius: var(--r-md); padding: var(--s3) var(--s4); align-self: start; }
+  .ex-cons h5 { font-family: var(--font-body); font-size: 0.86rem; font-weight: 600; color: var(--ink-2); margin: 0 0 var(--s1); }
+  .ex-none { padding: var(--s5); color: var(--ink-2); margin: 0; }
 
-<article class="card" id="grpo">
-<div class="cardhead"><div class="titleline"><span class="num">03</span><h2>GRPO</h2></div><p class="full">Verifier-reward optimization for math</p><p class="intro">Group-relative policy-gradient updates from verifier rewards over sampled solutions.</p></div>
-<dl class="fields">
-<div class="field"><dt>Claim tier</dt><dd>RL with verifiable rewards — group-relative updates from a programmatic verifier.</dd></div>
-<div class="field"><dt>State or belief</dt><dd>Math prompt and generated solution prefix; no external agent state.</dd></div>
-<div class="field"><dt>Action granularity and horizon</dt><dd>Groups of sampled solutions per prompt; group-normalized advantage, not token-level credit.</dd></div>
-<div class="field"><dt>Reward and cost</dt><dd>Verifier reward, group-relative advantage, reference-KL regularization; watch verifier false positives.</dd></div>
-<div class="field"><dt>Prompt/task support</dt><dd>Covered math prompt distribution; transfer beyond it is unverified.</dd></div>
-<div class="field"><dt>Response/trajectory support</dt><dd>Base-policy pass@k / reachability sets the real support region, not the group size.</dd></div>
-<div class="field"><dt>Value and uncertainty</dt><dd>Group baseline replaces a critic — it doesn't remove calibration or credit-assignment questions.</dd></div>
-<div class="field"><dt>Model interface</dt><dd>Verifier interface only; no learned environment or world model.</dd></div>
-<div class="field"><dt>Adaptation surface</dt><dd>Policy weights updated between training batches; no deployment-time adaptation claimed.</dd></div>
-</dl>
-<p class="ceiling"><b>Claim ceiling:</b> supports verifier-reward improvement on covered math tasks — not broad reasoning or agentic competence under a shifted verifier.</p>
-</article>
+  /* below */
+  .ex-below { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s7); margin-top: var(--s7); }
+  .ex-below h4 { margin: 0 0 var(--s3); }
+  .ex-list { margin: 0; padding-left: 1.15em; }
+  .ex-list li { margin-bottom: var(--s2); line-height: 1.5; font-size: 0.97rem; }
+  .ex-actions { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin-top: var(--s6); }
+  .ex-live { font-size: 0.92rem; color: var(--ok); min-height: 1.2em; font-weight: 500; }
 
-</div>
+  /* compare */
+  .ex-compare { background: var(--surface); border-top: 1px solid var(--line); padding-block: var(--s8) var(--s9); }
+  .ex-pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-bottom: var(--s5); }
+  .ex-pick label { font-weight: 600; }
+  .ex-cmp-table th small { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.86rem; }
+  .ex-cmp-table td:nth-child(2) { min-width: 300px; }
+  .ex-cmp-table td:nth-child(4) { min-width: 240px; color: var(--ink-2); }
 
-<div id="comparison" class="compare" hidden tabindex="0" role="region" aria-label="Method comparison table"></div>
+  /* empty state */
+  .ex-empty { max-width: 60ch; padding: var(--s7) 0; }
+  .ex-empty h2 { margin-bottom: var(--s4); }
 
-<!-- <footer>Source: Table 12 (DPO), Table 6 / Table 9 / Section 4 (PPO-RLHF, GRPO), <em>Decision-Process Cards: Rethinking How RL Claims Are Reported</em>.<br><a href="index.html">&larr; Back to paper overview</a></footer> -->
-</div>
+  /* zoom dialog */
+  .ex-zoom { border: 0; padding: 0; background: transparent; max-width: min(1240px, 96vw); max-height: 94vh; overflow: auto; }
+  .ex-zoom::backdrop { background: rgba(13,19,38,.78); }
+  .ex-zoom img { display: block; width: 100%; height: auto; background: #fff; border-radius: 4px; }
+  .ex-zoom form { position: sticky; top: 0; display: flex; justify-content: flex-end; padding-bottom: var(--s2); }
+  .ex-zoom p { color: #fff; font-size: 0.95rem; margin: var(--s3) 0 0; }
+
+  @media (max-width: 1000px) {
+    .ex-head, .ex-claim, .ex-paper, .ex-below { grid-template-columns: minmax(0, 1fr); }
+    .ex-head { gap: var(--s5); align-items: start; }
+    .ex-claim-side { border-left: 0; border-top: 1px solid var(--line); }
+    .ex-key { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ex-key li:nth-child(3) { padding-left: 0; border-left: 0; }
+    .ex-key li:nth-child(n+3) { margin-top: var(--s4); border-top: 1px solid var(--line); }
+    .ex-shot-frame { width: 100% !important; }
+  }
+  @media (max-width: 760px) {
+    .ex-blocked { columns: 1; }
+    .ex-controls .wrap { flex-direction: column; align-items: stretch; gap: var(--s2); }
+    .ex-modes { justify-content: flex-start; }
+    .ex-row > summary { grid-template-columns: minmax(0, 1fr) auto 20px; gap: var(--s2) var(--s3); }
+    .ex-row > summary .ex-field { grid-column: 1 / -1; }
+    .ex-body { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+    .ex-body > div:first-child { grid-column: auto; }
+    .ex-step-lede { margin-left: 0; }
+    .ex-claim-main, .ex-claim-side { padding: var(--s5); }
+    .ex-ceiling-rule { margin-inline: calc(-1 * var(--s5)); }
+    .ex-ceiling-rule span { right: var(--s5); }
+  }
+  @media (max-width: 520px) {
+    .ex-key { grid-template-columns: minmax(0, 1fr); }
+    .ex-key li { padding-left: 0 !important; border-left: 0 !important; margin-top: var(--s3); border-top: 1px solid var(--line); }
+    .ex-key li:first-child { margin-top: 0; border-top: 0; }
+  }
+
+  @media print {
+    .ex-controls, .ex-compare, .ex-actions, .ex-tools, .ex-key, .ex-chev, .ex-zoom { display: none !important; }
+    .ex-band { padding: 0 0 12pt; }
+    .ex-band h1 { font-size: 20pt; }
+    .ex-cards { padding: 0; }
+    .ex-card:not([hidden]) ~ .ex-card:not([hidden]) { break-before: page; border-top: 0; margin-top: 0; padding-top: 0; }
+    .ex-claim, .ex-claim-side, .ex-ceiling-rule, .ex-ceiling-rule span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .ex-method { font-size: 28pt; }
+    .ex-shot, .ex-row, .ex-claim { break-inside: avoid; }
+    .ex-row > summary { grid-template-columns: 1fr 2.4fr auto; }
+  }
+  a { color: var(--blue); } .site-nav a:not(.btn), .site-footer a { color: inherit; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav"><div class="wrap"><a class="brand" href="index.html">Decision-Process Cards</a><nav aria-label="Primary"><a href="index.html">Overview</a><a href="why.html">Why</a><a href="template.html">The card</a><a href="examples.html" aria-current="page">Worked examples</a><a href="compare.html">Compare</a><a class="btn btn-small btn-primary" href="neurips_arxiv_latest.pdf" target="_blank" rel="noopener">Read the paper</a></nav></div></header>
+
+<main id="main">
+  <section class="on-blue ex-band">
+    <div class="wrap">
+      <h1 id="page-title">Claims, before and after a card</h1>
+      <p class="tagline">Nothing about the result changes. Only how far the claim may reach.</p>
+    </div>
+  </section>
+
+  <div class="ex-controls no-print" id="controls" hidden>
+    <div class="wrap">
+      <div class="ex-tabs" role="tablist" aria-label="Choose a worked example" id="tabs"></div>
+      <div class="ex-modes">
+        <button type="button" class="btn btn-small btn-ghost" id="show-all" aria-pressed="false">Show all cards</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="ex-intro-strip"><div class="wrap">
+      <p class="lede">Each example takes a well-known result and shows it twice. First, what the paper itself says, in excerpts from its pages. Then what the same result supports once a Decision-Process Card is attached, field by field.</p>
+      <p class="ex-fineprint">These are audit cards written by the Decision-Process Cards project from the cited papers. The original authors have not reviewed or endorsed them. A field that is not reported caps what the claim supports; it is not a criticism of the method.</p>
+      <ul class="ex-key" aria-label="How to read a card">
+        <li><strong><span class="mark reported" aria-hidden="true"></span>Reported</strong>The paper states it. The section is given.</li>
+        <li><strong><span class="mark filled" aria-hidden="true"></span>Filled from another paper</strong>The paper is silent. The entry comes from a later study, named in the row.</li>
+        <li><strong><span class="mark missing" aria-hidden="true"></span>Not reported</strong>Not in any source we read, so it limits the claim.</li>
+        <li><strong><span class="mark ceiling" aria-hidden="true"></span>Claim ceiling</strong>The strongest claim the fields support.</li>
+      </ul>
+  </div></section>
+
+  <section class="ex-cards" aria-labelledby="page-title">
+    <div class="wrap" id="cards">
+      <noscript><div class="ex-empty"><h2>This page needs JavaScript</h2><p>The worked cards are rendered in the browser from data files. Turn JavaScript on, or read the cards as JSON at <a href="assets/cards/cards.json">assets/cards/cards.json</a>.</p></div></noscript>
+    </div>
+  </section>
+
+  <section class="ex-compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <h2 id="compare-title" class="section-title">Read one field across every card</h2>
+      <p class="lede">Because every card uses the same fields, results that share the label “RL” can be read side by side.</p>
+      <p><a class="btn btn-primary" href="compare.html">Compare the seven cards</a></p>
+    </div>
+  </section>
+</main>
+
+<dialog class="ex-zoom" id="zoom" aria-label="Paper excerpt, enlarged">
+  <form method="dialog"><button class="btn btn-small btn-primary" autofocus>Close</button></form>
+  <img id="zoom-img" alt="">
+  <p id="zoom-cap"></p>
+</dialog>
+
+<footer class="site-footer"><div class="wrap">
+  <ul class="colorkey" aria-label="What the colours on this site mean"><li><b>Colour key</b></li><li><i class="k-ceil"></i>Claim ceiling</li><li><i class="k-rep"></i>Reported</li><li><i class="k-fill"></i>Filled from another paper</li><li><i class="k-miss"></i>Not reported</li><li><span class="k-ramp" aria-hidden="true"><i style="background:var(--tier-a)"></i><i style="background:var(--tier-v)"></i><i style="background:var(--tier-t)"></i><i style="background:var(--tier-d)"></i></span>Darker means the claim reaches further (tiers A to D)</li></ul>
+  <p><strong>Decision-Process Cards: Rethinking How RL Claims Are Reported.</strong> Anvi Kohli, Vedant Khandelwal, Rishit Agrawal, Rahul Maity and Amit Sheth. Accepted at NeurIPS 2026 as a position paper.</p>
+  <p>Paper excerpts are shown for commentary, with the quoted passage highlighted. Each links to its source on arXiv.</p>
+  <p><a href="index.html">Overview</a> &nbsp; <a href="why.html">Why</a> &nbsp; <a href="template.html">The card</a> &nbsp; <a href="examples.html">Worked examples</a> &nbsp; <a href="compare.html">Compare</a> &nbsp; <a href="neurips_arxiv_latest.pdf" target="_blank" rel="noopener">Paper (PDF)</a> &nbsp; <a href="assets/cards/cards.json">Cards as JSON</a> &nbsp; <a href="index.html#cite">Cite and share</a></p>
+</div></footer>
+
+<script>window.DPC_CARDS = window.DPC_CARDS || []; window.DPC_SHOTS = window.DPC_SHOTS || {};</script>
+<script src="assets/cards/instructgpt.js" onerror="void 0"></script>
+<script src="assets/cards/dpo.js" onerror="void 0"></script>
+<script src="assets/cards/deepseekmath.js" onerror="void 0"></script>
+<script src="assets/cards/deepseek-r1.js" onerror="void 0"></script>
+<script src="assets/cards/dapo.js" onerror="void 0"></script>
+<script src="assets/cards/agent-lightning.js" onerror="void 0"></script>
+<script src="assets/cards/reflexion.js" onerror="void 0"></script>
+<script src="assets/shots/manifest.js" onerror="void 0"></script>
 <script>
-const fields=["Claim tier","State or belief","Action granularity and horizon","Reward and cost","Prompt/task support","Response/trajectory support","Value and uncertainty","Model interface","Adaptation surface"];
-const methods=[
-{id:"DPO",values:["Fixed-data preference optimization derived from a KL-regularized preference-RL objective.","Prompt or dialogue context; no external environment state or learned belief.","Whole responses or response pairs; terminal comparison, no within-episode discount.","Pairwise preferences imply a log-ratio reward; report any judge used for evaluation.","Prompts drawn from the preference dataset and the paper's reported eval sets.","Support comes from logged chosen/rejected responses and base-policy likelihood.","No learned critic; uncertainty enters only via preference noise and judge disagreement.","No transition, observation, reward, or cost model for an external environment.","Persistent weight update only; no memory write or tool-state change claimed."],ceiling:"Supports fixed-data preference alignment — not exploration, online control, or safe deployment adaptation."},
-{id:"PPO-RLHF",values:["Reward-driven policy optimization at the response-level RLHF stage.","Prompt plus generated prefix, treated as one terminal decision under stated conditions.","Token generation collapsed to a whole-response action; reward is terminal, not token-wise.","Learned reward model plus fixed-reference KL; KL and PPO clipping play different roles.","Training prompt distribution; report task and user coverage of that set.","Policy-sampled completions and base-policy reachability, not exhaustive prompt coverage.","PPO critic estimates return; reward-model uncertainty is a separate, often unreported, question.","Known token concatenation only; no external transition model required.","Policy updated between episodes; a changing reward model needs its own versioning report."],ceiling:"Supports response-level reward-driven alignment — not long-horizon control or a safety guarantee from KL alone."},
-{id:"GRPO",values:["RL with verifiable rewards — group-relative updates from a programmatic verifier.","Math prompt and generated solution prefix; no external agent state.","Groups of sampled solutions per prompt; group-normalized advantage, not token-level credit.","Verifier reward, group-relative advantage, reference-KL regularization; watch verifier false positives.","Covered math prompt distribution; transfer beyond it is unverified.","Base-policy pass@k / reachability sets the real support region, not the group size.","Group baseline replaces a critic — it doesn't remove calibration or credit-assignment questions.","Verifier interface only; no learned environment or world model.","Policy weights updated between training batches; no deployment-time adaptation claimed."],ceiling:"Supports verifier-reward improvement on covered math tasks — not broad reasoning or agentic competence under a shifted verifier."}
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let comparing=false;
-function render(){
-document.getElementById('cards').hidden=comparing;
-const comparison=document.getElementById('comparison');comparison.hidden=!comparing;
-const rows=[...fields,'Claim ceiling'];
-comparison.innerHTML='<table><caption>Decision processes, field by field</caption><thead><tr><th scope="col">DPC field</th>'+methods.map(m=>'<th scope="col">'+esc(m.id)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((f,i)=>'<tr><th scope="row">'+esc(f)+'</th>'+methods.map(m=>'<td>'+esc(i<9?m.values[i]:m.ceiling)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
-document.getElementById('status').textContent=comparing?'Showing 3 methods, comparison view':'Showing 3 methods, all nine fields visible';
-const view=document.getElementById('view');view.setAttribute('aria-pressed',String(comparing));view.textContent=comparing?'Show cards':'Compare all three';
-}
-document.getElementById('view').addEventListener('click',()=>{comparing=!comparing;render()});
-document.getElementById('print').addEventListener('click',()=>window.print());
-render();
-</script></body></html>
+(function () {
+  'use strict';
+
+  var STATUS_WORD = { reported: 'Reported', filled: 'Filled from another paper', missing: 'Not reported' };
+  var STATUS_SHORT = { reported: 'Reported', filled: 'Filled', missing: 'Not reported' };
+  var NUM_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+  var SHOT_REF_WIDTH = 1190; /* px of the widest excerpt: keeps printed text the same size in every excerpt */
+
+  function str(v) { return v == null ? '' : String(v); }
+  function arr(v) { return Array.isArray(v) ? v : []; }
+  function normStatus(s) { s = str(s).toLowerCase(); return STATUS_WORD[s] ? s : 'reported'; }
+  function normQuote(s) { return str(s).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 80); }
+  function unquote(s) { return str(s).replace(/^["“']|["”']$/g, ''); }
+  function firstSentence(s) { var m = str(s).match(/^.*?[.!?](\s|$)/); return (m ? m[0] : str(s)).trim(); }
+
+  /* el(tag, {attrs}, children...): text always goes in as text nodes */
+  function el(tag, attrs) {
+    var node = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v == null || v === false) return;
+      if (k === 'class') node.className = v;
+      else if (k === 'text') node.textContent = str(v);
+      else node.setAttribute(k, v === true ? '' : v);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c == null || c === false) continue;
+      node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    }
+    return node;
+  }
+  function safeUrl(u) { u = str(u).trim(); return /^(https?:\/\/|[\w./#-]+$)/i.test(u) && !/^javascript:/i.test(u) ? u : ''; }
+
+  var seen = {};
+  var cards = arr(window.DPC_CARDS).filter(function (c) { return c && typeof c === 'object'; }).map(function (c, i) {
+    var id = str(c.id || c.method || 'card-' + (i + 1)).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'card-' + (i + 1);
+    while (seen[id]) id += '-x';
+    seen[id] = true;
+    return { id: id, data: c, order: typeof c.order === 'number' ? c.order : 1000 + i };
+  }).sort(function (a, b) { return a.order - b.order; });
+
+  var cardsHost = document.getElementById('cards');
+  var tabsHost = document.getElementById('tabs');
+  var controls = document.getElementById('controls');
+  var showAllBtn = document.getElementById('show-all');
+  var showAll = false, current = 0;
+
+  if (!cards.length) {
+    cardsHost.appendChild(el('div', { class: 'ex-empty' },
+      el('h2', { text: 'No worked cards were found' }),
+      el('p', null, 'This page reads its cards from data files in ', el('code', { text: 'assets/cards/' }), ', one file per method (for example ', el('code', { text: 'assets/cards/dpo.js' }), '). None of them loaded.'),
+      el('p', { text: 'Check that the folder was published with the site, then reload. The blank card and its field definitions are on the card page.' }),
+      el('p', null, el('a', { class: 'btn btn-primary', href: 'template.html', text: 'Open the card template' }))));
+    return;
+  }
+
+  var n = cards.length;
+  document.getElementById('page-title').textContent = (NUM_WORDS[n] || String(n)) + (n === 1 ? ' claim' : ' claims') + ', before and after a card';
+  controls.hidden = false;
+
+  /* ---------- Markdown export ---------- */
+  function toMarkdown(c) {
+    var b = c.before || {}, a = c.after || {}, L = [];
+    var cell = function (s) { return str(s).replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' '); };
+    L.push('# Decision-Process Card: ' + str(c.method) + (c.paper && c.paper !== c.method ? ' (' + str(c.paper) + ')' : ''));
+    var meta = [c.cite, c.arxiv ? 'arXiv:' + c.arxiv : '', c.tierLabel ? 'Tier: ' + c.tierLabel : '', c.stage ? 'Stage: ' + c.stage : ''].filter(Boolean);
+    if (meta.length) L.push('', meta.join('; '));
+    if (c.summary) L.push('', str(c.summary));
+    L.push('', '## As reported');
+    if (b.headline) L.push('', 'Claim as usually repeated: "' + unquote(b.headline) + '"');
+    arr(b.claims).forEach(function (q) { if (q && q.quote) L.push('', '> ' + str(q.quote) + (q.where ? ' (' + str(q.where) + (q.page ? ', p. ' + q.page : '') + ')' : '')); });
+    if (b.reported) L.push('', str(b.reported));
+    L.push('', '## With a Decision-Process Card');
+    if (a.bounded) L.push('', 'Bounded claim: ' + str(a.bounded));
+    if (arr(a.fields).length) {
+      L.push('', '| Field | Entry | Status | Source | Claim consequence |', '|---|---|---|---|---|');
+      arr(a.fields).forEach(function (f) { if (f) L.push('| ' + [cell(f.field), cell(f.entry), STATUS_WORD[normStatus(f.status)], cell(f.source), cell(f.consequence)].join(' | ') + ' |'); });
+    }
+    if (a.ceiling) L.push('', '**Claim ceiling:** ' + str(a.ceiling));
+    if (arr(a.blocked).length) { L.push('', '**Readings not supported:**'); arr(a.blocked).forEach(function (x) { L.push('- ' + str(x)); }); }
+    if (arr(c.notes).length) { L.push('', '## Notes'); arr(c.notes).forEach(function (x) { L.push('- ' + str(x)); }); }
+    if (arr(c.sources).length) { L.push('', '## Sources'); arr(c.sources).forEach(function (s) { if (s) L.push('- ' + str(s.label || s.url) + (s.url ? ' <' + str(s.url) + '>' : '')); }); }
+    return L.join('\n') + '\n';
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = el('textarea', { 'aria-hidden': 'true', style: 'position:fixed;left:-9999px;top:0' });
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); ok ? resolve() : reject(new Error('copy failed'));
+    });
+  }
+
+  /* ---------- zoom ---------- */
+  var zoom = document.getElementById('zoom'), zoomImg = document.getElementById('zoom-img'), zoomCap = document.getElementById('zoom-cap');
+  function openZoom(src, alt, cap) {
+    zoomImg.src = src; zoomImg.alt = alt; zoomCap.textContent = cap;
+    if (zoom.showModal) zoom.showModal(); else window.open(src, '_blank', 'noopener');
+  }
+  zoom.addEventListener('click', function (e) { if (e.target === zoom) zoom.close(); });
+
+  /* ---------- Card rendering ---------- */
+  function step(num, title, lede) {
+    var s = el('section', { class: 'ex-step' });
+    s.appendChild(el('div', { class: 'ex-step-head' }, el('span', { class: 'ex-step-n', 'aria-hidden': 'true', text: num }), el('h3', { text: title })));
+    if (lede) s.appendChild(el('p', { class: 'ex-step-lede', text: lede }));
+    return s;
+  }
+
+  function renderCard(item, index) {
+    var c = item.data, b = c.before || {}, a = c.after || {};
+    var fields = arr(a.fields).filter(function (f) { return f && typeof f === 'object'; });
+    var counts = { reported: 0, filled: 0, missing: 0 };
+    fields.forEach(function (f) { counts[normStatus(f.status)]++; });
+    var arxivUrl = c.arxiv ? 'https://arxiv.org/abs/' + encodeURIComponent(str(c.arxiv)) : '';
+    var name = str(c.method || c.paper || 'this result');
+
+    var article = el('article', { class: 'ex-card', id: item.id, role: 'tabpanel', 'aria-labelledby': 'tab-' + item.id, tabindex: '-1' });
+
+    /* header */
+    var meta = el('p', { class: 'ex-meta' });
+    if (c.paper) meta.appendChild(el('span', { text: c.paper }));
+    if (c.cite) meta.appendChild(el('span', { text: c.cite }));
+    if (arxivUrl) meta.appendChild(el('a', { href: arxivUrl, text: 'arXiv:' + str(c.arxiv) }));
+    var tags = el('p', { class: 'ex-tags' });
+    if (c.tier || c.tierLabel) tags.appendChild(el('span', { class: 'tier-chip', 'data-tier': str(c.tier), text: str(c.tierLabel || ('Tier ' + c.tier)) }));
+    if (c.stage) tags.appendChild(el('span', { class: 'chip', text: str(c.stage) }));
+    article.appendChild(el('header', { class: 'ex-head' },
+      el('div', null, el('h2', { class: 'ex-method', text: name }), meta),
+      el('div', null, tags, c.summary ? el('p', { class: 'ex-summary', text: c.summary }) : null)));
+
+    /* the claim: loose reading and what it overreaches above the ceiling, supported claim below it */
+    var main = el('div', { class: 'ex-claim-main' });
+    var blocked = arr(a.blocked).filter(Boolean);
+    if (b.headline) {
+      main.appendChild(el('p', { class: 'ex-label', text: 'How the result is usually read' }));
+      main.appendChild(el('p', { class: 'ex-loose' }, el('s', { text: '“' + unquote(b.headline) + '”' })));
+    }
+    if (blocked.length) {
+      main.appendChild(el('p', { class: 'ex-label ex-label-miss', text: 'Readings the card does not support' }));
+      var bl = el('ul', { class: 'ex-blocked' });
+      blocked.forEach(function (x) { bl.appendChild(el('li', { text: x })); });
+      main.appendChild(bl);
+    }
+    if (b.headline || blocked.length) main.appendChild(el('div', { class: 'ex-ceiling-rule' }, el('span', { text: 'claim ceiling' })));
+    if (a.bounded) {
+      main.appendChild(el('p', { class: 'ex-label', text: 'What the reported fields support' }));
+      main.appendChild(el('p', { class: 'ex-bounded', text: a.bounded }));
+    }
+    if (main.children.length) article.appendChild(el('section', { class: 'ex-claim', 'aria-label': 'The claim, before and after' }, main));
+
+    /* step 1: what the paper says */
+    var claims = arr(b.claims).filter(function (q) { return q && q.quote; });
+    var shotsFor = (window.DPC_SHOTS || {})[item.id] || (window.DPC_SHOTS || {})[str(c.id)] || {};
+    var s1 = step('1', 'What the paper says', 'Excerpts from ' + str(c.paper || 'the paper') + ' where it states its contribution. The highlighted words are the claims this card examines.');
+    var shotsCol = el('div', { class: 'ex-shots' });
+    var groups = [], bySrc = {};
+    claims.forEach(function (q) {
+      var shot = shotsFor[normQuote(q.quote)];
+      var key = shot && safeUrl(shot.src) ? shot.src : null;
+      if (key && bySrc[key]) { bySrc[key].claims.push(q); return; }
+      var g = { shot: key ? shot : null, claims: [q] };
+      if (key) bySrc[key] = g;
+      groups.push(g);
+    });
+    groups.forEach(function (g) {
+      var where = g.claims.map(function (q) { return str(q.where); }).filter(function (w, i, all) { return w && all.indexOf(w) === i; }).join('; ');
+      if (g.shot) {
+        var page = g.shot.page || g.claims[0].page;
+        var alt = 'Excerpt from ' + str(c.paper) + (page ? ', page ' + page : '') + '. Highlighted: ' + g.claims.map(function (q) { return '“' + unquote(q.quote) + '”'; }).join(' and ');
+        var cap = str(c.paper) + (c.cite ? ' (' + str(c.cite) + ')' : '') + (page ? ', page ' + page : '') + (where ? ', ' + where : '');
+        var btn = el('button', { type: 'button', class: 'ex-shot-frame', 'aria-label': 'Enlarge excerpt: ' + cap, style: 'width:' + Math.min(100, Math.round((g.shot.w || SHOT_REF_WIDTH) / SHOT_REF_WIDTH * 1000) / 10) + '%' },
+          el('img', { src: g.shot.src, alt: alt, width: g.shot.w, height: g.shot.h, loading: 'lazy', decoding: 'async' }));
+        btn.addEventListener('click', function () { openZoom(g.shot.src, alt, cap); });
+        var fc = el('figcaption', null, el('b', { text: where || 'Excerpt' }), page ? ', page ' + page + '. ' : '. ');
+        if (arxivUrl) fc.appendChild(el('a', { href: arxivUrl, text: 'Open the paper on arXiv' }));
+        shotsCol.appendChild(el('figure', { class: 'ex-shot' }, btn, fc));
+      } else {
+        g.claims.forEach(function (q) {
+          shotsCol.appendChild(el('blockquote', { class: 'ex-quote-only' }, el('p', { text: '“' + unquote(q.quote) + '”' }), q.where ? el('cite', { text: str(q.where) + (q.page ? ', page ' + q.page : '') }) : null));
+        });
+      }
+    });
+    var aside = el('div', { class: 'ex-aside' });
+    if (groups.some(function (g) { return g.shot; })) aside.appendChild(el('p', { class: 'ex-hint' }, el('span', { class: 'ex-swatch', 'aria-hidden': 'true' }), 'Highlight added by this site. Select an excerpt to enlarge it.'));
+    if (b.reported) { aside.appendChild(el('h4', { text: 'How the decision process was reported' })); aside.appendChild(el('p', { text: b.reported })); }
+    var recipe = arr(c.recipe).filter(function (r) { return Array.isArray(r) && r.length >= 2; });
+    if (recipe.length) {
+      var dl = el('dl', { class: 'ex-facts' });
+      recipe.forEach(function (r) { dl.appendChild(el('dt', { text: r[0] })); dl.appendChild(el('dd', { text: r[1] })); });
+      aside.appendChild(el('h4', { text: 'Key facts from the paper' }));
+      aside.appendChild(dl);
+    }
+    if (shotsCol.children.length || aside.children.length) {
+      s1.appendChild(el('div', { class: 'ex-paper' }, shotsCol, aside));
+      article.appendChild(s1);
+    }
+
+    /* step 2: the card */
+    var s2 = step('2', 'What a card would say', 'The same result with every field written down. Open a row for the full entry, its source, and what it means for the claim.');
+    var rows = [];
+    var noMatch = el('p', { class: 'ex-none', hidden: true, text: 'No fields on this card have that status.' });
+    var filter = el('div', { class: 'ex-filter', role: 'group', 'aria-label': 'Show fields by status' });
+    [['all', 'All fields', fields.length], ['reported', 'Reported', counts.reported], ['filled', 'Filled from another paper', counts.filled], ['missing', 'Not reported', counts.missing]].forEach(function (opt, i) {
+      var btn = el('button', { type: 'button', 'aria-pressed': i === 0 ? 'true' : 'false' },
+        opt[0] !== 'all' ? el('span', { class: 'dot ' + opt[0], 'aria-hidden': 'true' }) : null, opt[1] + ' ', el('b', { text: String(opt[2]) }));
+      btn.addEventListener('click', function () {
+        Array.prototype.forEach.call(filter.children, function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+        var shown = 0;
+        rows.forEach(function (r) { var on = opt[0] === 'all' || r.getAttribute('data-status') === opt[0]; r.hidden = !on; if (on) shown++; });
+        noMatch.hidden = shown > 0;
+      });
+      filter.appendChild(btn);
+    });
+    var expand = el('button', { type: 'button', class: 'ex-expand', 'aria-pressed': 'false', text: 'Open all rows' });
+    expand.addEventListener('click', function () {
+      var open = expand.getAttribute('aria-pressed') !== 'true';
+      rows.forEach(function (r) { r.open = open; });
+      expand.setAttribute('aria-pressed', open ? 'true' : 'false');
+      expand.textContent = open ? 'Close all rows' : 'Open all rows';
+    });
+    if (fields.length) s2.appendChild(el('div', { class: 'ex-tools' }, filter, expand));
+
+    var sheet = el('div', { class: 'sheet ex-sheet' });
+    fields.forEach(function (f) {
+      var st = normStatus(f.status);
+      var short = str(f.short) || firstSentence(f.entry) || (st === 'missing' ? 'Not reported.' : '');
+      var row = el('details', { class: 'ex-row', 'data-status': st, open: st !== 'reported' },
+        el('summary', null,
+          el('span', { class: 'ex-field', text: f.field || 'Field' }),
+          el('span', { class: 'ex-short', text: short }),
+          st === 'reported' ? el('span', { class: 'ex-ok', text: 'Reported' }) : el('span', { class: 'status', 'data-status': st, text: STATUS_SHORT[st] }),
+          el('span', { class: 'ex-chev', 'aria-hidden': 'true' })),
+        el('div', { class: 'ex-body' },
+          el('div', null, el('p', { text: f.entry || '' }), f.source ? el('p', { class: 'ex-src', text: (st === 'filled' ? 'From ' : st === 'missing' ? '' : 'Source: ') + str(f.source) }) : null),
+          f.consequence ? el('div', { class: 'ex-cons' }, el('h5', { text: 'What it means for the claim' }), el('p', { text: f.consequence })) : null));
+      rows.push(row); sheet.appendChild(row);
+    });
+    if (!fields.length) sheet.appendChild(el('p', { class: 'ex-none', text: 'This card has no fields yet.' }));
+    sheet.appendChild(noMatch);
+    s2.appendChild(sheet);
+    article.appendChild(s2);
+
+    /* notes and sources */
+    var below = el('div', { class: 'ex-below' });
+    var notes = arr(c.notes).filter(Boolean);
+    if (notes.length) { var nl = el('ul', { class: 'ex-list' }); notes.forEach(function (x) { nl.appendChild(el('li', { text: x })); }); below.appendChild(el('section', null, el('h4', { text: 'Notes on this card' }), nl)); }
+    var sources = arr(c.sources).filter(function (s) { return s && (s.label || s.url); });
+    if (sources.length) {
+      var sl = el('ul', { class: 'ex-list' });
+      sources.forEach(function (s) { var u = safeUrl(s.url); sl.appendChild(el('li', null, u ? el('a', { href: u, text: s.label || u }) : el('span', { text: s.label }))); });
+      below.appendChild(el('section', null, el('h4', { text: 'Sources' }), sl));
+    }
+    if (below.children.length) article.appendChild(below);
+
+    /* actions */
+    var live = el('span', { class: 'ex-live', role: 'status', 'aria-live': 'polite' });
+    var copyBtn = el('button', { type: 'button', class: 'btn btn-ghost', text: 'Copy card as Markdown' });
+    copyBtn.addEventListener('click', function () {
+      copyText(toMarkdown(c)).then(function () { live.textContent = 'Copied card as Markdown'; }, function () { live.textContent = 'Copy failed. Select the card text and copy it manually.'; });
+      setTimeout(function () { live.textContent = ''; }, 4000);
+    });
+    var printOne = el('button', { type: 'button', class: 'btn btn-ghost', text: 'Print this card' });
+    printOne.addEventListener('click', function () { setShowAll(false); select(index, false); rows.forEach(function (r) { r.open = true; r.hidden = false; }); window.print(); });
+    article.appendChild(el('div', { class: 'ex-actions' }, copyBtn, printOne, live));
+    return article;
+  }
+
+  /* ---------- Tabs ---------- */
+  var tabEls = [], panelEls = [];
+  cards.forEach(function (item, i) {
+    var c = item.data;
+    var tab = el('button', { type: 'button', class: 'ex-tab', role: 'tab', id: 'tab-' + item.id, 'aria-controls': item.id, 'aria-selected': 'false', tabindex: '-1' },
+      el('span', null, el('i', { class: 'tier-dot', 'data-tier': str(c.tier), 'aria-hidden': 'true' }), str(c.method || c.paper || 'Card ' + (i + 1))), c.paper && c.paper !== c.method ? el('small', { text: c.paper }) : null);
+    tab.addEventListener('click', function () { setShowAll(false); select(i, true); });
+    tab.addEventListener('keydown', function (e) {
+      var k = e.key, next = null;
+      if (k === 'ArrowRight' || k === 'ArrowDown') next = (i + 1) % n;
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') next = (i - 1 + n) % n;
+      else if (k === 'Home') next = 0;
+      else if (k === 'End') next = n - 1;
+      if (next === null) return;
+      e.preventDefault(); setShowAll(false); select(next, true); tabEls[next].focus();
+    });
+    tabEls.push(tab); tabsHost.appendChild(tab);
+    var panel = renderCard(item, i);
+    panelEls.push(panel); cardsHost.appendChild(panel);
+  });
+
+  function applyVisibility() {
+    panelEls.forEach(function (p, i) { p.hidden = !showAll && i !== current; });
+    tabEls.forEach(function (t, i) {
+      var on = i === current;
+      t.setAttribute('aria-selected', on && !showAll ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+  }
+  function select(i, writeHash) {
+    current = Math.max(0, Math.min(n - 1, i));
+    applyVisibility();
+    var t = tabEls[current];
+    if (t && t.scrollIntoView && tabsHost.scrollWidth > tabsHost.clientWidth) tabsHost.scrollLeft = t.offsetLeft - 12;
+    if (writeHash) { try { history.replaceState(null, '', '#' + cards[current].id); } catch (e) { location.hash = cards[current].id; } }
+  }
+  function setShowAll(on) {
+    showAll = !!on;
+    showAllBtn.setAttribute('aria-pressed', showAll ? 'true' : 'false');
+    showAllBtn.textContent = showAll ? 'Show one card' : 'Show all cards';
+    applyVisibility();
+  }
+  showAllBtn.addEventListener('click', function () {
+    setShowAll(!showAll);
+    try { history.replaceState(null, '', showAll ? '#all' : '#' + cards[current].id); } catch (e) {}
+  });
+  function fromHash() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (h === 'all') { setShowAll(true); return; }
+    for (var i = 0; i < n; i++) if (cards[i].id === h) { setShowAll(false); select(i, false); return; }
+    applyVisibility();
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+})();
+</script>
+</body>
+</html>

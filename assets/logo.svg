@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Decision-Process Cards">
+  <path d="M10 8v29a6 6 0 0 0 6 6h16a6 6 0 0 0 6-6V8" fill="#fff" stroke="#2438E0" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M17 20.5 24 34l7-13.5" fill="none" stroke="#2438E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="34" r="3.6" fill="#2438E0"/>
+  <circle cx="17" cy="20.5" r="3.6" fill="#2438E0"/>
+  <circle cx="31" cy="20.5" r="3.6" fill="#fff" stroke="#2438E0" stroke-width="2.6"/>
+  <path d="M5 8h38" stroke="#FFB800" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

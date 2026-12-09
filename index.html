@@ -4,234 +4,784 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decision-Process Cards: Rethinking How RL Claims Are Reported</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Many LLM papers use the label RL for fundamentally different decision processes. Decision-Process Cards make those differences explicit and align claims with evidence. NeurIPS 2026 position paper.">
+<meta property="og:title" content="Decision-Process Cards: Rethinking How RL Claims Are Reported">
+<meta property="og:description" content="A tiered, claim-level reporting standard for reinforcement learning in language models. A missing field caps the claim, not the score.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://decision-process-cards.github.io/dpc-neurips-2026/">
+<meta name="theme-color" content="#2438E0">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root{
-    --paper:#F3EFE3;
-    --card:#FBF9F3;
-    --ink:#211F1A;
-    --muted:#6B6656;
-    --rule:#C9BD9C;
-    --accent:#A23B2E;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Source Serif 4', Georgia, serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:760px; margin:0 auto; padding:4.5rem 1.5rem 5rem;}
-  header.hero{margin-bottom:3rem;}
-  .kicker{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.72rem;
-    letter-spacing:0.02em;
-    color:var(--accent);
-    margin:0 0 0.9rem;
-  }
-  h1{
-    font-size:2.1rem;
-    line-height:1.28;
-    font-weight:700;
-    margin:0 0 1.4rem;
-    max-width:22ch;
-  }
-  .authors{font-size:1.02rem; margin:0 0 0.6rem; color:var(--ink);}
-  .authors sup{font-size:0.7em; color:var(--accent);}
-  .affils{
-    font-size:0.88rem;
-    color:var(--muted);
-    margin:0 0 1.8rem;
-  }
-  .affils div{margin:0.15rem 0;}
-  .affils sup{color:var(--accent); margin-right:0.15rem;}
-  .actions{display:flex; gap:0.7rem; flex-wrap:wrap;}
-  .btn{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.78rem;
-    padding:0.55rem 1rem;
-    border:1px solid var(--ink);
-    color:var(--ink);
-    text-decoration:none;
-    background:transparent;
-    cursor:pointer;
-    border-radius:2px;
-  }
-  .btn:hover{background:var(--ink); color:var(--paper);}
-  .btn.primary{background:var(--ink); color:var(--paper);}
-  .btn.primary:hover{background:var(--accent); border-color:var(--accent); color:var(--paper);}
+/* Page-specific styles. Tokens come from assets/site.css; the fallbacks below keep
+   this page legible if that file is missing. */
+:root{
+  --ink:#0D1326;--ink-2:#4A5578;--paper:#F4F6FB;--surface:#FFFFFF;--line:#D5DBEC;
+  --accent:#2438E0;--accent-deep:#111C6B;--accent-tint:#E6EAFF;--tier-a:#C5CCFF;--tier-v:#8492F8;--tier-t:#3A4BDC;--tier-d:#131B63;--tier-s:#5B647D;--blue:#2438E0;--blue-deep:#111C6B;--blue-tint:#E6EAFF;--amber:#FFB800;--amber-tint:#FFF3CC;
+  --ok:#0B7A55;--ok-tint:#DDF3EA;--fill:#0A7C8C;--fill-tint:#DCF1F4;--miss:#B4233C;--miss-tint:#FBE3E7;
+  --r-sm:6px;--r-md:12px;--r-lg:20px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;--s9:112px;
+  --measure:68ch;--wrap:1200px;
+  --font-display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --small:.9375rem;
+}
+.home{font-variant-numeric:tabular-nums}
+.home h2{font-family:var(--font-display);font-size:clamp(1.9rem,3.2vw,2.75rem);line-height:1.08;letter-spacing:-.022em;margin:0 0 var(--s4);text-wrap:balance;max-width:20ch}
+.home h3{font-family:var(--font-display);font-size:1.25rem;line-height:1.25;letter-spacing:-.01em;margin:0 0 var(--s2)}
+.home p{text-wrap:pretty}
+.home .lead{font-size:1.125rem;line-height:1.6;color:var(--ink-2);max-width:54ch;margin:0 0 var(--s5)}
+.home main a:not([class]){text-underline-offset:.2em;text-decoration-thickness:1px}
+.home main a:not([class]):hover{text-decoration-thickness:2px}
+.band{padding:clamp(64px,9vw,120px) 0}
+.band-surface{background:var(--surface);border-block:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s8);align-items:start}
+.split-head{position:sticky;top:96px}
+.split-head .lead{margin-bottom:0}
+.label{font-size:var(--small);font-weight:600;color:var(--ink-2);margin:0 0 var(--s1)}
 
-  hr{border:none; border-top:1px solid var(--rule); margin:2.6rem 0;}
+/* ---------- Hero ---------- */
+.hero{background:var(--blue);color:#fff;padding:var(--s8) 0 var(--s9);position:relative}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero ::selection{background:var(--amber);color:var(--ink)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--s8);align-items:start}
+.hero-copy{position:sticky;top:96px}
+.hero-venue{font-size:1rem;margin:0 0 var(--s5);color:rgba(255,255,255,.86)}
+.hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.6rem,5.6vw,4.9rem);line-height:.98;letter-spacing:-.035em;margin:0 0 var(--s5);text-wrap:balance}
+.hero h1 span{display:block;font-weight:400;font-size:.5em;line-height:1.15;letter-spacing:-.015em;margin-top:var(--s4);color:rgba(255,255,255,.92)}
+.hero-tldr{font-size:1.2rem;line-height:1.55;max-width:44ch;margin:0 0 var(--s6);color:rgba(255,255,255,.95)}
+.hero-authors{font-size:1rem;line-height:1.6;margin:0 0 var(--s2)}
+.hero-affil{font-size:var(--small);line-height:1.5;color:rgba(255,255,255,.8);margin:0 0 var(--s6);max-width:52ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.hero .hbtn{display:inline-flex;align-items:center;min-height:46px;padding:0 var(--s5);border-radius:var(--r-sm);font-weight:600;font-size:1rem;text-decoration:none;border:1.5px solid rgba(255,255,255,.6);color:#fff;background:transparent;transition:background-color .15s,transform .12s}
+.hero .hbtn:hover{background:rgba(255,255,255,.14)}
+.hero .hbtn:active{transform:scale(.97)}
+.hero .hbtn-solid{background:#fff;color:var(--accent-deep);border-color:#fff}
+.hero .hbtn-solid:hover{background:var(--accent-tint)}
+.hero a:focus-visible,.hero button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
-  section h2{
-    font-size:1.15rem;
-    margin:0 0 1rem;
-    font-weight:600;
-  }
-  .abstract p{font-size:1.02rem; max-width:70ch;}
+/* ---------- Ceiling instrument ---------- */
+.inst{background:var(--surface);color:var(--ink);border-radius:var(--r-lg);box-shadow:0 30px 60px -24px rgba(6,12,60,.55),0 2px 0 rgba(255,255,255,.2) inset;overflow:hidden}
+.inst ::selection{background:var(--accent);color:#fff}
+.inst-head{padding:var(--s5) var(--s5) var(--s4);border-bottom:1px solid var(--line)}
+.inst-head p{margin:0 0 var(--s3);font-size:1rem;font-weight:500;color:var(--ink)}
+.inst-tabs{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.inst-tabs button{font:inherit;font-size:.9375rem;font-weight:600;min-height:40px;padding:0 var(--s4);border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .15s,background-color .15s,transform .12s}
+.inst-tabs button:hover{border-color:var(--accent)}
+.inst-tabs button:active,.fchips button:active{transform:scale(.97)}
+.inst-tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.inst button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.inst-body{display:grid;grid-template-columns:252px minmax(0,1fr);gap:0}
+.scale{position:relative;padding:var(--s5) var(--s4) var(--s5) var(--s5);border-right:1px solid var(--line);background:var(--paper)}
+.scale-cap{font-size:var(--small);font-weight:600;color:var(--ink-2);margin:0 0 var(--s3)}
+.rungs{position:relative;list-style:none;margin:0;padding:0}
+.rung{min-height:62px;padding:8px var(--s3);display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);border-bottom:0;background:var(--surface);font-size:.9375rem;line-height:1.2;font-weight:600}
+.rung small{font-weight:400;color:var(--ink-2);font-size:var(--small);line-height:1.3;margin-top:2px}
+.rung:first-child{border-radius:var(--r-sm) var(--r-sm) 0 0}
+.rung.last-main{border-bottom:1px solid var(--line);border-radius:0 0 var(--r-sm) var(--r-sm)}
+.rung.side{margin-top:var(--s4);border:1.5px dashed var(--ink-2);border-radius:var(--r-sm)}
+.rung.over{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(13,19,38,.07) 6px 7px);color:var(--ink-2)}
+.rung.over span{text-decoration:line-through;text-decoration-thickness:1px}
+.rung.at{background:var(--amber-tint);padding-top:34px}
+.ceil{position:absolute;left:-10px;right:-10px;top:0;height:0;border-top:5px solid var(--amber);transform:translateY(0);transition:transform .7s cubic-bezier(.23,1,.32,1);pointer-events:none}
+.ceil b{position:absolute;right:10px;top:0;background:var(--amber);color:var(--ink);font-size:.875rem;font-weight:700;line-height:1.3;padding:2px 8px 3px;border-radius:0 0 4px 4px;white-space:nowrap}
+.hero a.hbtn{color:#fff}.hero a.hbtn-solid{color:var(--accent-deep)}
+.readout{padding:var(--s5);min-width:0;margin:0}
+.readout dt{font-size:var(--small);font-weight:600;color:var(--ink-2);margin:0 0 var(--s1)}
+.readout dd{margin:0 0 var(--s5)}
+.readout dd:last-child{margin-bottom:0}
+.claim-loose{font-family:var(--font-display);font-size:1.3rem;line-height:1.2;color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--miss);text-decoration-thickness:2px}
+.claim-bound{font-family:var(--font-display);font-size:1.3rem;line-height:1.24;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.blocked{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s2)}
+.blocked li{font-size:var(--small);line-height:1.4;padding:4px 10px;border-radius:var(--r-sm);background:var(--miss-tint);color:var(--miss);font-weight:600}
+.blocked li::before{content:"Not shown: ";font-weight:400}
+.inst-note{font-size:var(--small);line-height:1.5;color:var(--ink-2);margin:0}
+.inst-fields{border-top:1px solid var(--line);padding:var(--s5)}
+.inst-fields>p:first-child{margin:0 0 var(--s3);font-size:1rem;font-weight:500;color:var(--ink)}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--s3)}
+.fchips button{font:inherit;font-size:var(--small);min-height:36px;padding:0 10px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;max-width:100%;text-align:left;line-height:1.25;transition:border-color .15s,transform .12s}
+.fchips button:hover{border-color:var(--accent)}
+.fchips button i,.legend i{font-style:normal;font-weight:700;font-size:.75rem;width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;flex:none}
+.fchips button[data-s="r"] i,.legend i.r{background:var(--ok-tint);color:var(--ok)}
+.fchips button[data-s="n"] i,.legend i.n{background:var(--accent-tint);color:var(--accent-deep)}
+.fchips button[data-s="m"] i,.legend i.m{background:var(--miss-tint);color:var(--miss)}
+.fchips button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-tint)}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:var(--small);color:var(--ink-2);margin:0 0 var(--s4);padding:0;list-style:none}
+.legend li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.fdetail{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);font-size:.9375rem;line-height:1.5;border-top:1px solid var(--line);padding-top:var(--s4)}
+.fdetail h4{margin:0 0 4px;font-family:var(--font-body);font-size:var(--small);font-weight:600;color:var(--ink-2)}
+.fdetail p{margin:0;color:var(--ink)}
 
-  .fields{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:0;
-    border-top:1px solid var(--rule);
-  }
-  .field{
-    display:grid;
-    grid-template-columns:190px 1fr;
-    gap:1.2rem;
-    padding:0.95rem 0;
-    border-bottom:1px solid var(--rule);
-  }
-  .field .key{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.78rem;
-    color:var(--accent);
-    padding-top:0.15rem;
-  }
-  .field .val{font-size:0.97rem; color:var(--ink);}
-  .note{
-    font-size:0.9rem;
-    color:var(--muted);
-    margin-top:1.1rem;
-  }
+/* ---------- On this page ---------- */
+.toc{background:var(--surface);border-bottom:1px solid var(--line)}
+.toc ul{list-style:none;margin:0;padding:var(--s3) 0;display:flex;gap:var(--s5);overflow-x:auto;scrollbar-width:none;font-size:var(--small);font-weight:500}
+.toc ul::-webkit-scrollbar{display:none}
+.toc a{color:var(--ink-2);text-decoration:none;white-space:nowrap;display:inline-block;padding:var(--s2) 0}
+.toc a:hover{color:var(--accent)}
 
-  .cite-box{
-    background:var(--card);
-    border:1px solid var(--rule);
-    border-radius:3px;
-    padding:1.1rem 1.2rem;
-    position:relative;
-  }
-  .cite-box pre{
-    margin:0;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.8rem;
-    line-height:1.55;
-    white-space:pre-wrap;
-    word-break:break-word;
-    color:var(--ink);
-  }
-  .copy-btn{
-    position:absolute;
-    top:0.7rem;
-    right:0.7rem;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.68rem;
-    border:1px solid var(--rule);
-    background:var(--paper);
-    color:var(--muted);
-    padding:0.3rem 0.55rem;
-    cursor:pointer;
-    border-radius:2px;
-  }
-  .copy-btn:hover{border-color:var(--ink); color:var(--ink);}
+/* ---------- Why a standard: the argument ---------- */
+.why-head{max-width:760px;margin-bottom:var(--s8)}
+.why-head h2{max-width:none}
+.why-head .lead{max-width:60ch;margin:0}
+.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.step{counter-increment:step;display:grid;grid-template-columns:64px minmax(0,5fr) minmax(0,7fr);gap:var(--s6) var(--s7);padding:var(--s8) 0;border-top:1px solid var(--line);align-items:start}
+.step:last-child{padding-bottom:0}
+.step::before{content:counter(step);font-family:var(--font-display);font-weight:700;font-size:3.4rem;line-height:.9;color:var(--accent);letter-spacing:-.04em}
+.step h3{font-size:clamp(1.5rem,2.2vw,1.9rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 var(--s3);text-wrap:balance}
+.step .gist{font-size:1.125rem;line-height:1.5;font-weight:500;margin:0 0 var(--s4)}
+.step p{margin:0 0 var(--s4);line-height:1.65;max-width:56ch}
+.step ul.points{margin:0 0 var(--s4);padding-left:1.15em;max-width:56ch}
+.step ul.points li{margin-bottom:var(--s2);line-height:1.6}
+.ask{margin:var(--s5) 0;padding:var(--s5);background:var(--accent-tint);border-radius:var(--r-md);color:var(--accent-deep)}
+.ask p{font-family:var(--font-display);font-size:1.2rem;line-height:1.35;letter-spacing:-.01em;margin:0 0 var(--s2);max-width:none}
+.ask cite{font-style:normal;font-size:var(--small)}
+.project-note{font-size:var(--small);line-height:1.55;color:var(--ink-2);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4);background:var(--paper)}
+.fig{margin:0;min-width:0}
+.fig figcaption{font-size:var(--small);line-height:1.5;color:var(--ink-2);margin-top:var(--s3)}
+/* step 1: lineage and exchange */
+.lineage{list-style:none;margin:0 0 var(--s6);padding:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.lineage li{display:grid;grid-template-columns:minmax(0,11.5rem) minmax(0,1fr);gap:var(--s4);padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);font-size:.9375rem;line-height:1.45;background:var(--paper);color:var(--ink-2)}
+.lineage li:last-child{border-bottom:0;background:var(--accent);color:#fff}
+.lineage b{font-family:var(--font-display);font-size:1.05rem;color:var(--ink)}
+.lineage li:last-child b{color:#fff}
+.deal{margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.deal div{display:grid;grid-template-columns:minmax(0,11.5rem) minmax(0,1fr);gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.deal dt{font-weight:600}
+.deal dd{margin:0;color:var(--ink-2);line-height:1.55}
+/* step 2: aligned field rows */
+.align-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+.align{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.45;min-width:500px}
+.align th,.align td{text-align:left;vertical-align:top;padding:var(--s3) var(--s3);border-bottom:1px solid var(--line)}
+.align thead th{font-size:var(--small);font-weight:600;color:var(--ink-2);background:var(--paper)}
+.align tbody th{font-family:var(--font-display);font-weight:700;white-space:nowrap}
+.align tbody tr:last-child>*{border-bottom:0}
+.align .mk{display:inline-block;font-size:var(--small);font-weight:600;padding:1px 8px;border-radius:var(--r-sm);white-space:nowrap}
+.align .mk.y{background:var(--ok-tint);color:var(--ok)}
+.align .mk.x{background:var(--miss-tint);color:var(--miss)}
+.align .mk.z{background:var(--accent-tint);color:var(--accent-deep)}
+/* step 3: prose vs structure */
+.pv{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+.pv>div{min-width:0}
+.pv-prose{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s5);background:var(--paper)}
+.pv-prose blockquote{margin:0 0 var(--s3);font-family:var(--font-display);font-size:1.15rem;line-height:1.35}
+.pv-prose p{margin:0;font-size:var(--small);color:var(--ink-2);max-width:none;line-height:1.55}
+.code{margin:0;background:var(--ink);color:#E8ECFA;border-radius:var(--r-md);padding:var(--s5);font-family:var(--font-mono);font-size:var(--small);line-height:1.6;overflow-x:auto;white-space:pre;tab-size:2}
+.code .k{color:#9DB0FF}.code .s{color:#E8ECFA}.code .m{color:#FF9CAB}.code .c{color:#9AA5C4}
+.files{list-style:none;margin:var(--s4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);font-size:.9375rem}
+.files code{font-family:var(--font-mono);font-size:.875rem;overflow-wrap:anywhere}
 
-  footer{
-    margin-top:3rem;
-    font-size:0.85rem;
-    color:var(--muted);
-  }
+/* ---------- Problem: one label, six processes ---------- */
+.fan-word{margin-top:var(--s6);background:var(--accent);color:#fff;border-radius:var(--r-lg);padding:var(--s5) var(--s6) var(--s6)}
+.fan-word strong{display:block;font-family:var(--font-display);font-size:clamp(4.5rem,9vw,7.5rem);line-height:.9;letter-spacing:-.05em}
+.fan-word p{margin:var(--s3) 0 0;font-size:1rem;line-height:1.5;color:rgba(255,255,255,.92)}
+.fan-list{list-style:none;margin:0;padding:0;border-left:3px solid var(--accent)}
+.fan-list li{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);gap:var(--s5);padding:var(--s5) 0 var(--s5) var(--s6);border-bottom:1px solid var(--line)}
+.fan-list li:first-child{padding-top:0}
+.fan-list li:last-child{border-bottom:0;padding-bottom:0}
+.fan-list li::before{content:"";position:absolute;left:0;top:36px;width:22px;border-top:3px solid var(--accent)}
+.fan-list li:first-child::before{top:12px}
+.fan-list h3{margin:0 0 2px;font-size:1.15rem}
+.fan-list .eg{font-size:var(--small);color:var(--ink-2);margin:0;line-height:1.45}
+.fan-list .yes,.fan-list .no{font-size:.9375rem;line-height:1.5;margin:0}
+.fan-list b{display:block;font-size:var(--small);font-weight:600;margin-bottom:2px}
+.fan-list .yes b{color:var(--ok)}
+.fan-list .no b{color:var(--miss)}
 
-  @media (max-width:520px){
-    .wrap{padding:3rem 1.2rem 3.5rem;}
-    h1{font-size:1.65rem;}
-    .field{grid-template-columns:1fr; gap:0.25rem;}
-  }
+/* ---------- Anatomy ---------- */
+.anat{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);box-shadow:0 18px 40px -28px rgba(13,19,38,.35)}
+.anat-list{list-style:none;margin:0;padding:var(--s3);background:var(--paper);border-right:1px solid var(--line)}
+.anat-list button{font:inherit;font-size:.9375rem;width:100%;text-align:left;min-height:44px;padding:var(--s2) var(--s4);border:0;border-radius:var(--r-sm);background:transparent;color:var(--ink);cursor:pointer;font-weight:500;line-height:1.3;transition:background-color .15s}
+.anat-list button:hover{background:var(--accent-tint)}
+.anat-list button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+.anat-list button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.anat-panel{padding:var(--s6)}
+.anat-panel h3{font-size:1.6rem;letter-spacing:-.015em;margin-bottom:var(--s2)}
+.anat-sym{font-family:var(--font-mono);font-size:var(--small);color:var(--accent-deep);background:var(--accent-tint);display:inline-block;padding:2px 8px;border-radius:4px;margin:0 0 var(--s5)}
+.anat-panel h4{font-family:var(--font-body);font-size:var(--small);font-weight:600;color:var(--ink-2);margin:0 0 4px}
+.anat-panel p:not(.anat-sym){margin:0 0 var(--s5);font-size:1.0625rem;line-height:1.6;max-width:52ch}
+.anat-panel p:last-child{margin-bottom:0}
+.tuple{font-family:var(--font-mono);font-size:.9375rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4) var(--s5);margin:var(--s5) 0 var(--s4);overflow-x:auto;white-space:nowrap}
+
+/* ---------- Rule ---------- */
+.rule{background:var(--accent-deep);color:#fff}
+.rule ::selection{background:var(--amber);color:var(--ink)}
+.rule .lead{color:rgba(255,255,255,.88)}
+.rule a:focus-visible{outline-color:#fff}
+.nots{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.28)}
+.nots li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--s5);align-items:baseline;padding:var(--s5) 0;border-bottom:1px solid rgba(255,255,255,.28);font-family:var(--font-display);font-size:clamp(1.2rem,2vw,1.7rem);line-height:1.15;letter-spacing:-.015em}
+.nots em{font-style:normal;font-family:var(--font-body);font-size:1rem;letter-spacing:0;color:rgba(255,255,255,.78)}
+.nots span:last-child{color:rgba(255,255,255,.78)}
+
+/* ---------- Tiers ---------- */
+.ladder{list-style:none;margin:0;padding:0}
+.ladder li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.7fr);gap:var(--s5);padding:var(--s5) 0 var(--s6);background:linear-gradient(90deg,var(--accent) var(--reach),var(--line) var(--reach)) top left/100% 4px no-repeat}
+.ladder h3{margin:0;font-size:1.2rem}
+.ladder p{margin:0;font-size:1rem;line-height:1.55;color:var(--ink-2)}
+.letter{font-family:var(--font-mono);font-size:1rem;font-weight:500;width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;background:var(--accent);color:#fff}
+.ladder li.track{background:none;border-top:2px dashed var(--ink-2);margin-top:var(--s4);padding-bottom:0}
+.ladder li.track .letter{background:var(--surface);color:var(--accent);border:1.5px solid var(--accent)}
+
+/* ---------- Rubric ---------- */
+.rubric{list-style:none;counter-reset:q;margin:0;padding:0;border-top:1px solid var(--line)}
+.rubric li{counter-increment:q;display:grid;grid-template-columns:64px minmax(0,1fr);align-items:baseline;gap:var(--s4);padding:var(--s5) var(--s5) var(--s5) 0;border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.25;letter-spacing:-.01em}
+.rubric li::before{content:counter(q);font-size:2.2rem;font-weight:700;line-height:1;color:var(--accent);text-align:center}
+.rubric li:last-child{background:var(--amber-tint);border-radius:0 0 var(--r-md) var(--r-md);border-bottom-color:transparent}
+.rubric small{display:block;font-family:var(--font-body);font-size:var(--small);letter-spacing:0;color:var(--ink);margin-top:var(--s2);line-height:1.5}
+
+/* ---------- Audit ---------- */
+.finds{margin:0 0 var(--s7);padding:0 0 0 1.4em}
+.finds li{padding:0 0 var(--s5) var(--s3);font-size:1rem;line-height:1.6;color:var(--ink-2);max-width:62ch}
+.finds li::marker{font-family:var(--font-display);font-weight:700;font-size:1.15rem;color:var(--accent)}
+.finds strong{display:block;font-family:var(--font-display);font-size:1.2rem;line-height:1.3;color:var(--ink);margin-bottom:2px}
+.limits{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);border-top:1px solid var(--line);padding-top:var(--s6)}
+.limits ul{margin:0;padding-left:1.1em}
+.limits li{margin-bottom:var(--s3);line-height:1.55;color:var(--ink-2)}
+
+/* ---------- Teaser ---------- */
+.ba{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);box-shadow:0 18px 40px -28px rgba(13,19,38,.35)}
+.ba div{padding:var(--s5) var(--s6)}
+.ba div+div{border-top:5px solid var(--amber)}
+.ba h3{font-size:var(--small);font-family:var(--font-body);font-weight:600;color:var(--ink-2);letter-spacing:0}
+.ba p{margin:0;font-family:var(--font-display);font-size:1.4rem;line-height:1.25;letter-spacing:-.01em}
+.ba .was{color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--miss);text-decoration-thickness:2px}
+.methods{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s5) 0 0;padding:0;list-style:none}
+.methods a{display:inline-flex;align-items:center;min-height:40px;font-size:.9375rem;font-weight:600;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color .15s,background-color .15s}
+.methods a:hover{border-color:var(--accent);background:var(--accent-tint)}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 var(--s5);margin-top:var(--s5);border-radius:var(--r-sm);background:var(--accent);color:#fff;font-weight:600;text-decoration:none;transition:background-color .15s,transform .12s}
+.cta:hover{background:var(--accent-deep)}
+.cta:active{transform:scale(.97)}
+.cta:focus-visible,.methods a:focus-visible,.toc a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* ---------- Abstract and citation ---------- */
+.citeband{background:var(--surface);border-top:1px solid var(--line)}
+.citegrid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s6);max-width:760px}
+.citeband .bib pre{white-space:pre;overflow-x:auto}
+.citeitem{min-width:0}
+.citeitem h3{font-size:1.125rem;margin:0 0 var(--s3)}
+.citeitem p{margin:0 0 var(--s3);line-height:1.6}
+.citetext{font-size:1.0625rem}
+.sharelist{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s2) var(--s4)}
+.sharelist dt{font-weight:600}.sharelist dd{margin:0;overflow-wrap:anywhere}
+.sharelist code{font-family:var(--font-mono);font-size:.875rem}
+.linkbtn{font:inherit;background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.citestatus{grid-column:1/-1;margin:0;min-height:1.4em;font-weight:600;color:var(--ok)}
+@media (max-width:760px){.citegrid{grid-template-columns:minmax(0,1fr)}.sharelist{grid-template-columns:minmax(0,1fr)}.sharelist dd{margin-bottom:var(--s2)}}
+
+.cite{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8)}
+.abstract p{font-size:1.0625rem;line-height:1.7;max-width:var(--measure);margin:0}
+.bib{background:var(--ink);color:#fff;border-radius:var(--r-md);padding:var(--s5)}
+.bib ::selection{background:var(--amber);color:var(--ink)}
+.bib pre{margin:0;font-family:var(--font-mono);font-size:var(--small);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.bib button{font:inherit;font-size:.9375rem;font-weight:600;min-height:40px;padding:0 var(--s4);margin-top:var(--s4);border-radius:var(--r-sm);border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;transition:background-color .15s,transform .12s}
+.bib button:hover{background:rgba(255,255,255,.14)}
+.bib button:active{transform:scale(.97)}
+.bib button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bib [role=status]{display:inline-block;margin-left:var(--s3);font-size:var(--small)}
+.site-footer p{margin:0 0 var(--s3)}
+.site-footer .links{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin:0}
+
+@media (max-width:1040px){
+  .hero-grid,.split,.cite{grid-template-columns:minmax(0,1fr)}
+  .hero-copy,.split-head{position:static}
+  .split{gap:var(--s6)}
+  .step{grid-template-columns:48px minmax(0,1fr);gap:var(--s5)}
+  .step::before{font-size:2.6rem}
+  .step .fig{grid-column:2}
+  .fan-word{display:flex;align-items:center;gap:var(--s5);padding:var(--s4) var(--s5)}
+  .fan-word strong{font-size:3.5rem}
+  .fan-word p{margin:0}
+}
+@media (max-width:720px){
+  .inst-body,.anat,.fdetail,.limits{grid-template-columns:minmax(0,1fr)}
+  .scale{border-right:0;border-bottom:1px solid var(--line)}
+  .anat-list{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}
+  .anat-list button{padding-inline:var(--s2);overflow-wrap:anywhere}
+  .anat-panel{padding:var(--s5)}
+  .fan-list li{grid-template-columns:minmax(0,1fr);gap:var(--s3);padding-left:var(--s5)}
+  .nots li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .ladder li{grid-template-columns:44px minmax(0,1fr);gap:var(--s3) var(--s4)}
+  .ladder li p{grid-column:2}
+  .step{grid-template-columns:minmax(0,1fr);padding:var(--s7) 0}
+  .step .fig{grid-column:1}
+  .lineage li,.deal div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .rubric li{grid-template-columns:44px minmax(0,1fr)}
+  .hero{padding:var(--s7) 0 var(--s8)}
+  .limits{gap:var(--s5)}
+}
+@media (prefers-reduced-motion:reduce){.ceil{transition:none}.home *{transition-duration:.01ms!important}}
+@media print{
+  .hero{background:#fff;color:#000;padding:0 0 24pt}.hero::before,.toc,.hero-actions,.inst-tabs,.fchips,.cta,.bib button{display:none}
+  .hero h1 span,.hero-tldr,.hero-venue,.hero-affil{color:#000}
+  .hero-copy,.split-head{position:static}
+  .band{padding:24pt 0}.rule{background:#fff;color:#000}.rule .lead,.nots em,.nots span:last-child{color:#000}
+  .code,.bib{background:#fff;color:#000;border:1px solid #999}.code span{color:#000!important}
+}
+
+/* ---------- colour carries meaning: ink on paper, amber = ceiling, indigo depth = tier ---------- */
+.hero-hook{color:#fff}
+.ladder li{--tc:var(--tier-a);background:linear-gradient(90deg,var(--tc) var(--reach),var(--line) var(--reach)) top left/100% 6px no-repeat}
+.ladder li:nth-child(2){--tc:var(--tier-v)}.ladder li:nth-child(3){--tc:var(--tier-t)}.ladder li:nth-child(4){--tc:var(--tier-d)}
+.ladder .letter{background:var(--tc);color:var(--ink)}
+.ladder li:nth-child(3) .letter,.ladder li:nth-child(4) .letter{color:#fff}
+.ladder li.track{background:none}
+.ladder li.track .letter{background:var(--surface);color:var(--tier-s);border:1.5px dashed var(--tier-s)}
+.hero-hook{font-family:var(--font-display);font-weight:700;font-size:clamp(1.3rem,2.3vw,1.7rem);line-height:1.2;letter-spacing:-.015em;margin:0 0 var(--s4)}
+
+/* ---------- shortened front page ---------- */
+.why-head{margin-bottom:var(--s6)}
+.ask-wide{max-width:900px;margin:0 0 var(--s7)}
+.ask-wide p{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.3}
+.trio{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s7);counter-reset:trio}
+.trio li{counter-increment:trio;border-top:3px solid var(--ink);padding-top:var(--s4)}
+.trio li::before{content:counter(trio);font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--ink-2)}
+.trio h3{font-size:1.35rem;margin:var(--s1) 0 var(--s3)}
+.trio p{margin:0 0 var(--s3);line-height:1.6}
+.trio a{font-weight:600}
+.doors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+.doors a{display:block;height:100%;padding:var(--s5);border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);text-decoration:none;color:var(--ink);transition:border-color .15s,background-color .15s}
+.doors a:hover{border-color:var(--accent);background:var(--accent-tint)}
+.doors b{display:block;font-family:var(--font-display);font-size:1.25rem;letter-spacing:-.01em;margin-bottom:var(--s2);color:var(--accent)}
+.doors span{display:block;color:var(--ink-2);line-height:1.5}
+.finds{margin-bottom:var(--s5)}
+.finds li{padding-bottom:var(--s3)}
+.finds-note{color:var(--ink-2);margin:0;max-width:62ch}
+.absd{border-top:1px solid var(--line);padding-top:var(--s4)}
+.absd summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.absd p{line-height:1.7;max-width:var(--measure)}
+@media (max-width:900px){.trio{grid-template-columns:minmax(0,1fr);gap:var(--s6)}.doors{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- design review pass ---------- */
+a{color:var(--blue)}
+.site-nav a:not(.btn),.site-footer a,.hero a.hbtn,.doors a,.methods a{color:inherit}
+.hero a.hbtn-solid{color:var(--blue-deep)}
+.hero::before{display:none}
+.hero{padding:var(--s8) 0}
+.hero-copy{position:static}
+.hero-tldr{font-size:1.125rem;margin-bottom:var(--s5)}
+.hero-authors{margin-bottom:var(--s6)}
+details.inst-fields>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:var(--s2);color:var(--ink)}
+details.inst-fields>summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);transition:transform .15s}
+details.inst-fields[open]>summary::before{transform:rotate(45deg)}
+details.inst-fields>summary::-webkit-details-marker{display:none}
+.split{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}
+.split-head{position:static}
+.abs-band{padding:clamp(48px,6vw,80px) 0}
+.abs-text{font-size:1.0625rem;line-height:1.7;max-width:74ch;margin:0;color:var(--ink)}
+.ask,.ask-wide{background:none;border-radius:0;border-left:3px solid var(--ink);padding:0 0 0 var(--s5);color:var(--ink)}
+.trio li::before{content:none}
+.trio li{border-top-width:2px}
+.rule{background:var(--blue-deep);border-top:5px solid var(--amber)}
+.nots em{color:var(--amber);font-weight:600}
+.doors{grid-template-columns:repeat(3,minmax(0,1fr))}
+.doors b{color:var(--ink)}
+.doors a{background:var(--surface)}
+.finds strong{font-size:1.25rem}
+@media (max-width:1040px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.doors{grid-template-columns:minmax(0,1fr)}}
+.why-more{margin:var(--s6) 0 0}
+.cta{color:#fff!important}
+.site-nav a.btn-primary{background:var(--ink);border-color:var(--ink);color:#fff}
 </style>
 </head>
-<body>
-<div class="wrap">
+<body class="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav"><div class="wrap"><a class="brand" href="index.html">Decision-Process Cards</a><nav aria-label="Primary"><a href="index.html" aria-current="page">Overview</a><a href="why.html">Why</a><a href="template.html">The card</a><a href="examples.html">Worked examples</a><a href="compare.html">Compare</a><a class="btn btn-small btn-primary" href="neurips_arxiv_latest.pdf" target="_blank" rel="noopener">Read the paper</a></nav></div></header>
 
-  <header class="hero">
-    <!-- <p class="kicker">Position paper</p> -->
-    <h1>Decision-Process Cards: Rethinking How RL Claims Are Reported</h1>
-    <p class="authors">
-      Anvi Kohli<sup>1</sup>, Vedant Khandelwal<sup>1</sup>, Rishit Agrawal<sup>1</sup>, Rahul Maity<sup>1</sup>, Amit Sheth<sup>1,2</sup>
-    </p>
-    <div class="affils">
-      <div><sup>1</sup>AI Institute, University of South Carolina, USA</div>
-      <div><sup>2</sup>Indian AI Research Organization (IAIRO), India</div>
+<main id="main">
+
+<section class="hero" aria-labelledby="title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-venue">Accepted at NeurIPS 2026 as a position paper</p>
+      <h1 id="title">Decision-Process Cards <span>Rethinking how RL claims are reported</span></h1>
+      <p class="hero-hook">A reward went up. What actually improved?</p>
+      <p class="hero-tldr">Many LLM papers use the label “RL” to describe fundamentally different decision processes. Decision-Process Cards make those differences explicit and help align claims with evidence.</p>
+      <p class="hero-authors">Anvi Kohli, Vedant Khandelwal, Rishit Agrawal, Rahul Maity, Amit Sheth</p>
+      <div class="hero-actions">
+        <a class="hbtn hbtn-solid" href="neurips_arxiv_latest.pdf" target="_blank" rel="noopener">Read the paper</a>
+        <a class="hbtn" href="template.html">See the card</a>
+        <a class="hbtn" href="examples.html">Worked examples</a>
+      </div>
     </div>
-    <div class="actions">
-      <a class="btn primary" href="#" title="Add your paper/DOI link here">Paper</a>
-      <!-- <a class="btn" href="#" title="Add a link to code or DPC templates if released">Code</a> -->
-      <a class="btn" href="#citation">BibTeX</a>
-      <a class="btn" href="examples.html">Examples</a>
+
+    <div class="inst" id="instrument" role="region" aria-label="Claim ceiling instrument">
+      <div class="inst-head">
+        <p id="tabs-label">Pick a method. Its card sets a ceiling on what the result can claim.</p>
+        <div class="inst-tabs" id="tabs" role="group" aria-labelledby="tabs-label"></div>
+      </div>
+      <div class="inst-body">
+        <div class="scale">
+          <p class="scale-cap">How far the claim reaches</p>
+          <ol class="rungs" id="rungs" reversed>
+            <li class="rung" data-t="D"><span>Deployed, adaptive agent</span><small>Tier D</small></li>
+            <li class="rung" data-t="T"><span>Tool or memory agent RL</span><small>Tier T</small></li>
+            <li class="rung" data-t="V"><span>RL with verifiable rewards</span><small>Tier V</small></li>
+            <li class="rung last-main" data-t="A"><span>Response or preference alignment</span><small>Tier A</small></li>
+            <li class="rung side" data-t="S"><span>Search, memory, in-context</span><small>Parallel track S: no reward-driven update</small></li>
+            <li class="ceil" id="ceil" aria-hidden="true"><b>Claim ceiling</b></li>
+          </ol>
+        </div>
+        <dl class="readout" aria-live="polite">
+          <dt>The claim as it is often read</dt>
+          <dd class="claim-loose" id="loose"></dd>
+          <dt>What the card supports</dt>
+          <dd class="claim-bound" id="bound"></dd>
+          <dt>Stronger readings the card blocks</dt>
+          <dd><ul class="blocked" id="blocked"></ul></dd>
+          <dt>Source of this example</dt>
+          <dd><p class="inst-note" id="note"></p></dd>
+        </dl>
+      </div>
+      <details class="inst-fields"><summary>See the ten fields behind this ceiling</summary>
+        <p id="chips-label">Ten fields decide the ceiling. Select one to see what this method reports.</p>
+        <ul class="legend" aria-label="Field marks">
+          <li><i class="r" aria-hidden="true">✓</i>Reported</li>
+          <li><i class="n" aria-hidden="true">–</i>Not applicable</li>
+          <li><i class="m" aria-hidden="true">!</i>Gap that caps the claim</li>
+        </ul>
+        <div class="fchips" id="fchips" role="group" aria-labelledby="chips-label"></div>
+        <div class="fdetail" aria-live="polite">
+          <div><h4>What the paper reports</h4><p id="fentry"></p></div>
+          <div><h4>What that means for the claim</h4><p id="fcons"></p></div>
+        </div>
+      </details>
     </div>
-  </header>
+  </div>
+</section>
 
-  <hr>
+<section class="band abs-band" id="abs" aria-labelledby="abs-h">
+  <div class="wrap split">
+    <div class="split-head"><h2 id="abs-h">Abstract</h2></div>
+    <p class="abs-text">Reinforcement learning (RL) is widely used in large language model (LLM) post-training, reasoning, and agent research. Yet reward gains alone do not identify the decision process being improved. The same terms can refer to fixed-data preference fitting, learned-reward optimization, verifiable-reward RL, inference-time search, tool-mediated control, or deployed policy adaptation, each supporting different scientific conclusions. We argue that papers applying RL to LLMs should include Decision-Process Cards (DPC), a tiered report attached to each claim. It records the state or belief, action granularity, reward and cost source, support assumptions, value or uncertainty object, model interface, and adaptation surface. The DPC is a claim-ceiling device, not a requirement that every paper address every RL challenge. Completion-only preference papers require different evidence than RLVR systems, tool-using agents, or deployed adaptive agents. Our qualitative review of representative work identifies technical progress across multiple settings, but finds limited standardization of their boundaries, assumptions, and evidence requirements. Explicit DPC fields would help reviewers and readers assess what was optimized, the supporting data, reward or verifier validity, constraints, and adaptation surface.</p>
+  </div>
+</section>
 
-  <section class="abstract">
-    <h2>Abstract</h2>
-    <p>
-      Reinforcement Learning is now a central label in LLM post-training, reasoning, and agent research, yet reward gains alone do not identify the decision process being improved. RL means different things in different large language model (LLM) studies, and ambiguity makes it difficult to evaluate what a reported improvement actually demonstrates. The same terms can refer to fixed-data preference fitting, learned-reward optimization, verifiable-reward RL, inference-time search, tool-mediated control, or deployed policy adaptation, each supporting different scientific conclusions.
-    </p>
-    <p>
-      We argue that papers applying RL to LLMs should include Decision-Process Cards (DPC), a tiered, claim-level report of the state or belief, action granularity, reward and cost source, support assumptions, value or uncertainty object, model interface, and adaptation surface underlying the claim. The DPC is a claim-ceiling device, not a requirement that every paper address every RL challenge. Completion-only preference papers require different evidence than RLVR systems, tool-using agents, or deployed adaptive agents.
-    </p>
-    <p>
-      Our review suggests that the evidence does not support the claim that language-model RL is shallow. Instead, it points to substantial progress across multiple settings whose boundaries, assumptions, and evidentiary standards remain weakly standardized. Making DPC fields explicit would allow reviewers and readers to ask what was optimized, under what data support, with which reward or verifier validity, under which constraints, and across which adaptation surface.
-    </p>
-  </section>
 
-  <hr>
-
-  <section>
-    <h2>The nine fields of a Decision-Process Card</h2>
-    <div class="fields">
-      <div class="field"><div class="key">Claim tier</div><div class="val">Prevents one-shot response tuning from be- ing read as agentic control</div></div>
-      <div class="field"><div class="key">State or belief</div><div class="val">Separates completion MDPs from POMDP control and personalization</div></div>
-      <div class="field"><div class="key">Action granularity and horizon</div><div class="val">Exposes whether credit and return seman- tics are assigned at the correct time scale</div></div>
-      <div class="field"><div class="key">Reward and cost</div><div class="val">Makes proxy validity, constraint semantics, and reward hacking inspectable</div></div>
-      <div class="field"><div class="key">Prompt/task support</div><div class="val">Prevents broad prompt coverage from stand- ing in for response or trajectory coverage</div></div>
-      <div class="field"><div class="key">Response/trajectory support</div><div class="val">Converts offline and RLVR claims into au- ditable support claims</div></div>
-      <div class="field"><div class="key">Value and uncertainty</div><div class="val">Distinguishes diversity sampling from epis- temic exploration and calibrated risk</div></div>
-      <div class="field"><div class="key">Model interface</div><div class="val">Distinguishes search over text from model- based control</div></div>
-      <div class="field"><div class="key">Adaptation surface</div><div class="val">Separates context, memory mutation, weight updates, and rollback scopes</div></div>
+<section class="band band-surface" id="why" aria-labelledby="why-h" style="border-top:0">
+  <div class="wrap">
+    <div class="why-head">
+      <h2 id="why-h">RL claims in LLM research need one reporting standard</h2>
+      <p class="lead">The proposal is that the field adopts a shared, structured report for every RL claim, the way it adopted Model Cards for models and Datasheets for datasets.</p>
     </div>
-    <p class="note">A DPC does not ask every paper to solve every RL problem — it asks each claim to state, in these nine terms, exactly which decision process it improved.</p>
-  </section>
+    <blockquote class="ask ask-wide">
+      <p>Every paper that applies RL, or an RL-derived objective, to LLMs should attach a Decision-Process Card to each RL or agentic claim, and reviewers should treat a missing field as a cap on what the claim can support rather than as a penalty on the paper.</p>
+      <cite>The paper’s position, Section 1</cite>
+    </blockquote>
+    <ol class="trio">
+      <li>
+        <h3>One card for every RL claim</h3>
+        <p>Reward gains alone do not say which decision process improved. A short, tiered card does: a DPO paper is not asked for online-RL evidence, and an RLVR paper is not asked for a world model.</p>
+        <a href="template.html">See the card and its ten fields</a>
+      </li>
+      <li>
+        <h3>Claims that line up</h3>
+        <p>When papers carry the same fields, results compare row by row, not optimizer name by optimizer name. Surveys and audits can be built from cards without re-reading every paper.</p>
+        <a href="compare.html">Compare one field across seven results</a>
+      </li>
+      <li>
+        <h3>Readable by people and by agents</h3>
+        <p>More LLM-RL papers appear than anyone can read in full, and people now ask AI assistants to read them. Fixed fields, explicit “not reported” marks and a stated ceiling give an agent something to check, not guess.</p>
+        <a href="assets/cards/cards.json">Open the worked cards as JSON</a>
+      </li>
+    </ol>
+    <p class="why-more"><a class="cta" href="why.html">Read the full case for a standard</a></p>
+  </div>
+</section>
 
-  <hr>
+<section class="band" aria-labelledby="problem">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2 id="problem">One label, six decision processes</h2>
+      <p class="lead">A math model trained with GRPO, a DPO-tuned assistant, a browser agent improved from traces and an inference-time search system can all be described in RL language. They do not improve the same decision process.</p>
+      <div class="fan-word"><strong>RL</strong><p>One word, used for all six. Each supports a different scientific conclusion.</p></div>
+    </div>
+    <ul class="fan-list">
+      <li><div><h3>Fixed-data preference fitting</h3><p class="eg">DPO, IPO, KTO, SimPO</p></div><p class="yes"><b>Can support</b>Preference alignment under dataset and support assumptions.</p><p class="no"><b>Does not show</b>Exploration, online control or safe deployment adaptation.</p></li>
+      <li><div><h3>Learned-reward optimization</h3><p class="eg">PPO-RLHF, RLAIF</p></div><p class="yes"><b>Can support</b>A policy optimized for a learned preference reward, at the response level.</p><p class="no"><b>Does not show</b>Exploration, stateful control or safe adaptation.</p></li>
+      <li><div><h3>Verifiable-reward RL</h3><p class="eg">GRPO, DAPO, DeepSeek-R1</p></div><p class="yes"><b>Can support</b>Verifier-reward policy improvement on covered tasks.</p><p class="no"><b>Does not show</b>Broad reasoning capacity, or agentic competence under shifted verifiers or tasks.</p></li>
+      <li><div><h3>Inference-time search</h3><p class="eg">ReAct, Tree-of-Thoughts, Reflexion</p></div><p class="yes"><b>Can support</b>Search, in-context adaptation or memory improves behavior under stated conditions.</p><p class="no"><b>Does not show</b>Learned policy improvement.</p></li>
+      <li><div><h3>Tool-mediated control</h3><p class="eg">WebGPT, AgentGym-RL, Agent Lightning</p></div><p class="yes"><b>Can support</b>Trace-level agent policy improvement in the specified environments.</p><p class="no"><b>Does not show</b>Deployed persistent control, without cost, versioning, replay, uncertainty or rollback evidence.</p></li>
+      <li><div><h3>Deployed policy adaptation</h3><p class="eg">Continual and test-time adaptive agents</p></div><p class="yes"><b>Can support</b>Adaptation claims, once the update surface, privacy boundary, drift monitoring, evidence threshold and rollback trigger are reported.</p><p class="no"><b>Does not show</b>Safe adaptation by default. Conditioning is not safe adaptation.</p></li>
+    </ul>
+  </div>
+</section>
 
-  <section id="citation">
-    <h2>Citation</h2>
-    <div class="cite-box">
-      <button class="copy-btn" onclick="copyBib()">Copy</button>
-<pre id="bibtex">@misc{kohli2026decisionprocesscards,
-  title        = {Decision-Process Cards: Rethinking How RL Claims Are Reported},
-  author       = {Kohli, Anvi and Khandelwal, Vedant and Agrawal, Rishit and Maity, Rahul and Sheth, Amit},
-  year         = {2026},
-  note         = {Accepted position paper. Replace with venue, volume, and page details once available.},
-  howpublished = {\url{https://REPLACE-WITH-YOUR-GITHUB-USERNAME.github.io/REPLACE-WITH-REPO-NAME/}}
+<section class="band rule" aria-labelledby="rule">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2 id="rule">A missing field caps the claim. It does not lower the score.</h2>
+      <p class="lead">The card does not rank papers by how many RL concepts they use. Response alignment can be strong without a world model. Agentic or adaptive claims need state, support, cost, uncertainty, model and update-surface evidence.</p>
+    </div>
+    <ul class="nots" aria-label="Four distinctions the card keeps apart">
+      <li><span>Fixed-data preference fitting</span><em>is not</em><span>online control</span></li>
+      <li><span>Verifier-reward optimization</span><em>is not</em><span>general agentic competence</span></li>
+      <li><span>Search</span><em>is not</em><span>learned policy improvement</span></li>
+      <li><span>Conditioning</span><em>is not</em><span>safe adaptation</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band band-surface" id="card" aria-labelledby="card-h">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2 id="card-h">Inside the card</h2>
+      <p class="lead">Ten fields, five tiers and five questions for reviewers. The full reference and a blank card to copy are on the card page.</p>
+    </div>
+    <ul class="doors">
+      <li><a href="template.html#fields"><b>Ten fields</b><span>State, action, reward, support, value, model, adaptation and scope: what each one asks an author to report.</span></a></li>
+      <li><a href="template.html#tiers"><b>Five tiers</b><span>The reporting floor rises with the claim, from response alignment to a deployed, adaptive agent.</span></a></li>
+      <li><a href="template.html#review"><b>Five questions for reviewers</b><span>What changed, from what data, under which reward, with what support, and which missing field blocks the stronger claim.</span></a></li>
+      <li><a href="template.html#blank-card"><b>The blank card</b><span>Sixteen items to copy as Markdown, LaTeX or JSON into your own paper.</span></a></li>
+      <li><a href="why.html"><b>The case for a standard</b><span>Why one shared card helps authors, reviewers, surveys and the AI assistants that now read papers.</span></a></li>
+      <li><a href="compare.html"><b>Compare results</b><span>Read any one field, such as the reward source, across all seven worked cards.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="band" aria-labelledby="audit">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2 id="audit">What the audit found</h2>
+      <p class="lead">The review rules out a blanket claim that language-model RL is technically shallow. It finds technical development across several regimes, with uneven maturity and limited standardization of claims.</p>
+    </div>
+    <div>
+      <ol class="finds">
+        <li><strong>Reward sources are usually identifiable, but identifying a source is not validating it.</strong></li>
+        <li><strong>Support matters.</strong></li>
+        <li><strong>Value-free methods do not eliminate value considerations.</strong></li>
+        <li><strong>Agent settings reveal decision-process structure.</strong></li>
+        <li><strong>Not all adaptation is RL.</strong></li>
+      </ol>
+      <p class="finds-note">From a qualitative review of representative method families, coded against the same fixed fields. <a href="neurips_arxiv_latest.pdf" target="_blank" rel="noopener">Read the full audit in the paper</a>.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="band band-surface" aria-labelledby="ex">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2 id="ex">See how a card changes a claim</h2>
+      <p class="lead">Seven worked examples show how a result was reported in its original paper and how it reads with a card: field by field, with what the paper states and what it leaves out.</p>
+      <a class="cta" href="examples.html">Open the examples</a>
+    </div>
+    <div>
+      <div class="ba">
+        <div><h3>As it is often read</h3><p class="was">GRPO improves reasoning.</p></div>
+        <div><h3>With a card</h3><p>GRPO improved verifier-reward performance on covered math prompts under the reported base-policy support, verifier behavior, sampling rule, and length and entropy dynamics.</p></div>
+      </div>
+      <ul class="methods" aria-label="Worked examples">
+        <li><a href="examples.html#instructgpt">PPO-RLHF</a></li>
+        <li><a href="examples.html#dpo">DPO</a></li>
+        <li><a href="examples.html#deepseekmath">GRPO</a></li>
+        <li><a href="examples.html#deepseek-r1">DeepSeek-R1</a></li>
+        <li><a href="examples.html#dapo">DAPO</a></li>
+        <li><a href="examples.html#agent-lightning">Agent Lightning</a></li>
+        <li><a href="examples.html#reflexion">Reflexion</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band citeband" id="cite" aria-labelledby="cite-h">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2 id="cite-h">Cite and share this work</h2>
+      <p class="lead">Accepted at NeurIPS 2026 as a position paper. If you use the card, the tiers or the worked examples, please cite the paper.</p>
+    </div>
+    <div class="citegrid">
+      <div class="citeitem">
+        <h3>Citation</h3>
+        <p id="cite-text" class="citetext">Anvi Kohli, Vedant Khandelwal, Rishit Agrawal, Rahul Maity, and Amit Sheth. Decision-Process Cards: Rethinking How RL Claims Are Reported. Position paper, Advances in Neural Information Processing Systems (NeurIPS), 2026.</p>
+        <p><button type="button" class="btn btn-ghost btn-small" data-copy="cite-text" data-done="Citation copied">Copy citation</button></p>
+      </div>
+      <div class="citeitem">
+        <h3>BibTeX</h3>
+        <div class="bib">
+<pre id="bibtex" tabindex="0">@inproceedings{kohli2026decisionprocesscards,
+  title     = {Decision-Process Cards: Rethinking How RL Claims Are Reported},
+  author    = {Kohli, Anvi and Khandelwal, Vedant and Agrawal, Rishit and Maity, Rahul and Sheth, Amit},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026},
+  note      = {Position paper},
+  url       = {https://decision-process-cards.github.io/dpc-neurips-2026/}
 }</pre>
+          <button type="button" data-copy="bibtex" data-done="BibTeX copied">Copy BibTeX</button>
+        </div>
+      </div>
+      <div class="citeitem">
+        <h3>Share</h3>
+        <dl class="sharelist">
+          <dt>This site</dt><dd><code id="share-url">https://decision-process-cards.github.io/dpc-neurips-2026/</code> <button type="button" class="linkbtn" data-copy="share-url" data-done="Link copied">Copy link</button></dd>
+          <dt>The paper</dt><dd><a href="neurips_arxiv_latest.pdf" target="_blank" rel="noopener">Open the PDF</a></dd>
+          <dt>One worked card</dt><dd>Each example has its own link, for instance <a href="examples.html#dpo">examples.html#dpo</a>.</dd>
+          <dt>For tools and agents</dt><dd><a href="assets/cards/cards.json">All worked cards as JSON</a> and the <a href="assets/dpc.schema.json">card schema</a>.</dd>
+        </dl>
+      </div>
+      <div class="citeitem">
+        <h3>Using a card in your own paper</h3>
+        <p>Copy the <a href="template.html#blank-card">blank card</a>, fill it for each RL or agentic claim, and place it in the main paper or an appendix. Cite this paper where the card appears, so readers and reviewers can look up what each field means.</p>
+      </div>
+      <p class="citestatus" role="status" aria-live="polite" id="copied"></p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>
-    <p>Anvi Kohli, Vedant Khandelwal, Rishit Agrawal, Rahul Maity, Amit Sheth</p>
-  </footer>
+</main>
 
-</div>
+<footer class="site-footer"><div class="wrap">
+  <p><strong>Decision-Process Cards: Rethinking How RL Claims Are Reported.</strong> Accepted at NeurIPS 2026 as a position paper.</p>
+  <p>Anvi Kohli, Vedant Khandelwal, Rishit Agrawal, Rahul Maity, Amit Sheth. AI Institute, University of South Carolina; Indian AI Research Organization (IAIRO), India.</p>
+  <p class="links"><a href="index.html">Overview</a><a href="why.html">Why</a><a href="template.html">The card</a><a href="examples.html">Worked examples</a><a href="compare.html">Compare</a><a href="neurips_arxiv_latest.pdf" target="_blank" rel="noopener">Paper (PDF)</a><a href="index.html#cite">Cite and share</a></p>
+</div></footer>
 
 <script>
-function copyBib(){
-  var text = document.getElementById('bibtex').innerText;
-  var btn = document.querySelector('.copy-btn');
-  function done(ok){ btn.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(function(){ btn.textContent='Copy'; }, 1500); }
-  try{
-    navigator.clipboard.writeText(text).then(function(){done(true);}, function(){done(false);});
-  }catch(e){ done(false); }
-}
-</script>
+(function(){
+  var F=[
+    ["tier","Claim tier"],["state","State or belief"],["action","Action and horizon"],["reward","Reward and cost"],
+    ["psup","Prompt/task support"],["rsup","Response/trajectory support"],["value","Value and uncertainty"],
+    ["model","Model interface"],["adapt","Adaptation surface"],["scope","Policy and evaluation scope"]
+  ];
+  var M=[
+   {id:"GRPO",tier:"V",loose:"“GRPO improves reasoning.”",
+    bound:"GRPO improved verifier-reward performance on covered prompts, under the reported base-policy support, verifier behavior, sampling rule, and length and entropy dynamics.",
+    blocked:["broad reasoning capacity","robustness to verifier shift","agentic competence"],
+    note:"Fields shown for rule-verified GRPO as in DeepSeek-R1-Zero (DeepSeek-AI, 2025). DeepSeekMath, which introduced GRPO, scored outputs with a learned reward model trained on rule labels.",
+    f:{tier:["r","RL with verifiable rewards: group-relative policy-gradient updates from rule-based rewards.","Supports verifier-reward improvement, not preference alignment or agentic control."],
+       state:["r","Prompt and generated prefix; single turn, no tools.","The completion-level view holds only while there are no tools, users or memory."],
+       action:["r","A whole sampled response in a group of 16; terminal reward.","No claims about step-level credit or temporally extended actions."],
+       reward:["m","Answer match, test cases and a format reward. Verifier false-positive and false-negative rates are not reported.","Gains are bounded by verifier validity and say nothing about verifier shift."],
+       psup:["r","Math, code, STEM, logic and general prompts, with category counts.","No transfer to other domains without a cross-domain evaluation."],
+       rsup:["m","Initial pass@1 on AIME is reported. Base-policy pass@k on training prompts and entropy are not.","Cannot separate new capability from sharpening responses the base policy could already reach."],
+       value:["m","Critic-free group-relative baseline. No calibrated uncertainty over the verifier is reported.","No claims about calibrated risk or epistemic exploration."],
+       model:["n","No learned transition, reward or cost model.","Model-based control claims are out of scope."],
+       adapt:["r","Persistent weight update; reference policy refreshed every 400 steps.","Rollback means restoring a checkpoint only."],
+       scope:["r","Policy trained from the base model; math and code benchmarks, pass@1 averaged over repeated samples.","The claim is limited to those benchmarks and decoding settings."]}},
+   {id:"DPO",tier:"A",loose:"“DPO is reinforcement learning for alignment.”",
+    bound:"A policy was fit to prefer dataset-winning responses under a regularized preference objective.",
+    blocked:["exploration","online control","safe deployment adaptation"],
+    note:"Fields shown for DPO (Rafailov et al., 2023). The paper describes the method as “RL-free”: an RL-derived objective trained with a fixed-data classification loss.",
+    f:{tier:["r","Fixed-data preference optimization derived from a KL-regularized preference-RL objective.","Supports preference alignment under comparison-data assumptions, not online exploration or deployed control."],
+       state:["r","Prompt or dialogue context; no external environment state or learned belief.","The completion-level abstraction holds unless tools, users or persistent state are added."],
+       action:["r","Whole response or response pair; terminal comparison, no within-episode discount.","Temporal credit and option claims are not supported."],
+       reward:["r","Pairwise preferences induce an implicit log-ratio reward. A GPT-4 judge is used for evaluation and checked against human raters on one task.","Reward validity depends on preference provenance and the judge. No safety-cost constraint follows."],
+       psup:["r","Prompts from the preference datasets and the reported evaluation sets.","Broad prompt coverage cannot be assumed outside the reported domains."],
+       rsup:["m","Logged preferred and rejected responses. In two of three tasks the data was not sampled from the reference policy, and coverage is not measured.","The method should not be read as discovering unsupported responses."],
+       value:["n","No learned critic is used in the standard objective.","Value-learning or calibrated-risk claims need extra evidence."],
+       model:["n","No transition, observation, reward or cost model of an external environment.","Model-based control and tool-state claims are out of scope."],
+       adapt:["r","Persistent update to policy weights; no memory write or deployment-time update.","Checkpoint rollback differs from memory deletion or tool-state rollback."],
+       scope:["r","Policy initialized from the reference model; held-out prompts, judge win rates and one human comparison.","The gain is claimed for that policy, those prompts and that judge."]}},
+   {id:"PPO-RLHF",tier:"A",loose:"“RLHF aligns language models with human intent.”",
+    bound:"Response-level, reward-driven alignment to the stated preferences of a specific labeler group, on the reported prompt distribution.",
+    blocked:["alignment with users or human values in general","long-horizon or agentic control","a safety guarantee from the KL penalty","safe adaptation in deployment"],
+    note:"Fields shown for the InstructGPT pipeline (Ouyang et al., 2022), which calls its own RL stage a bandit environment.",
+    f:{tier:["r","Reward-driven policy optimization at the response level.","Supports response-level alignment, not agentic control."],
+       state:["r","Prompt plus generated prefix; one prompt, one response.","The contextual-bandit view holds: no tools, users or memory inside the episode."],
+       action:["r","One response per episode, optimized token by token; terminal reward, no discount.","No long-horizon credit claim."],
+       reward:["r","A reward model fit to labeler rankings, plus a KL penalty to the supervised model. Labelers agree with each other 72.6% of the time; cross-validated reward models reach 72.4% accuracy.","Gains are bounded by proxy-reward validity. The KL penalty is not a safety proof."],
+       psup:["r","Customer and labeler-written prompts, over 96% English, with the use-case mix reported.","Behaviour on code and other languages is shown only qualitatively."],
+       rsup:["m","Rankings over 4 to 9 sampled outputs, mostly from supervised policies. Reward-model behaviour away from that support is not reported.","Reward extrapolation is unaudited."],
+       value:["m","A value function initialized from the reward model serves as the critic. Reward-model uncertainty and calibration are not reported.","No calibrated-risk claim."],
+       model:["n","Known token concatenation only; no environment model.","Model-based control is out of scope."],
+       adapt:["m","Weights updated between episodes. The reward model is refreshed across rounds with no versioning reported.","Production use is mentioned without update-surface, drift or rollback evidence."],
+       scope:["r","Policies initialized from the supervised model; prompts from held-out customers, rated mainly by the labeler team that produced the training data. A check with held-out labelers is described as preliminary.","Preference is claimed on that prompt distribution and for those labelers."]}},
+   {id:"Agent Lightning",tier:"T",loose:"“Train any AI agent with RL.”",
+    bound:"Trace-level agent policy improvement in the specified environments, shown as training and test reward curves.",
+    blocked:["deployed persistent control","safe or constrained operation","a credit-assignment result","generality beyond the three demonstrated frameworks"],
+    note:"Fields shown for Agent Lightning (Luo et al., 2025). Deployed control stays blocked without cost, versioning, replay, uncertainty or rollback evidence.",
+    f:{tier:["r","Tool or memory agent RL: LLM weights trained from agent traces.","Supports trace-level improvement, not deployed control."],
+       state:["r","The observation is the LLM input, a visible slice of the agent’s state; modelled as a POMDP.","What approximates the belief is not described."],
+       action:["r","One LLM call is one action; undiscounted sum of rewards.","The hierarchy is nominal: no option-level claim."],
+       reward:["m","Terminal task rewards: answer correctness, or F1 plus a format term. How correctness is checked is not defined, and there is no cost channel.","Reward validity is unaudited, and no safety or resource claim follows."],
+       psup:["r","Spider, MuSiQue and Calc-X tasks. The splits used are not stated.","Limited to those environments."],
+       rsup:["m","Each task is run several times. Group size, base success rate and tool-state coverage are not reported.","Support for the update is unaudited."],
+       value:["m","Every call in an episode receives the same final return; no critic, seeds or variance.","No credit-assignment or uncertainty claim."],
+       model:["n","Transition dynamics are unknown; no planning model.","Model-based control is out of scope."],
+       adapt:["m","LLM weights via the trainer. No environment versions, replay assumptions or rollback.","Deployed persistent control is blocked."],
+       scope:["r","Llama-3.2-3B-Instruct in three agent frameworks; test-set reward curves, with no numeric tables, baselines or seeds.","Improvement is shown as curves, in those environments only."]}},
+   {id:"Reflexion",tier:"S",loose:"“Reflexion agents learn by verbal reinforcement.”",
+    bound:"In-context, memory-based adaptation: stored verbal feedback improves retries of the same task instances, with no reward-driven weight update.",
+    blocked:["reward-driven policy learning in the weights","transfer to unseen tasks","gains independent of inference budget"],
+    note:"Fields shown for Reflexion (Shinn et al., 2023), which states that it reinforces agents “not by updating weights, but instead through linguistic feedback”.",
+    f:{tier:["r","Search, memory or in-context adaptation. The paper states that no weights are updated.","Report as memory-based adaptation, not learned policy improvement."],
+       state:["r","The trajectory plus a memory of the last one to three reflections.","Memory, not weights, carries what was learned."],
+       action:["r","Actions within a trial, and a reflection written after a failed trial.","No temporal-credit claim across trials."],
+       reward:["r","An evaluator inside the loop gates each retry: heuristics, exact match, or self-generated unit tests.","For HotPotQA the loop signal is the reported metric, so those gains are retries with ground-truth feedback."],
+       psup:["r","AlfWorld, HotPotQA and code benchmarks.","Limited to those task sets."],
+       rsup:["m","Retries of the same task instances, seeded with few-shot examples. There is no comparison with best-of-N at an equal inference budget.","Gains cannot be separated from extra attempts, and no held-out transfer of memory is shown."],
+       value:["n","No value model.","No calibrated-risk claim."],
+       model:["n","No environment model.","Model-based control is out of scope."],
+       adapt:["r","Context and episodic memory only: a sliding window per task.","Clearing memory undoes it; no weight rollback is involved."],
+       scope:["r","An LLM actor whose weights do not change; the same instances retried over trials.","Gains hold for retried instances and for strong base models; a weaker model showed no gain."]}}
+  ];
+  var ICON={r:"✓",n:"–",m:"!"},WORD={r:"reported",n:"not applicable",m:"gap that caps the claim"};
+  var $=function(id){return document.getElementById(id)};
+  var cur=0,curF="reward";
+  var tabs=$("tabs"),chips=$("fchips"),rungs=$("rungs"),ceil=$("ceil");
+  var ORDER=["A","V","T","D"];
 
+  M.forEach(function(m,i){
+    var b=document.createElement("button");b.type="button";b.textContent=m.id;
+    b.addEventListener("click",function(){cur=i;render()});tabs.appendChild(b);
+  });
+  F.forEach(function(f){
+    var b=document.createElement("button");b.type="button";b.dataset.k=f[0];
+    b.innerHTML="<i aria-hidden='true'></i><span></span>";
+    b.addEventListener("click",function(){curF=f[0];render()});chips.appendChild(b);
+  });
+
+  function place(){
+    var m=M[cur],el=rungs.querySelector('[data-t="'+m.tier+'"]');
+    ceil.style.transform="translateY("+(el.offsetTop-2)+"px)";
+  }
+  function render(){
+    var m=M[cur];
+    [].forEach.call(tabs.children,function(b,i){b.setAttribute("aria-pressed",i===cur)});
+    $("loose").textContent=m.loose;$("bound").textContent=m.bound;$("note").textContent=m.note;
+    var ul=$("blocked");ul.textContent="";
+    m.blocked.forEach(function(t){var li=document.createElement("li");li.textContent=t;ul.appendChild(li)});
+    var lvl=ORDER.indexOf(m.tier);
+    [].forEach.call(rungs.querySelectorAll(".rung"),function(r){
+      var t=r.dataset.t,over,at=t===m.tier;
+      if(m.tier==="S")over=t!=="S";else over=t==="S"?false:ORDER.indexOf(t)>lvl;
+      r.classList.toggle("over",over);r.classList.toggle("at",at);
+    });
+    [].forEach.call(chips.children,function(b){
+      var k=b.dataset.k,d=m.f[k],name=F.filter(function(x){return x[0]===k})[0][1];
+      b.dataset.s=d[0];b.firstChild.textContent=ICON[d[0]];b.lastChild.textContent=name;
+      b.setAttribute("aria-pressed",k===curF);b.setAttribute("aria-label",name+", "+WORD[d[0]]);
+    });
+    $("fentry").textContent=m.f[curF][1];$("fcons").textContent=m.f[curF][2];
+    place();
+  }
+  render();
+  function rove(group){
+    group.addEventListener("keydown",function(e){
+      var k=e.key;if(k!=="ArrowRight"&&k!=="ArrowLeft"&&k!=="Home"&&k!=="End")return;
+      var bs=[].slice.call(group.querySelectorAll("button")),i=bs.indexOf(document.activeElement);if(i<0)return;
+      e.preventDefault();
+      var j=k==="Home"?0:k==="End"?bs.length-1:(i+(k==="ArrowRight"?1:-1)+bs.length)%bs.length;
+      bs[j].focus();bs[j].click();
+    });
+  }
+  rove(tabs);rove(chips);
+  window.addEventListener("resize",place);
+  window.addEventListener("load",place);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+
+  /* Anatomy of the card (Table 1) */
+
+  [].forEach.call(document.querySelectorAll("[data-copy]"),function(b){
+    b.addEventListener("click",function(){
+      var t=$(b.getAttribute("data-copy")).textContent.trim(),st=$("copied");
+      function done(ok){st.textContent=ok?b.getAttribute("data-done"):"Copy failed. Select the text and copy it manually.";setTimeout(function(){st.textContent=""},2500)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)})}else{done(false)}
+    });
+  });
+})();
+</script>
 </body>
 </html>

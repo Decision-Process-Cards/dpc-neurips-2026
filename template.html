@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The card: template and field reference | Decision-Process Cards</title>
+<meta name="description" content="What a Decision-Process Card is and how to fill one in: the ten fields, the five claim tiers, the stage test, the blank 16-item template, and the FAQ.">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  .t-band{padding:var(--s7) 0 var(--s7)}
+  .t-band h1{font-family:var(--font-display);font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 var(--s4);text-wrap:balance}
+  .t-band p{max-width:62ch;font-size:1.12rem;line-height:1.55;margin:0 0 var(--s5)}
+  .t-tuple{font-family:var(--font-mono);font-size:.95rem;line-height:1.7;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:var(--r-md);padding:var(--s3) var(--s4);display:inline-block;max-width:100%;overflow-wrap:anywhere}
+  .t-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s7);align-items:start;padding-top:var(--s7);padding-bottom:var(--s8)}
+  .t-rail{position:sticky;top:84px;font-size:.9rem}
+  .t-rail h2{font-family:var(--font-body);font-size:.85rem;font-weight:600;color:var(--ink-2);margin:0 0 var(--s3)}
+  .t-rail ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+  .t-rail a{display:block;padding:6px 0 6px var(--s4);margin-left:-1px;border-left:2px solid transparent;color:var(--ink-2);text-decoration:none;line-height:1.3}
+  .t-rail a:hover{color:var(--ink)}
+  .t-rail a[aria-current="true"]{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+  .t-toc-mobile{display:none;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);padding:var(--s3) var(--s4);margin-bottom:var(--s6)}
+  .t-toc-mobile summary{font-weight:600;cursor:pointer}
+  .t-toc-mobile ol{margin:var(--s3) 0 0;padding-left:var(--s5)}
+  .t-toc-mobile li{margin:6px 0}
+  .t-main{min-width:0}
+  .t-sec{scroll-margin-top:88px;padding:0 0 var(--s8)}
+  .t-sec>h2{font-family:var(--font-display);font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1.15;letter-spacing:-.015em;margin:0 0 var(--s4);text-wrap:balance}
+  .t-sec h3{font-family:var(--font-display);font-size:1.2rem;line-height:1.25;margin:var(--s6) 0 var(--s3);text-wrap:balance}
+  .t-sec p,.t-sec li{line-height:1.65}
+  .t-sec p{max-width:var(--measure);margin:0 0 var(--s4);text-wrap:pretty}
+  .t-note{background:var(--accent-tint);border:1px solid #c5cdfa;border-radius:var(--r-md);padding:var(--s4) var(--s5);max-width:var(--measure)}
+  .t-note p:last-child{margin-bottom:0}
+  .t-cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--surface);margin-top:var(--s5)}
+  .t-cmp div{padding:var(--s4);border-left:1px solid var(--line);font-size:.93rem;line-height:1.5}
+  .t-cmp div:first-child{border-left:0}
+  .t-cmp strong{display:block;font-family:var(--font-display);font-size:1.02rem;margin-bottom:4px}
+  .t-cmp .is-dpc{background:var(--accent);color:#fff}
+  /* fields */
+  .t-fields{list-style:none;margin:var(--s5) 0 0;padding:0;border-top:2px solid var(--ink)}
+  .t-field{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:var(--s5);padding:var(--s5) 0;border-bottom:1px solid var(--line)}
+  .t-field h3{margin:0 0 var(--s2);font-size:1.25rem}
+  .t-sym{font-family:var(--font-mono);font-size:.85rem;color:var(--accent-deep);background:var(--accent-tint);border-radius:var(--r-sm);padding:2px 8px;display:inline-block}
+  .t-field dl{margin:0;display:grid;gap:var(--s3)}
+  .t-field dt{font-size:.85rem;font-weight:600;color:var(--ink-2)}
+  .t-field dd{margin:2px 0 0;line-height:1.6;max-width:var(--measure)}
+  .t-field details{margin-top:var(--s3)}
+  details>summary{cursor:pointer}
+  .t-field summary{color:var(--accent);font-weight:600;font-size:.93rem}
+  .t-field details p{margin-top:var(--s3);font-size:.96rem;color:var(--ink)}
+  /* tier selector */
+  .t-tiers{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s4) 0 var(--s5);border:0;padding:0}
+  .t-tiers legend{font-weight:600;margin-bottom:var(--s2);padding:0}
+  .t-tiers label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.93rem;line-height:1.2;min-height:44px}
+  .t-tiers input{position:absolute;opacity:0;width:1px;height:1px}
+  .t-tiers label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+  .t-tiers label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+  .t-tiers b{font-family:var(--font-mono);font-weight:600}
+  .t-tierpanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s5)}
+  .t-tierpanel h3{margin:0 0 var(--s2);font-size:1.05rem}
+  .t-tierpanel ul{margin:0;padding-left:1.1rem}
+  .t-tierpanel li{margin:4px 0;line-height:1.5}
+  .t-tierpanel .t-full{grid-column:1/-1;border-top:1px solid var(--line);padding-top:var(--s4)}
+  .t-tierpanel .t-full p{margin:0;max-width:none}
+  /* stage */
+  .t-olist{counter-reset:n;list-style:none;padding:0;margin:var(--s4) 0;max-width:var(--measure)}
+  .t-olist>li{counter-increment:n;position:relative;padding:var(--s3) 0 var(--s3) 3rem;border-bottom:1px solid var(--line)}
+  .t-olist>li::before{content:counter(n);position:absolute;left:0;top:var(--s3);width:2rem;height:2rem;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--font-mono);font-size:.9rem;display:grid;place-items:center}
+  .t-input{width:100%;max-width:32rem;font:inherit;padding:10px 14px;border:1px solid var(--ink-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);min-height:44px}
+  .t-input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  label.t-lbl{display:block;font-weight:600;margin-bottom:var(--s2)}
+  .t-methods{list-style:none;margin:var(--s4) 0 0;padding:0;border-top:1px solid var(--line)}
+  .t-methods li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,14rem) minmax(0,1fr);gap:var(--s4);padding:var(--s3) 0;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.5}
+  .t-methods strong{font-family:var(--font-display)}
+  .t-methods .t-lab{color:var(--accent-deep);font-weight:600}
+  .t-empty{padding:var(--s5);border:1px dashed var(--ink-2);border-radius:var(--r-md);color:var(--ink-2);max-width:var(--measure)}
+  /* blank card */
+  .t-actions{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin:var(--s4) 0}
+  .t-live{font-size:.9rem;color:var(--ok);font-weight:600;min-height:1.4em}
+  .t-card{padding:0;overflow:hidden}
+  .t-card-head{padding:var(--s5);border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;align-items:baseline}
+  .t-card-head h3{margin:0;font-size:1.35rem}
+  .t-card-head p{margin:0;color:var(--ink-2);font-size:.92rem}
+  .t-items{list-style:none;margin:0;padding:0}
+  .t-item{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;gap:var(--s3);padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);align-items:start}
+  .t-item:last-child{border-bottom:0}
+  .t-item .t-n{font-family:var(--font-mono);color:var(--ink-2);padding-top:2px}
+  .t-item h4{margin:0 0 4px;font-family:var(--font-display);font-size:1.05rem}
+  .t-item p{margin:0;font-size:.95rem;max-width:none}
+  .t-item .t-tags{font-family:var(--font-mono);font-size:.8rem;color:var(--ink-2);white-space:nowrap;padding-top:4px}
+  .t-item .t-req{display:inline-block;font-size:.78rem;font-weight:600;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle;font-family:var(--font-body)}
+  .t-item[data-req="min"] .t-req{background:var(--ok-tint);color:var(--ok)}
+  .t-item[data-req="ext"] .t-req{background:var(--accent-tint);color:var(--accent-deep)}
+  .t-item[data-req="no"]{opacity:.5}
+  .t-item[data-req="no"] .t-req{background:var(--paper);color:var(--ink-2);border:1px solid var(--line)}
+  .t-hide-na .t-item[data-req="no"]{display:none}
+  .t-check{display:inline-flex;gap:8px;align-items:center;font-size:.93rem;min-height:44px}
+  /* bandit */
+  .t-conds{list-style:none;margin:var(--s4) 0;padding:0;max-width:var(--measure)}
+  .t-conds li{border-bottom:1px solid var(--line)}
+  .t-conds label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s3);padding:var(--s3) 0;cursor:pointer;line-height:1.55}
+  .t-conds input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent)}
+  .t-verdict{border-radius:var(--r-md);padding:var(--s4) var(--s5);max-width:var(--measure);border:1px solid var(--line);background:var(--surface)}
+  .t-verdict h3{margin:0 0 var(--s2);font-size:1.1rem}
+  .t-verdict ul{margin:var(--s2) 0 0;padding-left:1.1rem}
+  .t-verdict[data-state="holds"]{background:var(--ok-tint);border-color:#a9dcc6}
+  .t-verdict[data-state="breaks"]{background:var(--miss-tint);border-color:#f0b8c1}
+  /* roles */
+  .t-roles{margin:var(--s4) 0 0;border-top:1px solid var(--line);max-width:52rem}
+  .t-roles div{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:var(--s5);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+  .t-roles dt{font-family:var(--font-display);font-weight:600;font-size:1.05rem}
+  .t-roles dd{margin:0;line-height:1.6}
+  /* faq */
+  .t-faq-group h3{margin-top:var(--s6)}
+  .t-faq details{border-bottom:1px solid var(--line);max-width:52rem}
+  .t-faq summary{padding:var(--s3) 0;font-weight:600;line-height:1.4;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:var(--s2);list-style:none}
+  .t-faq summary::-webkit-details-marker{display:none}
+  .t-faq summary span{font-family:var(--font-mono);font-weight:500;color:var(--ink-2)}
+  .t-faq details[open] summary{color:var(--accent)}
+  .t-faq details p{margin:0 0 var(--s4) 3rem;padding-left:var(--s2)}
+  summary:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+  .on-blue a:focus-visible{outline-color:#fff}
+  @media (max-width:1023px){
+    .t-layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:var(--s6)}
+    .t-rail{display:none}.t-toc-mobile{display:block}
+    .t-cmp{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .t-cmp div:nth-child(3){border-left:0}.t-cmp div:nth-child(n+3){border-top:1px solid var(--line)}
+  }
+  @media (max-width:720px){
+    .t-field,.t-tierpanel,.t-roles div{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+    .t-methods li{grid-template-columns:minmax(0,1fr);gap:2px}
+    .t-item{grid-template-columns:2rem minmax(0,1fr);padding:var(--s4)}
+    .t-item .t-tags{grid-column:2;white-space:normal;padding-top:0}
+    .t-cmp{grid-template-columns:minmax(0,1fr)}.t-cmp div{border-left:0;border-top:1px solid var(--line)}.t-cmp div:first-child{border-top:0}
+    .t-faq summary{grid-template-columns:2.4rem minmax(0,1fr)}.t-faq details p{margin-left:0;padding-left:0}
+    .t-band{padding:var(--s6) 0}
+  }
+  @media print{
+    body.t-printing>*:not(main),body.t-printing .t-rail,body.t-printing .t-toc-mobile,body.t-printing .t-sec:not(#blank-card),body.t-printing #blank-card>*:not(.t-card),body.t-printing .t-band{display:none!important}
+    body.t-printing .t-layout{display:block;padding:0}
+    body.t-printing .t-card{box-shadow:none;border:1px solid #000}
+    body.t-printing .t-item{break-inside:avoid}
+    body.t-printing .t-item[data-req="no"]{display:none}
+  }
+
+  /* ===== pass 3: readability and polish ===== */
+  .t-sec{scroll-margin-top:8px;padding:var(--s7) 0 var(--s7);border-top:1px solid var(--line)}
+  .t-main>.t-sec:first-of-type{border-top:0;padding-top:0}
+  .t-lede{font-size:1.12rem;line-height:1.55;color:var(--ink-2);max-width:var(--measure);margin:0 0 var(--s5)}
+  .t-sec h3{scroll-margin-top:8px}
+  .table thead th{font-size:.875rem}
+  .t-code{max-height:26rem}
+  .t-rail{top:calc(var(--nav-h) + 24px);font-size:.9375rem;max-height:calc(100vh - var(--nav-h) - 48px);overflow:auto}
+  .t-rail h2{font-size:.875rem}
+  .t-rail a{padding:7px 0 7px var(--s4);transition:color .12s var(--ease-out),border-color .12s var(--ease-out)}
+  .t-rail a:hover{border-left-color:var(--ink-2)}
+  .t-rail a[aria-current="true"]{border-left-color:var(--accent)}
+  .t-cmp div{font-size:.9375rem}
+  /* disclosure affordance */
+  .t-disc>summary,.t-field summary,.t-faq summary{list-style:none}
+  .t-disc>summary::-webkit-details-marker,.t-field summary::-webkit-details-marker{display:none}
+  .t-disc>summary::before,.t-field summary::before{content:"";display:inline-block;width:.5em;height:.5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:.7em;transition:transform .15s var(--ease-out);position:relative;top:-.1em}
+  .t-disc[open]>summary::before,.t-field details[open] summary::before{transform:rotate(45deg)}
+  .t-disc>summary{font-weight:600;color:var(--accent);padding:var(--s3) 0;min-height:44px;display:flex;align-items:center}
+  .t-disc>summary:hover,.t-field summary:hover{color:var(--accent-deep)}
+  /* field summary table */
+  .t-fsum th a{color:var(--ink);text-decoration-color:var(--line)}
+  .t-fsum th a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+  .t-fsum td:last-child{white-space:nowrap}
+  .t-fsum .t-num{font-family:var(--font-mono);color:var(--ink-2);font-weight:400;margin-right:.6em}
+  /* field entries */
+  .t-fields{border-top:2px solid var(--ink)}
+  .t-field{grid-template-columns:minmax(0,14rem) minmax(0,1fr);scroll-margin-top:8px;padding:var(--s4) 0 var(--s3)}
+  .t-field h3{font-size:1.3rem;margin:0 0 var(--s2)}
+  .t-sym{font-size:.875rem}
+  .t-why{font-size:1.1rem;line-height:1.5;margin:0 0 var(--s4);max-width:var(--measure);font-weight:500}
+  .t-objlabel,.t-field dt{font-size:.875rem;font-weight:600;color:var(--ink-2);margin:0 0 var(--s2)}
+  .t-objs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;max-width:52rem}
+  .t-objs li{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);padding:3px 10px;font-size:.9375rem;line-height:1.45}
+  .t-field summary{font-size:.9375rem;min-height:44px;display:inline-flex;align-items:center}
+  .t-field details p{font-size:1rem;margin-top:0}
+  .t-src{font-size:.875rem;color:var(--ink-2)}
+  /* tiers */
+  .t-tiers label{font-size:.9375rem;transition:background-color .12s var(--ease-out),border-color .12s var(--ease-out)}
+  .t-tiers label:hover{border-color:var(--accent)}
+  .t-tierpanel li::marker{color:var(--accent)}
+  /* methods */
+  .t-methods li{font-size:.9375rem}
+  /* blank card as an artefact */
+  .t-card{border:1.5px solid var(--ink);border-radius:var(--r-md);box-shadow:0 1px 0 rgba(13,19,38,.05),0 30px 60px -30px rgba(17,28,107,.38)}
+  .t-card-head{background:var(--surface);border-bottom:1.5px solid var(--ink);padding:var(--s5) var(--s6);align-items:center}
+  .t-card-head h3{font-size:1.6rem;letter-spacing:-.02em}
+  .t-card-head p{font-size:.9375rem;color:var(--ink)}
+  .t-card-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line);font-size:.9375rem}
+  .t-card-meta div{padding:var(--s3) var(--s6);display:flex;gap:var(--s3);align-items:baseline;border-right:1px solid var(--line)}
+  .t-card-meta div:last-child{border-right:0}
+  .t-card-meta span{color:var(--ink-2);white-space:nowrap}
+  .t-card-meta i{flex:1;border-bottom:1px dotted var(--ink-2);height:1.2em}
+  .t-item{grid-template-columns:2.4rem minmax(0,1fr) auto;padding:var(--s4) var(--s6)}
+  .t-item .t-n{font-size:1rem}
+  .t-item h4{font-size:1.1rem;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+  .t-item p{font-size:1rem;line-height:1.55;max-width:60rem}
+  .t-item .t-tags{font-size:.875rem}
+  .t-item .t-req{font-size:.875rem;margin-left:0;padding:1px 10px}
+  .t-item[data-req="no"]{opacity:1;background:var(--paper)}
+  .t-item[data-req="no"] h4,.t-item[data-req="no"] p,.t-item[data-req="no"] .t-n{color:var(--ink-2)}
+  .t-ans{display:block;margin-top:var(--s3);height:2.6em;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.3em - 1px),var(--line) calc(1.3em - 1px),var(--line) 1.3em)}
+  .t-item[data-req="no"] .t-ans{display:none}
+  .t-card .ceiling-bar{padding:var(--s4) var(--s6);font-size:1rem}
+  .t-live{font-size:.9375rem}
+  .t-check{font-size:.9375rem}
+  /* bandit: conditions beside the verdict */
+  .t-bandit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s6);align-items:start;margin:var(--s4) 0}
+  .t-bandit .t-conds{margin:0;max-width:none;border-top:1px solid var(--line)}
+  .t-bandit .t-verdict{position:sticky;top:calc(var(--nav-h) + 24px);max-width:none}
+  .t-conds label:hover{background:var(--accent-tint)}
+  .t-conds label{padding:var(--s3) var(--s2)}
+  .t-verdict li{margin:var(--s2) 0;line-height:1.55}
+  /* roles and faq use the width */
+  .t-roles,.t-faq details{max-width:60rem}
+  .t-faq summary{min-height:44px;align-items:center;cursor:pointer}
+  .t-faq summary:hover{color:var(--accent)}
+  .t-faq summary span{font-size:.875rem}
+  .t-subs{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+  .t-subs li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 14px;font-size:.9375rem}
+  /* machine-readable */
+  .t-code{background:var(--ink);color:#E8ECFA;border-radius:var(--r-md);padding:var(--s5);overflow:auto;font-family:var(--font-mono);font-size:.875rem;line-height:1.6;margin:var(--s4) 0;max-width:60rem;tab-size:2}
+  .t-code:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .t-count{font-size:.9375rem;color:var(--ink-2);margin-top:var(--s2)}
+  @media (max-width:1023px){
+    .t-bandit{grid-template-columns:minmax(0,1fr)}
+    .t-bandit .t-verdict{position:static}
+  }
+  @media (max-width:720px){
+    .t-sec{padding:var(--s6) 0}
+    .t-field{grid-template-columns:minmax(0,1fr);gap:var(--s2);padding:var(--s4) 0}
+    .t-fsum td:last-child{white-space:normal}
+    .t-fsum thead th:nth-child(3),.t-fsum td:nth-child(3){display:none}
+    .t-fsum tbody th{min-width:0;width:40%}
+    .t-fsum th,.t-fsum td{padding:var(--s3)}
+    .t-fsum .t-num{display:none}
+    .t-card-head,.t-item,.t-card .ceiling-bar{padding-left:var(--s4);padding-right:var(--s4)}
+    .t-card-meta{grid-template-columns:minmax(0,1fr)}
+    .t-card-meta div{padding:var(--s3) var(--s4);border-right:0;border-bottom:1px solid var(--line)}
+    .t-card-meta div:last-child{border-bottom:0}
+    .t-item{grid-template-columns:2rem minmax(0,1fr)}
+    .t-actions .btn{flex:1 1 auto}
+    .t-ans{display:none}
+    .t-item{padding-top:var(--s3);padding-bottom:var(--s3)}
+    #stage .table{min-width:720px}
+    .t-roles div{padding:var(--s3) 0}
+  }
+  @media print{
+    body.t-printing .t-card{border:1px solid #000;border-radius:0}
+    body.t-printing .t-sec{border:0;padding:0}
+    body.t-printing .t-item[data-req="no"]{display:none!important}
+    body.t-printing .t-ans{height:5.2em}
+    .t-code{background:#fff;color:#000;border:1px solid #000}
+  }
+  .t-tiers label:has(input:checked) .tier-dot{box-shadow:0 0 0 1.5px #fff}
+  a{color:var(--blue)} .site-nav a:not(.btn),.site-footer a,.t-rail a{color:inherit} .t-rail a[aria-current="true"]{color:var(--ink)}
+  .t-cmp .is-dpc{background:var(--surface);color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav"><div class="wrap"><a class="brand" href="index.html">Decision-Process Cards</a><nav aria-label="Primary"><a href="index.html">Overview</a><a href="why.html">Why</a><a href="template.html" aria-current="page">The card</a><a href="examples.html">Worked examples</a><a href="compare.html">Compare</a><a class="btn btn-small btn-primary" href="neurips_arxiv_latest.pdf" target="_blank" rel="noopener">Read the paper</a></nav></div></header>
+
+<main id="main">
+<div class="on-blue t-band">
+  <div class="wrap">
+    <h1>The Decision-Process Card</h1>
+    <p class="tagline">Ten fields. One question: how far does this claim reach?</p>
+    <p>A Decision-Process Card is a short, tiered report attached to a paper&rsquo;s RL or agentic claim. It records the decision process the claim depends on, so that the claim reaches as far as the evidence and no further.</p>
+    <div class="t-tuple" aria-label="The DPC tuple">DPC = (tier, O, H, B, A, &Pi;, D<sub>data</sub>, R, C, U, M, E, U<sub>adapt</sub>)</div>
+  </div>
+</div>
+
+<div class="wrap t-layout">
+  <nav class="t-rail" aria-label="On this page">
+    <h2>On this page</h2>
+    <ol id="rail"></ol>
+  </nav>
+
+  <div class="t-main">
+    <details class="t-toc-mobile"><summary>On this page</summary><ol id="toc-mobile"></ol></details>
+
+    <section class="t-sec" id="what">
+      <h2>What a card is</h2>
+      <p><strong>The unit is the claim.</strong> A card is attached to a paper&rsquo;s RL or agentic claim, not to a model, a dataset, or a deployed system. It asks authors to specify the decision process on which the claim depends, without requiring them to solve all RL problems. A system with several stages receives one card per stage on whose claim it relies.</p>
+      <p><strong>It is a claim-ceiling device.</strong> Fields can be marked not applicable, but omissions constrain the claim. A missing field matters only when the paper&rsquo;s claim depends on it. Missing fields do not lower a paper&rsquo;s quality score; they limit which stronger interpretations reviewers should accept.</p>
+      <p><strong>It is tiered.</strong> A completion-only DPO or RLHF paper need not learn a world model. An RLVR paper, a tool or memory agent, and a deployed adaptive agent each need more. The card also lets search, imitation, or preference-fitting papers state their results without being judged against an inappropriate online-RL standard.</p>
+
+      <h3>How it differs from other reporting cards</h3>
+      <p>The DPC belongs to the same documentation lineage but has a different unit and purpose.</p>
+      <div class="t-cmp">
+        <div><strong>Model Cards</strong>Document trained models and intended-use evaluation.</div>
+        <div><strong>Datasheets</strong>Document dataset motivation, composition, collection, and use.</div>
+        <div><strong>Reward Reports</strong>Document deployed and iteratively updated systems by tracking what they optimize over time.</div>
+        <div class="is-dpc"><strong>Decision-Process Card</strong>Attached to a paper&rsquo;s RL or agentic claim and tiered by claim strength. It bounds what a result supports about a decision process.</div>
+      </div>
+    </section>
+
+    <section class="t-sec" id="fields">
+      <h2>The ten fields</h2>
+      <p>Each field names one part of the decision process, and each exists to stop one unsupported inference. The symbols show where the field sits in the formal tuple.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="The ten fields at a glance">
+        <table class="table t-fsum"><thead><tr><th scope="col">Field</th><th scope="col">Why reviewers need it</th><th scope="col">Tuple</th></tr></thead><tbody id="field-sum"></tbody></table>
+      </div>
+      <details class="t-disc" id="field-details" open><summary>What to report in each field</summary>
+        <ol class="t-fields" id="field-list"></ol>
+      </details>
+    </section>
+
+    <section class="t-sec" id="separations">
+      <h2>Separations that need care</h2>
+      <p class="t-lede">Three places where a card is most often filled in loosely. Read these before writing the action, adaptation and reward entries.</p>
+      <h3>Action granularity is not the discount factor</h3>
+      <p>The action field says what can be chosen, while the horizon or discount convention says how returns assign credit over time. Conflating the two lets token-level optimization be misread as hierarchical or long-horizon control.</p>
+      <h3>Adaptation surfaces roll back separately</h3>
+      <p>The adaptation field separates context changes, memory writes, tool-state changes, reward or judge-model updates, and persistent weight or adapter updates. Rolling back a checkpoint does not delete deployed memory, and deleting a memory entry does not undo a weight update.</p>
+      <h3>The judge and the policy</h3>
+      <p>Reward and judge fields should expose the relation between the evaluator and the trained policy. If an LLM supplies preference labels, rewards, verifier judgments, or evaluation scores, the DPC should identify the judge model family and prompt or rubric. It should also report calibration or disagreement checks and any shared training data, model lineage, or deployment incentives with the policy. This matters because LLM-as-judge evaluations can exhibit self-preference and shared blind spots.</p>
+    </section>
+
+    <section class="t-sec" id="tiers">
+      <h2>Claim tiers</h2>
+      <p>The standard is claim-dependent, not one-size-fits-all. RL with verifiable rewards carries every response-alignment field, and a deployed agent carries every tool-agent field. Search, memory and in-context adaptation is a parallel track: it applies in place of the reward-driven tiers unless the paper also trains a policy.</p>
+      <fieldset class="t-tiers" id="tier-select"><legend>Claim tier</legend></fieldset>
+      <div class="t-tierpanel" id="tier-panel" aria-live="polite"></div>
+      <div class="t-note" style="margin-top:var(--s5)"><p><strong>Claim boundary.</strong> The DPC does not rank papers by how many RL concepts they use. It bounds the claim: response alignment can be strong without a world model, while agentic or adaptive claims need state, support, cost, uncertainty, model, and update-surface evidence.</p></div>
+    </section>
+
+    <section class="t-sec" id="stage">
+      <h2>Which stage are you reporting?</h2>
+      <p>The taxonomy classifies individual stages within LLM pipelines. A system name is not an RL classification: one system can combine imitation, reward modeling, preference optimization, and RL stages.</p>
+      <h3>The stage-level test</h3>
+      <p>A stage supports reward-driven policy or control claims only when all five objects are present or explicitly approximated:</p>
+      <ol class="t-olist">
+        <li>a policy, controller, or learned decision rule whose future actions change;</li>
+        <li>a reward, return, cost, or preference functional that evaluates decisions;</li>
+        <li>a data-generating distribution, stated as on-policy, off-policy, fixed-data, simulated, or mixed;</li>
+        <li>an update that performs policy improvement, control improvement, or value learning used for such improvement;</li>
+        <li>an evaluation distribution under which the improved policy or controller is claimed to perform better.</li>
+      </ol>
+      <p>Reward models, critics, verifiers, search procedures, or memories are not sufficient by themselves. They are components of a decision process unless they are coupled to a reward-driven policy update.</p>
+
+      <h3>Stage types</h3>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Stage types">
+      <table class="table">
+        <thead><tr><th scope="col">Stage type</th><th scope="col">Criterion</th><th scope="col">Examples</th><th scope="col">Claim that remains valid</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Reward-driven policy/control optimization</th><td>Reward/preference/cost-driven policy or control improvement under a stated data process</td><td>PPO-RLHF, ReMax, RLOO, GRPO/RLVR, SCoRe, OREO, AgentGym-RL, Agent Lightning, LOOP, constrained RLHF stages</td><td>Policy was optimized for a specified decision objective</td></tr>
+          <tr><th scope="row">Fixed-data preference optimization derived from regularized RL</th><td>Objective is derived from regularized RL or preference RL, but training is fixed-data supervised/direct fitting</td><td>DPO, IPO, KTO, SLiC-HF, RRHF, ORPO, SimPO, &chi;PO</td><td>Preference alignment under dataset/support assumptions</td></tr>
+          <tr><th scope="row">Search, memory, or sequence modeling without reward-driven policy updates</th><td>Uses search, trajectories, rewards, memory, or RL algorithms without a reward-driven policy update for the stage</td><td>Decision Transformer, Trajectory Transformer, Algorithm Distillation, ICPI, ReAct, Tree-of-Thoughts, Reflexion, Voyager stages</td><td>Sequence modeling, search, in-context adaptation, or memory improves behavior under stated conditions</td></tr>
+          <tr><th scope="row">Non-RL comparator</th><td>Likelihood-only training, imitation, filtering, selection, or evaluation without a policy update</td><td>Pretraining, SFT, rejection sampling, best-of-N inference</td><td>Feedback or data selection affected outputs, but no RL update occurred</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Stage type and claim tier are different axes</h3>
+      <p>The stage type says which mechanism changed behavior; the claim tier says how far the claim reaches. A reward-driven stage can sit in any of the reward-driven tiers depending on its scope: a GRPO run on static math prompts is an RLVR-tier claim, while the same optimizer applied to a browser agent is a tool-agent claim. A fixed-data preference stage normally sits in the response/preference tier. Search, memory, and in-context methods use the non-RL adaptation tier, and move to the deployed tier only when memory or other state persists across users or sessions. Non-RL comparators need no tier of their own; they are reported as baselines for whichever tier the paper&rsquo;s main claim occupies.</p>
+
+      <h3 id="lookup">Look up a method</h3>
+      <p>Type a method name to see how the paper classifies it and why the label matters.</p>
+      <label class="t-lbl" for="method-q">Method or family name</label>
+      <input class="t-input" id="method-q" type="search" autocomplete="off" placeholder="For example DPO, Reflexion, GRPO&hellip;">
+      <p id="method-count" class="t-count" aria-live="polite"></p>
+      <ul class="t-methods" id="method-list"></ul>
+      <p><button class="btn btn-small btn-ghost" type="button" id="method-more" hidden>Show all 34 methods</button></p>
+      <div class="t-empty" id="method-empty" hidden>No method on this page matches that name. Try a shorter name or a family, such as &ldquo;PPO&rdquo; or &ldquo;Transformer&rdquo;, or clear the box to see every method the paper classifies. For a method that is not listed, apply the five-object stage test above.</div>
+    </section>
+
+    <section class="t-sec" id="blank-card">
+      <h2>The blank card</h2>
+      <p class="t-lede">This is the card itself: the 16 items of Appendix B. Pick your tier above, then copy or print it.</p>
+      <p>Copy this card into the main paper or an appendix. Mark a field n/a when it does not apply, and answer each remaining field in one to three sentences. An omitted field caps the claim; it does not lower the paper&rsquo;s quality score.</p>
+      <p>Tags show the claim tiers for which the field is part of the minimum card: <span class="t-sym">A</span> response/preference alignment, <span class="t-sym">V</span> RL with verifiable rewards (which also carries the A fields), <span class="t-sym">T</span> tool/memory agent RL, <span class="t-sym">D</span> deployed/adaptive agent (which also carries the T fields), and <span class="t-sym">S</span> search, memory, or in-context adaptation without a reward-driven update. Fields tagged <span class="t-sym">ext.</span> are extended fields to include when the claim depends on them.</p>
+      <div class="t-actions">
+        <button class="btn btn-primary" type="button" id="copy-md">Copy as Markdown</button>
+        <button class="btn btn-ghost" type="button" id="copy-tex">Copy as LaTeX</button>
+        <button class="btn btn-ghost" type="button" id="copy-json">Copy as JSON</button>
+        <button class="btn btn-ghost" type="button" id="print-card">Print this card</button>
+        <label class="t-check"><input type="checkbox" id="hide-na"> Hide items outside this tier</label>
+      </div>
+      <p class="t-live" id="copy-live" role="status" aria-live="polite"></p>
+      <div class="sheet t-card" id="card">
+        <div class="t-card-head"><h3>Decision-Process Card</h3><p><span class="tier-chip" id="card-tier" data-tier="A"></span></p></div>
+        <div class="t-card-meta" aria-hidden="true"><div><span>Paper</span><i></i></div><div><span>Claim</span><i></i></div></div>
+        <ol class="t-items" id="item-list"></ol>
+        <div class="ceiling-bar"><strong>An omitted field caps the claim.</strong> It does not lower the paper&rsquo;s quality score.</div>
+      </div>
+    </section>
+
+    <section class="t-sec" id="machine">
+      <h2>Machine-readable card</h2>
+      <p>Fixed field names plus an explicit status on every field let a program extract a claim and compare it with claims in other papers, instead of inferring the decision process from the text. The JSON below is this site&rsquo;s proposed machine-readable rendering of the Appendix B template (version 0.1). It is published by this site as a companion to the paper’s template, so tools and agents can read the same card people do.</p>
+      <p>Put the JSON file in the paper&rsquo;s supplementary material or repository, alongside the card in the PDF. Each field carries a value, a status (<code>reported</code>, <code>not_applicable</code> or <code>not_reported</code>) and the place in the paper that supports it. Item 1 of the template maps to the top-level <code>claim</code>, <code>tier</code> and <code>stage_type</code>; item 16 maps to <code>overreads_blocked</code>.</p>
+      <p><a href="assets/dpc.schema.json">JSON Schema for a card</a> &nbsp; <a href="assets/cards/cards.json">The worked example cards as JSON</a></p>
+      <h3>A short filled example</h3>
+      <p>An illustrative excerpt for a DPO-style claim, with values taken from the paper&rsquo;s own DPO card (Table 12). Use &ldquo;Copy as JSON&rdquo; on the blank card for the full set of fields for your tier.</p>
+      <pre class="t-code" tabindex="0" id="json-example"></pre>
+    </section>
+
+    <section class="t-sec" id="bandit">
+      <h2>When the simple view is enough</h2>
+      <p>Autoregressive generation can be written as a token-level decision process. Under a whole-response action abstraction, it collapses to a contextual bandit if five conditions hold.</p>
+      <div class="t-bandit">
+        <ol class="t-conds" id="cond-list"></ol>
+        <div class="t-verdict" id="cond-verdict" aria-live="polite"></div>
+      </div>
+      <p style="margin-top:var(--s4)">These assumptions explain why early RLHF and many RLVR tasks are tractable: internal token dynamics are known, prompts can be reset, pretrained support is strong, and rewards are terminal or weakly shaped. If the reward model or judge changes between update batches, each frozen snapshot can still be analyzed as response-level optimization, but the overall training process is nonstationary, so authors should report reward-model versioning, data refreshes, and drift checks.</p>
+    </section>
+
+    <section class="t-sec" id="review">
+      <h2>Using it in review</h2>
+      <p class="t-lede">For reviewers and area chairs: five questions to ask in order, then what each group in the process should do.</p>
+      <h3>Five questions for reviewers</h3>
+      <ol class="t-olist">
+        <li>What policy or controller changed?</li>
+        <li>What generated the update data?</li>
+        <li>What reward, verifier, judge, or cost signal is trusted, and why?</li>
+        <li>What support or coverage evidence keeps the update inside a plausible data regime?</li>
+        <li>What stronger claim is being implied, and which missing DPC field blocks it?</li>
+      </ol>
+      <h3>Who does what</h3>
+      <dl class="t-roles">
+        <div><dt>Authors</dt><dd>Include a DPC whenever a paper claims RL, agentic improvement, or adaptation. A minimal response-alignment card can be short; an agent/deployment card should include trace and safety infrastructure. The card should appear in the main paper or appendix, not only in code.</dd></div>
+        <div><dt>Reviewers</dt><dd>Match claims to DPC tiers. A DPO paper can be accepted as strong preference optimization without online-RL evidence. A GRPO/RLVR paper should not be asked for a world model on static math tasks, but should be asked for verifier coverage, base support, entropy/length dynamics, and reward failures. A tool-agent paper should be asked for observation/action schemas, side effects, costs, support, reset assumptions, and rollback.</dd></div>
+        <div><dt>Benchmark builders</dt><dd>Expose decision-process structure: temporally extended actions, plans, tool macros, memory operations, costs, irreversible actions, environment versions, and replay protocols. Benchmarks that use LLM judges or verifiers should report construct validity, reliability, contamination controls, task-family strata, and statistical uncertainty.</dd></div>
+        <div><dt>Labs and recipe authors</dt><dd>Release feasible substitutes when full disclosure is unsafe or proprietary (listed below). Resource budgets matter because verifier calls, human queries, rollouts, environment resets, context length, API costs, and reward serving shape which RL claims are reproducible.</dd></div>
+        <div><dt>Deployment studies</dt><dd>Treat adaptation as an auditable lifecycle: permitted update surfaces, data retention, privacy boundaries, drift tests, OPE or shadow evaluation, rollback triggers, and cumulative constraint budgets. These fields matter most when user preferences, external tools, or memory states are nonstationary.</dd></div>
+      </dl>
+      <h3>When full disclosure is not possible</h3>
+      <p>Feasible substitutes are preferable to opaque claims when complete disclosure is impossible. The paper lists:</p>
+      <ul class="t-subs">
+        <li>behavior-policy summaries</li><li>reward/verifier cards</li><li>support maps</li><li>aggregate trace schemas</li><li>constraint frontiers</li><li>calibration reports</li><li>resource budgets</li>
+      </ul>
+    </section>
+
+    <section class="t-sec t-faq" id="faq">
+      <h2>Frequently asked questions</h2>
+      <p class="t-lede">The 27 questions and answers of Appendix J, word for word, grouped by topic.</p>
+      <label class="t-lbl" for="faq-q">Filter the 27 questions</label>
+      <input class="t-input" id="faq-q" type="search" autocomplete="off" placeholder="For example judge, DPO, not applicable&hellip;">
+      <p id="faq-count" class="t-count" aria-live="polite"></p>
+      <div id="faq-list"></div>
+      <div class="t-empty" id="faq-empty" hidden>No question matches that text. Try a single word such as &ldquo;tier&rdquo;, &ldquo;safety&rdquo; or &ldquo;review&rdquo;, or clear the box to see all 27 questions.</div>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <p><strong>Decision-Process Cards: Rethinking How RL Claims Are Reported.</strong> Anvi Kohli, Vedant Khandelwal, Rishit Agrawal, Rahul Maity, Amit Sheth. AI Institute, University of South Carolina; Indian AI Research Organization (IAIRO). Accepted at NeurIPS 2026 as a position paper.</p>
+  <p><a href="index.html">Overview</a> &nbsp; <a href="why.html">Why</a> &nbsp; <a href="template.html">The card</a> &nbsp; <a href="examples.html">Worked examples</a> &nbsp; <a href="compare.html">Compare</a> &nbsp; <a href="neurips_arxiv_latest.pdf" target="_blank" rel="noopener">Paper (PDF)</a> &nbsp; <a href="index.html#cite">Cite and share</a></p>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+function el(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---------- contents ---------- */
+var SECTIONS=[["what","What a card is"],["fields","The ten fields"],["separations","Separations that need care"],["tiers","Claim tiers"],["stage","Which stage are you reporting?"],["blank-card","The blank card"],["machine","Machine-readable card"],["bandit","When the simple view is enough"],["review","Using it in review"],["faq","Frequently asked questions"]];
+SECTIONS.forEach(function(s){
+  $("#rail").appendChild(el("li",null,'<a href="#'+s[0]+'">'+s[1]+'</a>'));
+  $("#toc-mobile").appendChild(el("li",null,'<a href="#'+s[0]+'">'+s[1]+'</a>'));
+});
+if("IntersectionObserver" in window){
+  var links={};document.querySelectorAll("#rail a").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].removeAttribute("aria-current");links[e.target.id].setAttribute("aria-current","true")}})},{rootMargin:"-15% 0px -75% 0px"});
+  SECTIONS.forEach(function(s){io.observe(document.getElementById(s[0]))});
+}
+
+/* ---------- fields (Table 1, tuple mapping, Appendix C) ---------- */
+var FIELDS=[
+{n:"Claim tier",sym:"tier",obj:"Response/preference alignment; RL with verifiable rewards; tool/memory agent RL; deployed/adaptive agent; non-RL search, memory, or in-context adaptation",why:"Prevents one-shot response tuning from being read as agentic control, and search or memory from being read as policy learning",src:"What it means:",sem:"The tier says how far the claim reaches: a single response, a verifier-scored answer, a tool or memory trajectory, or a deployed system that keeps adapting. It sets which other fields are required, and each higher tier carries the fields of the one below. The tier is a different axis from the stage type, which names the mechanism that changed behavior (Section 3 and Section 4)."},
+{n:"State or belief",sym:"O, H, B",obj:"Prompt, prefix, observation history, external state, memory, hidden task/user variables, stale information",why:"Separates completion MDPs from POMDP control and personalization",sem:"For completion RL, state can often be represented as prompt plus generated prefix. For agents, the state is usually hidden: user intent, file contents, browser state, API state, memory, stale observations, and latent constraints are not all visible in the prompt. A DPC should therefore state whether the method assumes an MDP state, a POMDP history, a learned belief, or a pragmatic trace schema."},
+{n:"Action granularity and horizon",sym:"A",obj:"Token, response, rationale, tool, plan, option, memory write, termination; discount or horizon convention",why:"Exposes whether credit and return semantics are assigned at the correct time scale",sem:"The action may be a token, response, reasoning step, tool call, code edit, memory write, subgoal, or termination decision. The discount factor and horizon are not actions, but they define the return timescale attached to those actions. A DPC should report whether the objective is terminal, finite-horizon discounted, average-reward, or otherwise horizon-limited. Tool calls and plans are often options in the informal sense, but an options claim requires initiation, internal policy, termination, and option-level value semantics. A DPC should prevent token-level optimization from being overread as hierarchical control."},
+{n:"Reward and cost",sym:"R, C",obj:"Human/AI preference, reward model, verifier, process reward, environment success, learned or specified safety/resource/privacy cost, judge-policy relation",why:"Makes proxy validity, constraint semantics, and reward hacking inspectable",sem:"Human preference labels, AI feedback, reward models, LLM judges, verifiers, process rewards, learned cost models, and environment success signals are measurement instruments. They should be reported with the construct they target, the population or task family they cover, error modes, calibration or disagreement checks, and overoptimization tests where possible. If an LLM judge supplies labels, rewards, or evaluations, the DPC should report whether the judge is the same model, family, or training source as the policy being optimized, because self-preference and shared blind spots can bias the measured improvement."},
+{n:"Prompt/task support",sym:"D<sub>data</sub>",obj:"Prompt/task distribution, behavior policy, task strata, user/domain coverage, online query process",why:"Prevents broad prompt coverage from standing in for response or trajectory coverage",sem:"For fixed-data or mixed-data methods, support is not optional. The card should split support into prompt/task support and response/trajectory support. Prompt/task support covers behavior-policy provenance, task strata, user or domain coverage, and the online query process if one exists."},
+{n:"Response/trajectory support",sym:"D<sub>data</sub>",obj:"Logged alternatives, base-policy support, pass@k or likelihood reachability, trajectory/tool-state coverage, unsupported-action flags",why:"Converts offline and RLVR claims into auditable support claims",sem:"Response/trajectory support covers logged rejected alternatives, base-policy likelihood or pass@k reachability, tool-state reachability, unsupported-action flags, and reward-model extrapolation risk. Exact support over strings is impossible; approximate diagnostics are still better than silent extrapolation."},
+{n:"Value and uncertainty",sym:"U",obj:"Critic target, process/value model, reward/verifier uncertainty, distributional or ensemble estimate, calibration check",why:"Distinguishes diversity sampling from epistemic exploration and calibrated risk",sem:"A value object may be a PPO critic, a group baseline, a process verifier, a learned state value, a Q-like trajectory scorer, a generative critic, an ensemble, or a distributional estimate. The DPC should state its target: expected reward, success probability, cost, return distribution, advantage, or uncertainty. If the value guides exploration or safety, calibration and shift tests matter."},
+{n:"Model interface",sym:"M",obj:"Transition, observation, reward, and cost models; planning operator; model-bias or sim-to-real check",why:"Distinguishes search over text from model-based control",sem:"Search over thoughts is not automatically model-based RL. A model-based claim should report what is modeled: transition, observation, reward, cost, user behavior, verifier reliability, or tool dynamics. It should also report rollout horizon, model uncertainty, model-bias checks, and whether imagined rollouts affect policy updates."},
+{n:"Adaptation surface",sym:"U<sub>adapt</sub>",obj:"Conditioning, scratchpad, retrieval or memory write, tool state, reward or judge model, tool policy, adapters/weights, thresholds, rollback target",why:"Separates context, memory mutation, weight updates, and rollback scopes",sem:"LLMs adapt through context, scratchpads, retrieval memory, skill libraries, reward or judge models, adapters, weights, tool policies, and deployment rules. A DPC should distinguish conditioning from policy improvement and memory mutation from weight mutation. For any persistent update, it should report evidence thresholds, privacy boundaries, drift checks, evaluation distribution, rollback trigger, rollback target, and cumulative constraint budget. A checkpoint rollback does not erase a deployed memory write, and deleting a memory entry does not undo a weight update."},
+{n:"Policy and evaluation scope",sym:"&Pi;, E",obj:"Policy class or controller that changes; evaluation or deployment distribution on which the improvement is claimed",why:"Ties the gain to the evaluated policy and distribution instead of to general capability",src:"What it means:",sem:"Say exactly what was changed and where the improvement was measured. &Pi; is the policy class or controller that the update modifies, for example the weights of one model, an adapter, a prompt, or a controller around a frozen model. E is the evaluation or deployment distribution on which the gain is claimed: which prompts, tasks, users or environments. Together they keep a gain tied to the policy and the distribution that were actually tested, so it is not read as a general capability (Table 1 and the tuple, Section 3)."}
+];
+function objs(f){
+  var semi=/^(Claim tier|Model interface|Policy and evaluation scope)$/.test(f.n);
+  return f.obj.split(semi?/;\s*/:/[;,]\s*/).map(function(x){x=x.trim();return x.charAt(0).toUpperCase()+x.slice(1)});
+}
+FIELDS.forEach(function(f,i){
+  var id="field-"+(i+1);
+  var tr=el("tr");
+  tr.innerHTML='<th scope="row"><span class="t-num">'+(i+1)+'</span><a href="#'+id+'">'+f.n+'</a></th><td>'+f.why+'</td><td><span class="t-sym">'+f.sym+'</span></td>';
+  $("#field-sum").appendChild(tr);
+  var li=el("li",{"class":"t-field","id":id});
+  li.innerHTML='<div><h3>'+f.n+'</h3><span class="t-sym" title="Tuple symbols">'+f.sym+'</span></div>'+
+  '<div><p class="t-why">'+f.why+'.</p><p class="t-objlabel">Reportable objects</p><ul class="t-objs">'+objs(f).map(function(o){return "<li>"+o+"</li>"}).join("")+'</ul>'+
+  '<details><summary>Field semantics</summary><p><span class="t-src">'+(f.src||"Appendix C:")+'</span> '+f.sem+'</p></details></div>';
+  $("#field-list").appendChild(li);
+});
+var SMALL=window.matchMedia("(max-width:720px)").matches;
+if(SMALL)$("#field-details").open=false;
+document.querySelectorAll("#field-sum a").forEach(function(a){a.addEventListener("click",function(){$("#field-details").open=true})});
+
+/* ---------- tiers (Table 2) ---------- */
+var TIERS={
+A:{name:"Response/preference alignment",min:["Prompt distribution","Response action","Preference source","Reference policy","Behavior/preference data provenance","Support caveats"],ext:["Reward-model calibration","Judge disagreement","Reward overoptimization checks","Online query process"],note:"A completion-only DPO or RLHF paper need not learn a world model, but should report the preference data source, reference policy, behavior distribution, reward or judge validity assumptions, and support limitations."},
+V:{name:"RL with verifiable rewards",min:["All response/preference alignment minimum fields","Verifier definition","Reward normalization","Base-policy support","Entropy/length dynamics","Domain coverage"],ext:["Process rewards","Value estimates","Verifier uncertainty","Cross-domain transfer","Compute per reward improvement"],note:"An RLVR paper should additionally report verifier coverage, false-positive and false-negative risks, base-policy pass@k or reachability, entropy collapse, length effects, and reward normalization choices."},
+T:{name:"Tool/memory agent RL",min:["Observation trace","External state","Tool/action schema","Environment version","Reward/cost sources","Reset/replay assumptions","Trace support"],ext:["Model interface","Off-policy evaluation","Cost frontiers","Side-effect audit","Hierarchical actions/options"],note:"A tool or memory agent paper should report observation traces, external environment state, tool side effects, action hierarchy, cumulative costs, off-policy trace reuse, environment versioning, and reset assumptions."},
+D:{name:"Deployed/adaptive agent",min:["All tool/memory agent RL minimum fields","Update surface","Privacy boundary","Drift monitoring","Evidence threshold","Rollback trigger","Cumulative constraint budget"],ext:["Statistical monitoring","Subgroup/task-family reporting","User-specific constraints","Incident response workflow"],note:"A deployed or continual agent should further report privacy-preserving trace storage, reward or preference drift monitoring, update surfaces, evidence thresholds, and rollback protocols."},
+S:{name:"Search, memory, or in-context adaptation (no reward-driven update)",min:["Search operator or context-update rule","Evaluator or verifier used inside the loop","Memory contents and lifetime","Data and trajectory support","Evaluation distribution","Explicit statement that no reward-driven weight update occurred"],ext:["Inference-time compute budget","Comparison to best-of-N or non-adaptive baselines","Memory write policy and privacy boundary","Memory rollback"],note:"This is a parallel track for claims about search, memory, or in-context adaptation; it applies in place of the reward-driven rows unless the paper also trains a policy. The explicit statement keeps the result from being read as learned policy improvement."}
+};
+var SHORT={A:"Response alignment",V:"Verifiable rewards",T:"Tool/memory agent",D:"Deployed agent",S:"Search/memory"};
+var tier="A";
+Object.keys(TIERS).forEach(function(k){
+  var l=el("label");l.innerHTML='<input type="radio" name="tier" value="'+k+'"'+(k===tier?" checked":"")+'><b>'+k+'</b> '+SHORT[k];
+  $("#tier-select").appendChild(l);
+});
+$("#tier-select").addEventListener("change",function(e){tier=e.target.value;renderTier();renderItems()});
+function renderTier(){
+  var t=TIERS[tier];
+  $("#tier-panel").innerHTML='<div><h3>Minimum fields</h3><ul>'+t.min.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul></div>'+
+  '<div><h3>Extended fields when claims require them</h3><ul>'+t.ext.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul></div>'+
+  '<div class="t-full"><p><strong>'+t.name+'.</strong> '+t.note+' <a href="#blank-card">See the template items for this tier</a>.</p></div>';
+}
+
+/* ---------- blank template (Appendix B) ---------- */
+var ITEMS=[
+{t:"Claim and tier",tags:"all",min:"AVTDS",q:"State the claim in one sentence, its tier, and the stage type from Table 3. Name the strongest claim you are not making."},
+{t:"Policy and evaluation scope",tags:"all",min:"AVTDS",q:"Which policy, controller, or decision rule changed? On which evaluation or deployment distribution is the improvement claimed?"},
+{t:"State or belief",tags:"all; T, D: full trace",min:"AVTDS",q:"Prompt and prefix only, or observation history, external state, memory, hidden user or task variables? For agents, give the observation trace and what approximates the history or belief."},
+{t:"Action granularity and horizon",tags:"all",min:"AVTDS",q:"Token, response, tool call, plan, memory write, or termination? Is the objective terminal, finite-horizon discounted, or otherwise limited? Say whether any option or hierarchy claim is made."},
+{t:"Reward, preference, verifier, or cost",tags:"A, V, T, D",min:"AVTD",q:"Source and the construct it targets. For preference data, give provenance; for a verifier, give its definition, false-positive and false-negative risks, and reward normalization [V]; for agents, give reward and cost sources [T]. If an LLM judge is used, give its family, prompt or rubric, calibration or disagreement checks, and any shared training data or lineage with the policy."},
+{t:"Data provenance and reference policy",tags:"A, V",min:"AV",q:"Behavior or preference data source, reference policy, filtering, annotator or judge process."},
+{t:"Prompt/task support",tags:"A, V, T, D, S",min:"AVTDS",q:"Prompt or task distribution, strata, user or domain coverage, and the online query process if there is one."},
+{t:"Response/trajectory support",tags:"A, V, T, D, S",min:"AVTDS",q:"Logged rejected alternatives, base-policy pass@k or likelihood reachability [V], trajectory and tool-state coverage [T], unsupported-action flags, reward-model extrapolation caveats."},
+{t:"RLVR dynamics",tags:"V",min:"V",q:"Entropy and length dynamics, domain coverage, and any reward-hacking or verifier-failure cases observed."},
+{t:"Environment and side effects",tags:"T, D",min:"TD",q:"Tool and action schema, environment version, reset and replay assumptions, off-policy trace reuse, side effects, cumulative costs."},
+{t:"Search or memory mechanism",tags:"S",min:"S",q:"Search operator or context-update rule, evaluator used inside the loop, memory contents and lifetime, and an explicit statement that no reward-driven weight update occurred."},
+{t:"Value and uncertainty",tags:"ext.",min:"",ext:true,q:"Critic or baseline target, process or value model, reward or verifier uncertainty, calibration check, and what uncertainty drives sampling, queries, or abstention."},
+{t:"Model interface",tags:"ext., T",min:"TD",ext:true,q:"Transition, observation, reward, or cost model; planning operator; rollout limits; model-bias or sim-to-real check. Write n/a for pure search over text."},
+{t:"Constraint semantics",tags:"T, D",min:"TD",q:"Expected cost, tail risk, chance or pathwise rule, state-conditional monitor, hard shield, or benchmark proxy; where the cost model was validated."},
+{t:"Adaptation surface",tags:"all; D: full",min:"AVTDS",q:"What can change: context, memory, tool state, reward or judge model, adapters or weights. For persistent updates: update surface, privacy boundary, drift monitoring, evidence threshold, rollback trigger and target, and cumulative constraint budget."},
+{t:"Overreads blocked",tags:"all",min:"AVTDS",q:"List the stronger readings of the result (for example exploration, online control, safe adaptation, broad reasoning) that the missing or n/a fields do not support."}
+];
+function req(it){return it.min.indexOf(tier)>-1?"min":(it.ext?"ext":"no")}
+var REQ_LABEL={min:"Minimum for this tier",ext:"Extended: include if the claim depends on it",no:"Not required at this tier"};
+function renderItems(){
+  $("#card-tier").textContent=TIERS[tier].name;$("#card-tier").setAttribute("data-tier",tier);
+  var ol=$("#item-list");ol.innerHTML="";
+  ITEMS.forEach(function(it,i){
+    var r=req(it);
+    var li=el("li",{"class":"t-item","data-req":r});
+    li.innerHTML='<span class="t-n">'+(i+1)+'.</span><div><h4><span>'+it.t+'</span><span class="t-req">'+REQ_LABEL[r]+'</span></h4><p>'+esc(it.q)+'</p><span class="t-ans" aria-hidden="true"></span></div><span class="t-tags" title="Tier tags from the paper">['+it.tags+']</span>';
+    ol.appendChild(li);
+  });
+}
+$("#hide-na").addEventListener("change",function(e){$("#card").classList.toggle("t-hide-na",e.target.checked)});
+function active(){return ITEMS.map(function(it,i){return {i:i+1,it:it,r:req(it)}}).filter(function(x){return x.r!=="no"})}
+function md(){
+  var out="## Decision-Process Card\n\n**Tier:** "+tier+" ("+TIERS[tier].name+")\n\nMark a field n/a when it does not apply. An omitted field caps the claim; it does not lower the paper's quality score.\n\n";
+  active().forEach(function(x){out+="**"+x.i+". "+x.it.t+"** ["+x.it.tags+"]"+(x.r==="ext"?" (extended)":"")+"\n<!-- "+x.it.q+" -->\n\n_Answer in one to three sentences, or n/a._\n\n"});
+  return out;
+}
+function texEsc(s){return s.replace(/\\/g,"\\textbackslash{}").replace(/([&%$#_{}])/g,"\\$1").replace(/@/g,"@").replace(/~/g,"\\textasciitilde{}").replace(/\^/g,"\\textasciicircum{}")}
+function tex(){
+  var out="% Decision-Process Card (tier "+tier+": "+TIERS[tier].name+")\n% Needs no extra packages. Mark a field n/a when it does not apply.\n\\paragraph{Decision-Process Card.} Tier: "+texEsc(TIERS[tier].name)+".\n\\begin{description}\n";
+  active().forEach(function(x){out+="  % "+x.it.q+"\n  \\item["+x.i+". "+texEsc(x.it.t)+"] {\\footnotesize ["+texEsc(x.it.tags)+"]} \\\\\n    TODO: one to three sentences, or n/a.\n"});
+  return out+"\\end{description}\n";
+}
+function copy(text,what,extra){
+  var live=$("#copy-live");
+  function ok(){live.style.color="";live.textContent=what+" copied for tier "+tier+" ("+active().length+" items)."+(extra||"")}
+  function bad(){live.style.color="var(--miss)";live.textContent="Copying was blocked by the browser. Select the card text and copy it by hand."}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,bad)}
+  else{var ta=el("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")?ok():bad()}catch(e){bad()}ta.remove()}
+}
+$("#copy-md").addEventListener("click",function(){copy(md(),"Markdown")});
+$("#copy-tex").addEventListener("click",function(){copy(tex(),"LaTeX")});
+var KEYS=[null,"policy_and_evaluation_scope","state_or_belief","action_granularity_and_horizon","reward_preference_verifier_or_cost","data_provenance_and_reference_policy","prompt_task_support","response_trajectory_support","rlvr_dynamics","environment_and_side_effects","search_or_memory_mechanism","value_and_uncertainty","model_interface","constraint_semantics","adaptation_surface",null];
+function json(){
+  var o={dpc_version:"0.1",paper:{title:"",url:""},claim:"",tier:tier,stage_type:"",fields:{},claim_ceiling:"",overreads_blocked:[]};
+  active().forEach(function(x){var k=KEYS[x.i-1];if(k)o.fields[k]={value:"",status:"not_reported",evidence:""}});
+  return JSON.stringify(o,null,2)+"\n";
+}
+function extKeys(){return active().filter(function(x){return x.r==="ext"&&KEYS[x.i-1]}).map(function(x){return KEYS[x.i-1]})}
+$("#copy-json").addEventListener("click",function(){var e=extKeys();copy(json(),"JSON",e.length?" Extended fields, to keep only if the claim depends on them: "+e.join(", ")+".":"")});
+$("#json-example").textContent=JSON.stringify({dpc_version:"0.1",paper:{title:"Direct Preference Optimization: Your Language Model is Secretly a Reward Model",url:"https://arxiv.org/abs/2305.18290"},claim:"A policy was fit to prefer dataset-winning responses under a regularized preference objective.",tier:"A",stage_type:"Fixed-data preference optimization derived from regularized RL",fields:{state_or_belief:{value:"Prompt or dialogue context; no external environment state or learned belief state in the standard objective.",status:"reported",evidence:"Section 4, Eq. 7"},model_interface:{value:"No transition, observation, reward, or cost model for an external environment is learned.",status:"not_applicable",evidence:""},adaptation_surface:{value:"Persistent update to policy weights; no external memory write, tool policy, or deployment-time update surface.",status:"reported",evidence:"Section 4, Eq. 7"}},claim_ceiling:"Preference alignment under comparison-data and support assumptions.",overreads_blocked:["exploration","online control","safe adaptation","deployed-agent claims"]},null,2);
+$("#print-card").addEventListener("click",function(){document.body.classList.add("t-printing");window.print()});
+window.addEventListener("afterprint",function(){document.body.classList.remove("t-printing")});
+if(SMALL){$("#hide-na").checked=true;$("#card").classList.add("t-hide-na")}
+renderTier();renderItems();
+
+/* ---------- method lookup (Table 3, Table 11, Appendix A.1) ---------- */
+var RD="Reward-driven policy/control optimization",FD="Fixed-data preference optimization derived from regularized RL",SM="Search, memory, or sequence modeling without reward-driven policy updates",NR="Non-RL comparator";
+var RDW="Supports reward-driven policy/control claims only for the optimized policy-improvement stage: the policy was optimized for a specified decision objective.";
+var FDW="The objective can be motivated by regularized preference RL or offline RL, but the common training loop is supervised/direct fitting on logged comparisons. Supports preference alignment under dataset/support assumptions.";
+var NRW="Feedback or data selection affected outputs, but no RL update occurred, unless the stage is coupled to a policy update.";
+var METHODS=[];
+["PPO-RLHF","ReMax","RLOO","GRPO/RLVR (most verifiable-reward reasoning training, e.g. DeepSeekMath, DeepSeek-R1, DAPO, Kimi k1.5, ProRL)","OREO","AgentGym-RL","Agent Lightning","LOOP","Safe RLHF and constrained RLHF stages"].forEach(function(m){METHODS.push([m,RD,RDW])});
+["DPO","IPO","KTO","SLiC-HF","RRHF","ORPO","SimPO","\u03c7PO (chi-PO)"].forEach(function(m){METHODS.push([m,FD,FDW])});
+METHODS.push(
+["STaR","Reward-filtered self-training","Samples rationales, filters correct traces, fine-tunes on successful examples. Reward-like filtering is not policy-gradient or value learning."],
+["Quiet-STaR","Reward-driven latent-thought training","Latent thought tokens receive reward from future-token prediction improvement. The reward-driven update is central, but reward is predictive utility."],
+["Decision Transformer","Return-conditioned sequence modeling","Return-conditioned supervised sequence modeling on offline trajectories. Strong control results do not imply online policy improvement."],
+["Trajectory Transformer","Trajectory model/planner","Autoregressive trajectory modeling and planning. Planning with a sequence model should report model/support assumptions."],
+["Algorithm Distillation","Supervised distillation of RL histories","A transformer imitates histories generated by RL algorithms. The learned context policy may adapt, but training is supervised."],
+["ICPI","In-context policy-iteration analogue","An LLM is prompted to perform policy-iteration-like updates in context. Policy iteration is simulated in context, not necessarily weight-level RL."],
+["Reflexion","Memory/adaptation: in-context adaptation or memory-based search","Verbal feedback is written into memory for later trials. The paper calls this \u201cverbal reinforcement learning,\u201d but there is no reward-driven weight update, so it is best reported as in-context adaptation or memory-based search."],
+["ReAct","Search/planning boundary case","Reasoning/action traces. Search operators, evaluators, and memory should be reported separately from RL."],
+["Tree-of-Thoughts","Search/planning boundary case","Search over thoughts. Search operators, evaluators, and memory should be reported separately from RL."],
+["Voyager","Memory/skill-library agent","Skill library and self-improvement in an embodied game environment. Persistent memory improves behavior, but policy-update claims need separate evidence."],
+["Self-rewarding LMs","Boundary case","Model-generated judgments used for iterative improvement. Judge drift and feedback loops are central DPC fields."],
+["SCoRe","Reward-driven self-correction training","Multi-turn RL trains self-correction with shaped rewards. Shows that self-correction can cross from prompting into policy optimization when reward-driven updates are present."],
+["ReST-MCTS*","Boundary case (search)","A boundary case unless the stage under discussion performs reward-driven policy improvement."],
+["Pretraining",NR,NRW],["SFT (supervised fine-tuning)",NR,NRW],["Rejection sampling",NR,NRW],["Best-of-N selection",NR,NRW]
+);
+var showAllMethods=false,METHOD_PREVIEW=SMALL?5:8;
+function renderMethods(){
+  var q=$("#method-q").value.trim().toLowerCase(),ul=$("#method-list"),n=0,shown=0;ul.innerHTML="";
+  METHODS.forEach(function(m){
+    if(q&&(m[0]+" "+m[1]).toLowerCase().indexOf(q)<0)return;n++;
+    if(!q&&!showAllMethods&&n>METHOD_PREVIEW)return;shown++;
+    ul.appendChild(el("li",null,'<strong>'+esc(m[0])+'</strong><span class="t-lab">'+esc(m[1])+'</span><span>'+esc(m[2])+'</span>'));
+  });
+  $("#method-empty").hidden=n>0;
+  $("#method-more").hidden=!(n>shown);
+  $("#method-count").textContent=q?(n+" of "+METHODS.length+" methods match"):(METHODS.length+" methods classified in the paper"+(n>shown?"; showing "+shown:""));
+}
+$("#method-more").addEventListener("click",function(){showAllMethods=true;renderMethods()});
+$("#method-q").addEventListener("input",renderMethods);renderMethods();
+
+/* ---------- contextual bandit (Section 6, Appendix E.1) ---------- */
+var CONDS=[
+["prompts x \u223c D are independent episodes;","Online data from an evolving environment (Appendix E.1, conditions 1 and 4): report the data-generating process, replay, and reset assumptions."],
+["the action is a full response y sampled from \u03c0\u03b8(\u00b7 | x);","If the unit being optimized is smaller or larger than one whole response, such as a token, a reasoning step, a tool call, a code edit, a memory write or a subgoal, then credit has to be assigned inside the episode and response-level notation is no longer enough. Report the action unit and whether the objective is terminal, finite-horizon discounted, average-reward, or otherwise horizon-limited."],
+["reward or judge scoring is a terminal function R(x, y) fixed within the episode or update batch, with no external state change during generation;","Appendix E.1 lists three failures for this condition. Process rewards claimed as causal credit, not merely variance reduction or curriculum: report what the process signal estimates and how it is calibrated to terminal reward. Cumulative or path-dependent safety costs: report the constraint semantics rather than a per-response score. External effects inside the episode (conditions 3 and 5): report the observation trace, external state, and side effects."],
+["policy updates occur only between episodes;","Updates inside the interaction episode (Appendix E.1, conditions 1 and 4): report the data-generating process, replay, and reset assumptions."],
+["there are no tool calls, user turns, memory writes, or irreversible side effects inside the episode.","External effects inside the episode (tool calls, user interactions, retrieval or memory writes that change later observations; Appendix E.1, conditions 3 and 5): report the observation trace, external state, and side effects."]
+];
+CONDS.forEach(function(c,i){
+  var li=el("li");li.innerHTML='<label><input type="checkbox" checked data-i="'+i+'"><span><strong>'+(i+1)+'.</strong> '+esc(c[0])+'</span></label>';
+  $("#cond-list").appendChild(li);
+});
+function renderConds(){
+  var broken=[];document.querySelectorAll("#cond-list input").forEach(function(b){if(!b.checked)broken.push(+b.getAttribute("data-i"))});
+  var v=$("#cond-verdict");
+  if(!broken.length){v.setAttribute("data-state","holds");v.innerHTML="<h3>The reduction holds: response-level notation is enough</h3><p style=\"margin:0\">All five conditions hold, so the process collapses to a contextual bandit over complete responses with a KL-regularized response-level objective. This remains a special subclass of reward-driven policy optimization.</p>"}
+  else{v.setAttribute("data-state","breaks");v.innerHTML="<h3>The reduction breaks: the card needs more fields</h3><ul>"+broken.map(function(i){return "<li><strong>Condition "+(i+1)+".</strong> "+esc(CONDS[i][1])+"</li>"}).join("")+"</ul><p style=\"margin:var(--s3) 0 0\">In these cases the DPC should expose the underlying POMDP, CMDP, or offline-to-online process instead of relying on response-level notation.</p>"}
+}
+$("#cond-list").addEventListener("change",renderConds);renderConds();
+
+/* ---------- FAQ (Appendix J, verbatim) ---------- */
+var FAQ=[
+[1,"basics","What is a Decision Process Card?","A DPC is a short, tiered report attached to a paper\u2019s RL or agentic claim. It records the decision process the claim depends on: state or belief representation, action granularity and horizon, reward and cost source, prompt/task support, response/trajectory support, value or uncertainty object, model interface, adaptation surface, and policy and evaluation scope (Table 1). It does not require solving every RL problem; it requires exposing which parts of the decision process the paper actually studied."],
+[2,"basics","What problem is the DPC trying to solve?","\u201cRL\u201d is currently used as a single label for very different decision processes in LLM post-training: fixed-data preference fitting, verifier reward optimization, tool-mediated agent training, and deployed adaptive control. Because reward gains are not self-interpreting, this ambiguity lets a paper\u2019s language imply stronger claims (exploration, control, safe adaptation) than its evidence supports. The DPC gives authors, reviewers, and readers a shared vocabulary for checking what was actually optimized, under which assumptions."],
+[3,"basics","Is the paper arguing that current language model RL research is technically shallow?","No, the opposite. The literature audit (Section 7 and Appendix A) finds real technical depth in several regimes: KL-regularized RLHF, RLVR, process/value methods, constrained alignment, and agent RL. The position is that maturity is uneven and inconsistently reported across regimes, not that the field lacks substance."],
+[4,"basics","How is a DPC different from a Model Card, a Datasheet, or a Reward Report?","It belongs to the same documentation lineage but has a different unit and purpose. Model Cards document a trained model\u2019s intended use; Datasheets document dataset motivation and provenance; Reward Reports track a deployed system\u2019s optimization target over time. A DPC is attached to a specific paper\u2019s RL or agentic claim, is tiered by claim strength, and exists to bound what a result demonstrates about a decision process, rather than to document a static model, dataset, or deployed system."],
+[5,"fill","Does every paper that uses RL-adjacent vocabulary need a full DPC?","No. The card is tiered (Table 2). A completion-only DPO or RLHF paper can mark the model interface \u201cnot applicable\u201d and restrict the adaptation surface to a persistent weight update, while still reporting data provenance, reference policy, and support limits. The extended fields (verifier coverage, cost frontiers, rollback protocols, etc.) only apply once a paper\u2019s claim reaches a tier that needs them."],
+[6,"fill","What happens if a field is marked \u201cnot applicable\u201d?","Nothing negative by itself, but the paper\u2019s claim is capped accordingly. Table 1 states this directly: fields \u201ccan be marked not applicable, but omissions constrain the claim.\u201d An n/a model interface field, for example, blocks a model-based control claim without affecting the paper\u2019s validity elsewhere."],
+[7,"fill","Why separate action granularity from horizon/discount?","Because conflating the two lets token-level optimization be misread as hierarchical or long-horizon control. Action granularity specifies what can be chosen (token, response, tool call, plan, memory write, termination); the horizon or discount convention specifies how returns assign credit over time. These are independent axes of a claim (Table 1)."],
+[8,"fill","Why does the DPC split \u201cprompt/task support\u201d from \u201cresponse/trajectory support\u201d?","Because broad prompt coverage can coexist with narrow response coverage: a method can span many domains while having only a handful of logged alternatives for any given prompt. Splitting the two (Section 8, \u201cOffline support diagnostics\u201d) prevents one from silently standing in for the other."],
+[9,"fill","How does the DPC handle LLM-as-judge evaluation?","The reward/judge field should report the judge model family, prompt or rubric, calibration or disagreement checks, and whether the judge shares training data, lineage, or deployment incentives with the policy being trained, because shared blind spots and self-preference can bias the measured improvement (Section 3, citing prior work on LLM-as-judge reliability)."],
+[10,"methods","Is DPO \u201creal\u201d reinforcement learning?","The DPC treats this as a claim question rather than a label dispute. DPO\u2019s loss is derived from a KL-regularized preference RL objective, but its standard training loop is fixed-data supervised fitting on logged comparisons, not online policy improvement. Table 12 (Appendix) gives the full field-by-field card: DPO supports a fixed-data preference alignment claim under stated support and data assumptions, not exploration, online control, or safe adaptation. See also the worked claim ceiling in Table 4."],
+[11,"methods","Does GRPO/RLVR training amount to \u201cimproved reasoning\u201d?","The DPC narrows this claim: GRPO improved verifier reward performance on covered prompts under the reported base policy support, verifier behavior, sampling rule, and length/entropy dynamics (Section 5; the full card is Table 5). It does not, by itself, establish broad reasoning capacity, robustness under verifier shift, or agentic competence; those require additional fields."],
+[12,"methods","Are Reflexion, ReAct, and Voyager \u201cRL agents\u201d?","Not automatically. The stage-level test (Section 4) requires a policy or controller, a reward/cost functional, a stated data-generating process, a policy-improving update, and an evaluation distribution: all five. Reflexion\u2019s memory feedback, for instance, is best reported as in-context adaptation or memory-based search rather than reward-driven policy improvement, since the base method involves no weight update driven by a reward signal (Table 11 in the appendix; see also Table 3)."],
+[13,"review","Is the DPC meant to rank papers by how many fields they report?","No. Section 10 states this explicitly: missing fields \u201cdo not lower a paper\u2019s quality score but limit which stronger interpretations reviewers should accept.\u201d The intended use is claim tiering, not a completeness scoreboard."],
+[14,"review","What should reviewers actually do with a DPC?","Match the claim to its tier rather than demanding uniform rigor everywhere. Figure 2 gives a five-question rubric: What policy or controller changed? What generated the update data? Which reward, verifier, judge, or cost signal is trusted, and why? What support keeps the update inside a plausible data regime? What stronger claim is implied, and which missing field blocks it? A DPO paper should not be asked for online-RL evidence; an RLVR paper should not be asked for a world model but should be asked for verifier coverage and base policy support."],
+[15,"fill","Can proprietary or safety-sensitive work still comply?","The paper proposes feasible substitutes rather than full disclosure: behavior-policy summaries, reward/verifier cards, support maps, aggregate trace schemas, constraint frontiers, calibration reports, and resource budgets (Section 9). Aggregate structure is preferable to no reporting when raw trajectories or deployment details cannot be released."],
+[16,"fill","Where should a DPC appear in a submission?","In the main paper or an appendix, not only in code (Section 9); Appendix B provides a blank template. A minimal response-alignment card can be short; an agent or deployment card should include the fuller trace, cost, and safety fields from Table 2."],
+[17,"scope","Does the DPC apply outside language models, e.g., to classical RL papers?","The framework is scoped to LLM post-training and agent claims, since that is where \u201cRL\u201d is currently used most inconsistently across very different decision processes. Its fields are motivated by longstanding distinctions from classical RL: POMDPs, offline RL, CMDPs, model-based RL, options, meta-RL (Appendix D, Table 9); so the underlying lessons generalize even though the tiers are written for LLM claim types."],
+[18,"scope","Does the DPC take a position on which RL algorithm is \u201cbest\u201d?","No. Section 3 describes the card as \u201ca reporting and review standard that accommodates different optimizers.\u201d A DPO-family paper can be judged as strong preference-alignment work without being held to an online-RL standard it never claimed."],
+[19,"methods","What is the contextual bandit reduction, and why does it matter for the DPC?","Section 6 shows that whole-response RLHF collapses to a contextual bandit under five conditions: independent prompts, whole-response actions, terminal reward fixed within the episode, between-episode updates only, and no tool calls, memory writes, or irreversible side effects during generation. This explains why early RLHF and many RLVR setups are tractable, and clarifies that violating any one condition (tool use, persistent memory, interactive users, causal process rewards, online drift) breaks the reduction and requires the fuller POMDP/CMDP fields (Appendices E.1 and E.2) rather than response-level notation."],
+[20,"methods","Does the DPC assume all safety constraints are the same kind of object?","No. CMDPs give expected cumulative cost constraints, which are the right language for many current Safe RLHF methods, but the DPC (Section 8, \u201cState-conditional constraints\u201d; Appendix F) also asks papers to specify whether a stronger semantics applies: tail risk, chance constraints, path-wise prohibitions, state-conditional monitors, or hard shields; since irreversible or user-specific harms are not always captured by an expected cost bound."],
+[21,"scope","How was the literature synthesis behind the DPC conducted?","It is explicitly a structured claim audit, not an exhaustive benchmark or paper census (Table 6, Appendix A). The protocol coded representative method families and boundary cases against fixed fields: stage optimized, state/belief, action granularity, reward/cost, support, value/uncertainty, model interface, adaptation surface; and checked nearby work before retaining any gap claim, to avoid over-broad statements such as \u201cLLM RL has no values\u201d (Appendix H)."],
+[22,"scope","Isn\u2019t this paper more of a position piece than a paper with new theoretical or empirical results?","Yes, by design. The contribution is a structured claim audit rather than a theorem or a new benchmark score: a literature reading pass (Appendix A) coded against fixed fields (Table 6), a qualitative maturity map (Table 7), and worked DPC instantiations for real methods (Table 4, and Tables 11 and 12, Appendix). Section 10 is explicit that this is \u201ca qualitative claim audit and worked examples, not a reviewer trial showing that DPCs improve decisions.\u201d The paper\u2019s stated next step is exactly to close that gap: a reporting audit, a reviewer study, and a submission pilot that would test the card\u2019s utility empirically."],
+[23,"review","What should a reviewer or area chair do if a paper\u2019s DPC doesn\u2019t match what the paper actually delivers?","The paper does not prescribe review outcomes, but the answer follows from its claim-ceiling logic (Figure 2). If a paper\u2019s DPC claims more than its evidence supports, say, it lists deployed adaptation fields without the update surface or rollback evidence to back them, the right move is to cap the paper\u2019s stated claims to the tier the evidence actually supports, not to penalize the submission outright; the fix is a revision to the claims, not to the method. If a paper\u2019s evidence is stronger than its DPC lets on, the ask is simply to update the card, since its job is accurate claim bounding rather than a scorecard authors are rewarded for filling out. Making this concrete with real review outcomes is left as future work."],
+[24,"fill","What does a fully filled out DPC look like for an actual paper, not just the abstract template?","Two worked tables are already in the paper. Table 4 gives claim ceilings for DPO, GRPO for math, and Agent Lightning, and Table 12 (appendix) walks through a complete field-by-field DPC for DPO: each of the ten fields in Table 1, plus the strongest claim ceiling, each paired with the claim it does or doesn\u2019t support. Table 5 gives the equivalent card for a GRPO/RLVR claim in the main text. The same template extends naturally to other well-known systems, e.g. PPO-RLHF/InstructGPT or DeepSeek-R1."],
+[25,"review","With a fixed list of fields, doesn\u2019t the DPC risk being either too rigid or, if fields are just free text, too vague to enforce?","The design tries to sit between those two failure modes: the field names are fixed (state/belief, action granularity, reward/cost, support, value/uncertainty, model interface, adaptation surface, Table 1), and which fields are required at which claim tier is fixed (Table 2), but the content of each field is open text rather than a controlled vocabulary, and any field can be marked not applicable. That gives reviewers a consistent checklist of questions to ask without forcing every paper into one RL ontology. The \u201cchecklist theater\u201d risk is handled the same way: Section 10 treats the card as claim tiering, not a scored checklist, so authors aren\u2019t rewarded for padding fields that don\u2019t bear on their claim."],
+[26,"methods","Doesn\u2019t this mean some well-known \u201cagentic\u201d systems shouldn\u2019t really be called RL at all?","Often, yes, and the paper agrees rather than resists this. ReAct, Tree-of-Thoughts, Reflexion, Voyager, Decision Transformer, and Algorithm Distillation can all improve behavior without being reward-driven policy improvement stages. Rather than forcing these into an RL/non-RL binary, the DPC\u2019s adaptation surface and model interface fields, together with the explicit non-RL and boundary case categories in Table 3 and Table 11 (appendix) and the non-RL adaptation tier of Table 2, are meant to make that distinction reportable on its own terms."],
+[27,"review","Who is supposed to fill out the DPC, and how does it actually help during review?","Authors fill it out, at submission time, not reviewers or program committees after the fact. Section 9 is explicit: authors should include a DPC whenever a paper claims RL, agentic improvement, or adaptation, placed in the main paper or an appendix rather than buried only in code. A minimal response-alignment card can be short (Table 2 gives the per-claim-tier minimum fields); an agent or deployment card needs the fuller trace, cost, and safety fields.||For review, the DPC changes what a reviewer is checking for. Instead of arguing from the paper\u2019s framing (\u201cthis is RL, so where is the exploration/control/safety evidence?\u201d), the reviewer matches the stated claim tier against the fields the authors actually reported, using the five-question rubric in Figure 2: What policy or controller changed? What generated the update data? Which reward, verifier, judge, or cost signal is trusted, and why? What support keeps the update inside a plausible data regime? What stronger claim is implied, and which missing field blocks it? This does three concrete things for review quality. First, it prevents claim inflation: a paper cannot casually use RL/agentic language for stronger conclusions than the reported fields support (Table 1, \u201comissions constrain the claim\u201d). Second, it prevents claim deflation: reviewers are told not to demand online-RL or world-model evidence from a paper that only claims fixed-data preference alignment (Q14). Third, it makes disagreements auditable: if a reviewer and author disagree about what a result shows, the dispute reduces to which DPC field is missing or contested, rather than a debate over what \u201cRL\u201d should mean (Q13, Q23). The card is explicitly not a completeness scoreboard (Section 10); it is a shared checklist that lets authors state a claim precisely and lets reviewers check that claim against evidence rather than against vocabulary."]
+];
+var GROUPS=[["basics","What the card is"],["fill","Filling one in"],["methods","Specific methods and formalisms"],["review","Review practice"],["scope","Scope and evidence"]];
+function renderFaq(){
+  var q=$("#faq-q").value.trim().toLowerCase(),box=$("#faq-list"),n=0;box.innerHTML="";
+  GROUPS.forEach(function(g){
+    var items=FAQ.filter(function(f){return f[1]===g[0]&&(!q||(f[2]+" "+f[3]).toLowerCase().indexOf(q)>-1)});
+    if(!items.length)return;
+    var d=el("div",{"class":"t-faq-group"});d.appendChild(el("h3",null,g[1]));
+    items.forEach(function(f){n++;
+      var det=el("details");if(q)det.open=true;
+      det.innerHTML='<summary><span>Q'+f[0]+'</span>'+esc(f[2])+'</summary>'+f[3].split("||").map(function(p){return "<p>"+esc(p)+"</p>"}).join("");
+      d.appendChild(det);
+    });
+    box.appendChild(d);
+  });
+  $("#faq-empty").hidden=n>0;
+  $("#faq-count").textContent=q?(n+" of 27 questions match"):"";
+}
+$("#faq-q").addEventListener("input",renderFaq);renderFaq();
+})();
+</script>
+</body>
+</html>

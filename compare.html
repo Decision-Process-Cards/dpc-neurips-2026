@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare cards: one field across seven RL results</title>
+<meta name="description" content="Seven Decision-Process Cards side by side. Read any field, such as the reward source or the response support, across PPO-RLHF, DPO, GRPO, DeepSeek-R1, DAPO, Agent Lightning and Reflexion.">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .cp-band { padding-block: var(--s8) var(--s7); }
+  .cp-band h1 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); max-width: 18ch; margin-bottom: var(--s5); }
+  .cp-band .lede { max-width: 62ch; margin: 0; }
+
+  .cp-views { position: sticky; top: var(--nav-h); z-index: 40; background: rgba(244,246,251,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .cp-views .wrap { display: flex; flex-wrap: wrap; gap: var(--s2); padding-block: var(--s3); }
+  .cp-view { font: inherit; font-weight: 600; font-size: 0.95rem; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
+  .cp-view[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .cp-panel { padding-block: var(--s7) var(--s9); }
+  .cp-panel h2 { margin-bottom: var(--s3); }
+  .cp-panel .wrap { min-width: 0; }
+  .cp-panel .table-scroll { overflow-x: auto; max-width: 100%; position: relative; }
+  .cp-key .tier-dot { margin-right: 2px; }
+  .cp-panel > .wrap > .lede { max-width: 66ch; margin-bottom: var(--s6); }
+
+  /* matrix */
+  .cp-key { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: 0 0 var(--s4); padding: 0; list-style: none; font-size: 0.92rem; color: var(--ink-2); }
+  .cp-key li { display: flex; align-items: center; gap: var(--s2); }
+  .cp-mark { width: 10px; height: 10px; flex: none; display: inline-block; }
+  .cp-mark.reported { background: var(--ok); border-radius: 50%; }
+  .cp-mark.filled { background: var(--fill); transform: rotate(45deg); }
+  .cp-mark.missing { border: 2.5px solid var(--miss); border-radius: 50%; }
+  .cp-mark.none { width: 12px; height: 2px; background: var(--line); }
+  .cp-matrix { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1080px; background: var(--surface); }
+  .cp-matrix th, .cp-matrix td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 0.9375rem; line-height: 1.4; }
+  #panel-grid .wrap { max-width: 1400px; }
+  .cp-matrix thead th { position: sticky; top: 0; background: var(--paper); font-family: var(--font-display); font-size: 0.95rem; vertical-align: bottom; }
+  .cp-matrix thead th small { display: block; font-family: var(--font-body); font-weight: 400; color: var(--ink-2); font-size: 0.8rem; }
+  .cp-matrix thead th a { color: var(--ink); }
+  .cp-matrix tbody th { position: sticky; left: 0; background: var(--surface); min-width: 150px; max-width: 170px; z-index: 1; border-right: 1px solid var(--line); }
+  .cp-matrix tbody th button { font: inherit; font-family: var(--font-display); font-weight: 700; text-align: left; background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; }
+  .cp-matrix tbody th button:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+  .cp-matrix td { min-width: 128px; }
+  .cp-matrix td .cp-mark { margin-right: 6px; }
+  .cp-matrix td[data-status="missing"] { background: var(--miss-tint); }
+  .cp-matrix td[data-status="filled"] { background: var(--fill-tint); }
+  .cp-matrix td[data-status="none"], .cp-matrix td[data-status="na"] { color: var(--ink-2); }
+  .cp-matrix tr.cp-ceil td, .cp-matrix tr.cp-ceil th { background: var(--amber-tint); border-top: 4px solid var(--amber); font-weight: 500; }
+  .cp-matrix tr.cp-ceil th button { color: var(--ink); }
+  .cp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* one field */
+  .cp-one { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--s7); align-items: start; }
+  .cp-fields { position: sticky; top: calc(var(--nav-h) + 84px); display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; max-height: calc(100vh - var(--nav-h) - 110px); overflow-y: auto; }
+  .cp-fields button { font: inherit; font-size: 0.95rem; width: 100%; text-align: left; min-height: 40px; padding: 6px 12px; border: 0; border-radius: var(--r-sm); background: none; color: var(--ink); cursor: pointer; }
+  .cp-fields button[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+  @media (hover: hover) and (pointer: fine) { .cp-fields button:not([aria-pressed="true"]):hover { background: var(--accent-tint); } }
+  .cp-select { display: none; margin-bottom: var(--s5); }
+  .cp-select label { font-weight: 600; display: block; margin-bottom: var(--s2); }
+  .cp-select select { width: 100%; }
+  .cp-field-title { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin: 0 0 var(--s5); }
+  .cp-rows { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .cp-row { display: grid; grid-template-columns: 170px minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s5); padding: var(--s5); border-bottom: 1px solid var(--line); }
+  .cp-row:last-child { border-bottom: 0; }
+  .cp-row[data-status="missing"] { background: linear-gradient(90deg, var(--miss-tint), transparent 50%); }
+  .cp-row[data-status="filled"] { background: linear-gradient(90deg, var(--fill-tint), transparent 50%); }
+  .cp-who a { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+  .cp-who small { display: block; color: var(--ink-2); font-size: 0.88rem; margin: 2px 0 var(--s2); }
+  .cp-short { font-weight: 600; font-size: 1.05rem; line-height: 1.35; margin: 0 0 var(--s2); }
+  .cp-entry { margin: 0; line-height: 1.55; }
+  .cp-src { margin: var(--s2) 0 0; font-size: 0.9rem; color: var(--ink-2); }
+  .cp-cons h4 { font-family: var(--font-body); font-size: 0.86rem; font-weight: 600; color: var(--ink-2); margin: 0 0 var(--s1); }
+  .cp-cons p { margin: 0; line-height: 1.5; }
+  .cp-absent { color: var(--ink-2); margin: 0; }
+
+  @media (max-width: 900px) {
+    .cp-one { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .cp-fields { display: none; }
+    .cp-select { display: block; }
+    .cp-row { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+  }
+  @media print { .cp-views, .cp-fields, .cp-select { display: none !important; } .cp-panel[hidden] { display: block !important; } }
+  a { color: var(--blue); } .site-nav a:not(.btn), .site-footer a, .cp-matrix thead th a { color: inherit; }
+  .cp-band { padding-block: var(--s7) var(--s6); } .cp-band .tagline { font-weight: 500; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav"><div class="wrap"><a class="brand" href="index.html">Decision-Process Cards</a><nav aria-label="Primary"><a href="index.html">Overview</a><a href="why.html">Why</a><a href="template.html">The card</a><a href="examples.html">Worked examples</a><a href="compare.html" aria-current="page">Compare</a><a class="btn btn-small btn-primary" href="neurips_arxiv_latest.pdf" target="_blank" rel="noopener">Read the paper</a></nav></div></header>
+
+<main id="main">
+  <section class="on-blue cp-band">
+    <div class="wrap">
+      <h1>One field, every card</h1>
+      <p class="tagline">Same label. Different decision processes.</p>
+      <p class="lede">Seven results that all carry the label “RL”, read through the same fields. Because every card answers the same questions, you can see at once where the results differ and what each one leaves unreported.</p>
+    </div>
+  </section>
+
+  <div class="cp-views" id="views" hidden>
+    <div class="wrap" role="tablist" aria-label="Choose a view">
+      <button type="button" class="cp-view" role="tab" id="tab-grid" aria-controls="panel-grid" aria-selected="true">All fields at a glance</button>
+      <button type="button" class="cp-view" role="tab" id="tab-field" aria-controls="panel-field" aria-selected="false" tabindex="-1">One field in detail</button>
+    </div>
+  </div>
+
+  <section class="cp-panel" id="panel-grid" role="tabpanel" aria-labelledby="tab-grid">
+    <div class="wrap">
+      <h2 class="section-title">All fields at a glance</h2>
+      <p class="lede">Each row is a field that appears on more than one card, each column a result. Select a field name to read the full entries. Rows that belong to a single card are listed under “One field in detail”.</p>
+      <ul class="cp-key" aria-label="Key">
+        <li>No mark: reported in the paper</li>
+        <li><span class="cp-mark filled" aria-hidden="true"></span>Filled from another paper</li>
+        <li><span class="cp-mark missing" aria-hidden="true"></span>Not reported</li>
+        <li><span class="cp-mark none" aria-hidden="true"></span>No such row on this card</li>
+        <li><span class="tier-dot" data-tier="A" aria-hidden="true"></span><span class="tier-dot" data-tier="V" aria-hidden="true"></span><span class="tier-dot" data-tier="T" aria-hidden="true"></span>Darker square: the claim reaches further</li>
+      </ul>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="All fields across all cards">
+        <table class="cp-matrix"><thead id="mx-head"></thead><tbody id="mx-body"></tbody></table>
+      </div>
+      <noscript><p>This page needs JavaScript. The same data is available as <a href="assets/cards/cards.json">JSON</a>.</p></noscript>
+    </div>
+  </section>
+
+  <section class="cp-panel" id="panel-field" role="tabpanel" aria-labelledby="tab-field" hidden>
+    <div class="wrap">
+      <div class="cp-one">
+        <ul class="cp-fields" id="field-list" aria-label="Fields"></ul>
+        <div>
+          <div class="cp-select"><label for="field-select">Field</label><select id="field-select"></select></div>
+          <h2 class="cp-field-title" id="field-title" tabindex="-1"></h2>
+          <div class="cp-rows" id="field-rows"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <ul class="colorkey" aria-label="What the colours on this site mean"><li><b>Colour key</b></li><li><i class="k-ceil"></i>Claim ceiling</li><li><i class="k-rep"></i>Reported</li><li><i class="k-fill"></i>Filled from another paper</li><li><i class="k-miss"></i>Not reported</li><li><span class="k-ramp" aria-hidden="true"><i style="background:var(--tier-a)"></i><i style="background:var(--tier-v)"></i><i style="background:var(--tier-t)"></i><i style="background:var(--tier-d)"></i></span>Darker means the claim reaches further (tiers A to D)</li></ul>
+  <p><strong>Decision-Process Cards: Rethinking How RL Claims Are Reported.</strong> Anvi Kohli, Vedant Khandelwal, Rishit Agrawal, Rahul Maity and Amit Sheth. Accepted at NeurIPS 2026 as a position paper.</p>
+  <p>The cards compared here were written by the Decision-Process Cards project from the cited papers. The original authors have not reviewed or endorsed them.</p>
+  <p><a href="index.html">Overview</a> &nbsp; <a href="why.html">Why</a> &nbsp; <a href="template.html">The card</a> &nbsp; <a href="examples.html">Worked examples</a> &nbsp; <a href="compare.html">Compare</a> &nbsp; <a href="neurips_arxiv_latest.pdf" target="_blank" rel="noopener">Paper (PDF)</a> &nbsp; <a href="assets/cards/cards.json">Cards as JSON</a> &nbsp; <a href="index.html#cite">Cite and share</a></p>
+</div></footer>
+
+<script>window.DPC_CARDS = window.DPC_CARDS || [];</script>
+<script src="assets/cards/instructgpt.js" onerror="void 0"></script>
+<script src="assets/cards/dpo.js" onerror="void 0"></script>
+<script src="assets/cards/deepseekmath.js" onerror="void 0"></script>
+<script src="assets/cards/deepseek-r1.js" onerror="void 0"></script>
+<script src="assets/cards/dapo.js" onerror="void 0"></script>
+<script src="assets/cards/agent-lightning.js" onerror="void 0"></script>
+<script src="assets/cards/reflexion.js" onerror="void 0"></script>
+<script>
+(function () {
+  'use strict';
+  var WORD = { reported: 'Reported', filled: 'Filled from another paper', missing: 'Not reported' };
+  var SHORT = { reported: 'Reported', filled: 'Filled', missing: 'Not reported' };
+  var CEIL = 'Claim ceiling';
+  function str(v) { return v == null ? '' : String(v); }
+  function arr(v) { return Array.isArray(v) ? v : []; }
+  function st(s) { s = str(s).toLowerCase(); return WORD[s] ? s : 'reported'; }
+  function firstSentence(s) { var m = str(s).match(/^.*?[.!?](\s|$)/); return (m ? m[0] : str(s)).trim(); }
+  function el(tag, attrs) {
+    var node = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k]; if (v == null || v === false) return;
+      if (k === 'class') node.className = v; else if (k === 'text') node.textContent = str(v); else node.setAttribute(k, v === true ? '' : v);
+    });
+    for (var i = 2; i < arguments.length; i++) { var c = arguments[i]; if (c == null || c === false) continue; node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }
+    return node;
+  }
+
+  var cards = arr(window.DPC_CARDS).filter(function (c) { return c && typeof c === 'object'; })
+    .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+  if (!cards.length) {
+    document.getElementById('mx-body').appendChild(el('tr', null, el('td', { text: 'No cards were found. Check that the assets/cards folder was published with the site, then reload.' })));
+    return;
+  }
+  document.getElementById('views').hidden = false;
+
+  function find(c, name) { return arr((c.after || {}).fields).filter(function (f) { return f && str(f.field).trim() === name; })[0]; }
+  var names = [];
+  cards.forEach(function (c) { arr((c.after || {}).fields).forEach(function (f) { var nm = f && str(f.field).trim(); if (nm && names.indexOf(nm) === -1) names.push(nm); }); });
+  /* fields that appear on more than one card first, in card order; single-card rows after */
+  var count = function (nm) { return cards.filter(function (c) { return find(c, nm); }).length; };
+  var fields = names.filter(function (nm) { return count(nm) > 1; }).concat(names.filter(function (nm) { return count(nm) === 1; }));
+  var all = fields.concat([CEIL]);
+  var shared = fields.filter(function (nm) { return count(nm) > 1; }).concat([CEIL]);
+  var current = fields.filter(function (x) { return /^reward/i.test(x); })[0] || fields[0];
+
+  /* ---------- views ---------- */
+  var tabs = [document.getElementById('tab-grid'), document.getElementById('tab-field')];
+  var panels = [document.getElementById('panel-grid'), document.getElementById('panel-field')];
+  function show(i, focus) {
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(i); setHash(); });
+    t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(1 - i, true); setHash(); } });
+  });
+  function slug(s) { return str(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function setHash() { try { history.replaceState(null, '', panels[1].hidden ? '#grid' : '#' + slug(current)); } catch (e) {} }
+
+  /* ---------- matrix ---------- */
+  var head = el('tr', null, el('th', { scope: 'col', text: 'Field' }));
+  cards.forEach(function (c) {
+    head.appendChild(el('th', { scope: 'col' }, el('i', { class: 'tier-dot', 'data-tier': str(c.tier), title: str(c.tierLabel), 'aria-hidden': 'true' }), el('a', { href: 'examples.html#' + str(c.id), text: str(c.method) }), c.paper && c.paper !== c.method ? el('small', { text: str(c.paper) }) : null));
+  });
+  document.getElementById('mx-head').appendChild(head);
+  var body = document.getElementById('mx-body');
+  shared.forEach(function (nm) {
+    var b = el('button', { type: 'button', text: nm });
+    b.addEventListener('click', function () { pick(nm); show(1); setHash(); document.getElementById('field-title').focus(); window.scrollTo(0, document.getElementById('views').offsetTop - 60); });
+    var tr = el('tr', { class: nm === CEIL ? 'cp-ceil' : null }, el('th', { scope: 'row' }, b));
+    cards.forEach(function (c) {
+      if (nm === CEIL) { tr.appendChild(el('td', { text: str((c.after || {}).ceiling) })); return; }
+      var f = find(c, nm);
+      if (!f) { tr.appendChild(el('td', { 'data-status': 'none' }, el('span', { class: 'cp-mark none', 'aria-hidden': 'true' }), el('span', { class: 'cp-sr', text: 'No such row on this card' }))); return; }
+      var s = st(f.status);
+      var txt = str(f.short) || firstSentence(f.entry), na = /^not applicable/i.test(txt);
+      tr.appendChild(el('td', { 'data-status': na ? 'na' : s }, s !== 'reported' ? el('span', { class: 'cp-mark ' + s, 'aria-hidden': 'true' }) : null, el('span', { class: 'cp-sr', text: WORD[s] + ': ' }), txt));
+    });
+    body.appendChild(tr);
+  });
+
+  /* ---------- one field ---------- */
+  var list = document.getElementById('field-list'), select = document.getElementById('field-select');
+  var title = document.getElementById('field-title'), rows = document.getElementById('field-rows');
+  var btns = {};
+  all.forEach(function (nm) {
+    var b = el('button', { type: 'button', 'aria-pressed': 'false', text: nm });
+    b.addEventListener('click', function () { pick(nm); setHash(); });
+    btns[nm] = b; list.appendChild(el('li', null, b));
+    select.appendChild(el('option', { value: nm, text: nm }));
+  });
+  select.addEventListener('change', function () { pick(select.value); setHash(); });
+
+  function pick(nm) {
+    current = nm;
+    Object.keys(btns).forEach(function (k) { btns[k].setAttribute('aria-pressed', k === nm ? 'true' : 'false'); });
+    select.value = nm; title.textContent = nm;
+    while (rows.firstChild) rows.removeChild(rows.firstChild);
+    cards.forEach(function (c) {
+      var a = c.after || {};
+      var who = el('div', { class: 'cp-who' }, el('a', { href: 'examples.html#' + str(c.id), text: str(c.method) }), el('small', { text: [c.paper !== c.method ? c.paper : '', c.cite].filter(Boolean).join(', ') }));
+      if (nm === CEIL) {
+        who.appendChild(el('span', { class: 'chip', text: str(c.tierLabel || c.tier) }));
+        var bl = el('ul', { class: 'cp-entry' }); arr(a.blocked).forEach(function (x) { bl.appendChild(el('li', { text: x })); });
+        rows.appendChild(el('div', { class: 'cp-row' }, who,
+          el('div', null, el('p', { class: 'cp-short', text: str(a.ceiling) }), el('p', { class: 'cp-entry', text: str(a.bounded) })),
+          el('div', { class: 'cp-cons' }, el('h4', { text: 'Readings the card does not support' }), bl)));
+        return;
+      }
+      var f = find(c, nm);
+      if (!f) { rows.appendChild(el('div', { class: 'cp-row' }, who, el('p', { class: 'cp-absent', text: 'This card has no row with this name.' }), el('div'))); return; }
+      var s = st(f.status);
+      who.appendChild(el('span', { class: 'status', 'data-status': s, text: SHORT[s] }));
+      rows.appendChild(el('div', { class: 'cp-row', 'data-status': s }, who,
+        el('div', null, f.short ? el('p', { class: 'cp-short', text: str(f.short) }) : null, el('p', { class: 'cp-entry', text: str(f.entry) }),
+          f.source ? el('p', { class: 'cp-src', text: (s === 'filled' ? 'From ' : s === 'missing' ? '' : 'Source: ') + str(f.source) }) : null),
+        f.consequence ? el('div', { class: 'cp-cons' }, el('h4', { text: 'What it means for the claim' }), el('p', { text: str(f.consequence) })) : el('div')));
+    });
+  }
+
+  function fromHash() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    var m = all.filter(function (nm) { return slug(nm) === h; })[0];
+    if (m) { pick(m); show(1); } else { pick(current); show(0); }
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>

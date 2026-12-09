@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://decision-process-cards.github.io/dpc-neurips-2026/assets/dpc.schema.json",
+  "title": "Decision-Process Card (machine-readable form, version 0.1)",
+  "description": "A machine-readable rendering of the blank Decision-Process Card in Appendix B of 'Decision-Process Cards: Rethinking How RL Claims Are Reported'. One card describes one RL or agentic claim. The paper defines the card and its fields; this JSON form (version 0.1) is published by the project website as a companion to it. A field that is not_applicable or not_reported caps the claim; it does not lower a paper's quality score.",
+  "type": "object",
+  "required": ["dpc_version", "claim", "tier", "fields", "claim_ceiling"],
+  "additionalProperties": true,
+  "properties": {
+    "dpc_version": { "const": "0.1" },
+    "paper": {
+      "type": "object",
+      "description": "The paper the claim comes from.",
+      "properties": {
+        "title": { "type": "string" },
+        "authors": { "type": "string" },
+        "url": { "type": "string" }
+      }
+    },
+    "card_author": {
+      "type": "string",
+      "description": "Who filled in the card: 'paper authors' for a card published with the paper, or the name of a third party for an audit card."
+    },
+    "claim": {
+      "type": "string",
+      "description": "The claim in one sentence (Appendix B, item 1)."
+    },
+    "tier": {
+      "enum": ["A", "V", "T", "D", "S"],
+      "description": "Claim tier (Table 2). A: response/preference alignment. V: RL with verifiable rewards (carries the A fields). T: tool/memory agent RL. D: deployed/adaptive agent (carries the T fields). S: search, memory, or in-context adaptation without a reward-driven update."
+    },
+    "stage_type": {
+      "type": "string",
+      "description": "Stage type (Table 3): reward-driven policy/control optimization; fixed-data preference optimization derived from regularized RL; search, memory, or sequence modeling without reward-driven policy updates; or non-RL comparator."
+    },
+    "fields": {
+      "type": "object",
+      "description": "One entry per Appendix B item that applies to the tier. Keys follow the item names.",
+      "properties": {
+        "claim_and_tier": { "$ref": "#/$defs/field", "description": "Item 1 [all]. The claim, its tier and stage type, and the strongest claim not being made." },
+        "policy_and_evaluation_scope": { "$ref": "#/$defs/field", "description": "Item 2 [all]. Which policy, controller, or decision rule changed, and on which evaluation or deployment distribution the improvement is claimed." },
+        "state_or_belief": { "$ref": "#/$defs/field", "description": "Item 3 [all; T, D: full trace]. Prompt and prefix only, or observation history, external state, memory, hidden user or task variables." },
+        "action_granularity_and_horizon": { "$ref": "#/$defs/field", "description": "Item 4 [all]. Token, response, tool call, plan, memory write, or termination; terminal, finite-horizon discounted, or otherwise limited objective." },
+        "reward_preference_verifier_or_cost": { "$ref": "#/$defs/field", "description": "Item 5 [A, V, T, D]. Source and the construct it targets; verifier definition and error risks; judge family, rubric, calibration and lineage shared with the policy." },
+        "data_provenance_and_reference_policy": { "$ref": "#/$defs/field", "description": "Item 6 [A, V]. Behavior or preference data source, reference policy, filtering, annotator or judge process." },
+        "prompt_task_support": { "$ref": "#/$defs/field", "description": "Item 7 [A, V, T, D, S]. Prompt or task distribution, strata, user or domain coverage, online query process." },
+        "response_trajectory_support": { "$ref": "#/$defs/field", "description": "Item 8 [A, V, T, D, S]. Logged rejected alternatives, base-policy pass@k or likelihood reachability, trajectory and tool-state coverage, unsupported-action flags." },
+        "rlvr_dynamics": { "$ref": "#/$defs/field", "description": "Item 9 [V]. Entropy and length dynamics, domain coverage, reward-hacking or verifier-failure cases observed." },
+        "environment_and_side_effects": { "$ref": "#/$defs/field", "description": "Item 10 [T, D]. Tool and action schema, environment version, reset and replay assumptions, off-policy trace reuse, side effects, cumulative costs." },
+        "search_or_memory_mechanism": { "$ref": "#/$defs/field", "description": "Item 11 [S]. Search operator or context-update rule, evaluator inside the loop, memory contents and lifetime, and an explicit statement that no reward-driven weight update occurred." },
+        "value_and_uncertainty": { "$ref": "#/$defs/field", "description": "Item 12 [extended]. Critic or baseline target, process or value model, reward or verifier uncertainty, calibration check." },
+        "model_interface": { "$ref": "#/$defs/field", "description": "Item 13 [extended, T]. Transition, observation, reward, or cost model; planning operator; rollout limits; model-bias check." },
+        "constraint_semantics": { "$ref": "#/$defs/field", "description": "Item 14 [T, D]. Expected cost, tail risk, chance or pathwise rule, state-conditional monitor, hard shield, or benchmark proxy." },
+        "adaptation_surface": { "$ref": "#/$defs/field", "description": "Item 15 [all; D: full]. What can change: context, memory, tool state, reward or judge model, adapters or weights; for persistent updates the privacy boundary, drift monitoring, evidence threshold, rollback trigger and target." }
+      },
+      "additionalProperties": { "$ref": "#/$defs/field" }
+    },
+    "claim_ceiling": {
+      "type": "string",
+      "description": "The strongest claim the reported fields support."
+    },
+    "overreads_blocked": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Item 16 [all]. Stronger readings of the result that the missing or not-applicable fields do not support."
+    }
+  },
+  "$defs": {
+    "status": {
+      "enum": ["reported", "not_applicable", "not_reported", "reported_elsewhere", "partial"],
+      "description": "reported: stated in the paper. not_applicable: the claim does not depend on this field. not_reported: the claim depends on it and it is absent, so it caps the claim. reported_elsewhere: audit cards only; the paper is silent and the value comes from another named source. partial: the field has parts with different statuses."
+    },
+    "field": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "$ref": "#/$defs/status" },
+        "value": { "type": "string", "description": "The entry, in one to three sentences." },
+        "evidence": { "type": "string", "description": "Where the value is stated: section, table, figure or appendix of the paper, or the other source." },
+        "consequence": { "type": "string", "description": "What the entry lets or stops a reader concluding." },
+        "parts": {
+          "type": "array",
+          "description": "Used when one field is reported in parts with different statuses.",
+          "items": {
+            "type": "object",
+            "required": ["aspect", "status"],
+            "properties": {
+              "aspect": { "type": "string" },
+              "status": { "$ref": "#/$defs/status" },
+              "value": { "type": "string" },
+              "evidence": { "type": "string" },
+              "consequence": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

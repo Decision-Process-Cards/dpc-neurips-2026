@@ -382,11 +382,15 @@ details.inst-fields>summary::-webkit-details-marker{display:none}
 .why-more{margin:var(--s6) 0 0}
 .cta{color:#fff!important}
 .site-nav a.btn-primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.poster-thumb{display:block;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 1px 0 rgba(13,19,38,.04),0 24px 48px -32px rgba(13,19,38,.45);transition:transform .2s,box-shadow .2s}
+.poster-thumb img{display:block;width:100%;height:auto}
+.poster-thumb:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(13,19,38,.04),0 30px 56px -30px rgba(13,19,38,.5)}
+.poster-alt{margin:var(--s4) 0 0;font-size:.95rem}
 </style>
 </head>
 <body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-nav"><div class="wrap"><a class="brand" href="index.html">Decision-Process Cards</a><nav aria-label="Primary"><a href="index.html" aria-current="page">Overview</a><a href="why.html">Why</a><a href="template.html">The card</a><a href="examples.html">Worked examples</a><a href="compare.html">Compare</a><a class="btn btn-small btn-primary" href="decision-process-cards-neurips-2026.pdf" target="_blank" rel="noopener">Read the paper</a></nav></div></header>
+<header class="site-nav"><div class="wrap"><a class="brand" href="index.html">Decision-Process Cards</a><nav aria-label="Primary"><a href="index.html" aria-current="page">Overview</a><a href="why.html">Why</a><a href="template.html">The card</a><a href="examples.html">Worked examples</a><a href="compare.html">Compare</a><a href="poster.html">Poster</a><a class="btn btn-small btn-primary" href="decision-process-cards-neurips-2026.pdf" target="_blank" rel="noopener">Read the paper</a></nav></div></header>
 
 <main id="main">
 
@@ -407,6 +411,7 @@ details.inst-fields>summary::-webkit-details-marker{display:none}
         <a class="hbtn hbtn-solid" href="decision-process-cards-neurips-2026.pdf" target="_blank" rel="noopener">Read the paper</a>
         <a class="hbtn" href="template.html">See the card</a>
         <a class="hbtn" href="examples.html">Worked examples</a>
+        <a class="hbtn" href="poster.html">View the poster</a>
       </div>
     </div>
 
@@ -591,6 +596,18 @@ details.inst-fields>summary::-webkit-details-marker{display:none}
   </div>
 </section>
 
+<section class="band" aria-labelledby="poster-h">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2 id="poster-h">The poster</h2>
+      <p class="lead">The whole argument on one page: the fields, the tiers, a worked GRPO and DAPO example, and how authors and reviewers use the card.</p>
+      <a class="cta" href="poster.html">View and zoom</a>
+      <p class="poster-alt"><a href="assets/poster/decision-process-cards-neurips-2026-poster.png" target="_blank" rel="noopener">Open the full-size image in a new tab</a></p>
+    </div>
+    <a class="poster-thumb" href="poster.html" aria-label="View the NeurIPS 2026 poster"><img src="assets/poster/poster-1200.webp" alt="The NeurIPS 2026 poster for Decision-Process Cards" width="1200" height="800" loading="lazy" decoding="async"></a>
+  </div>
+</section>
+
 <section class="band citeband" id="cite" aria-labelledby="cite-h">
   <div class="wrap split">
     <div class="split-head">
@@ -622,6 +639,7 @@ details.inst-fields>summary::-webkit-details-marker{display:none}
         <dl class="sharelist">
           <dt>This site</dt><dd><code id="share-url">https://decision-process-cards.github.io/dpc-neurips-2026/</code> <button type="button" class="linkbtn" data-copy="share-url" data-done="Link copied">Copy link</button></dd>
           <dt>The paper</dt><dd><a href="decision-process-cards-neurips-2026.pdf" target="_blank" rel="noopener">Open the PDF</a></dd>
+          <dt>The poster</dt><dd><a href="poster.html">Zoom in on this site</a>, or <a href="assets/poster/decision-process-cards-neurips-2026-poster.png" target="_blank" rel="noopener">open the image on its own</a></dd>
           <dt>One worked card</dt><dd>Each example has its own link, for instance <a href="examples.html#dpo">examples.html#dpo</a>.</dd>
           <dt>Contact</dt><dd>Anvi Kohli, <a href="mailto:anvikohli.work@gmail.com">anvikohli.work@gmail.com</a></dd>
           <dt>For tools and agents</dt><dd><a href="assets/cards/cards.json">All worked cards as JSON</a> and the <a href="assets/dpc.schema.json">card schema</a>.</dd>
@@ -648,7 +666,7 @@ details.inst-fields>summary::-webkit-details-marker{display:none}
   <p><strong>Decision-Process Cards: Rethinking How RL Claims Are Reported.</strong> Accepted at NeurIPS 2026 as a position paper.</p>
   <p>Anvi Kohli, Vedant Khandelwal, Rishit Agrawal, Rahul Maity, Amit Sheth. AI Institute, University of South Carolina; Indian AI Research Organization (IAIRO), India.</p>
   <p>Contact: Anvi Kohli, <a href="mailto:anvikohli.work@gmail.com">anvikohli.work@gmail.com</a></p>
-  <p class="links"><a href="index.html">Overview</a><a href="why.html">Why</a><a href="template.html">The card</a><a href="examples.html">Worked examples</a><a href="compare.html">Compare</a><a href="decision-process-cards-neurips-2026.pdf" target="_blank" rel="noopener">Paper (PDF)</a><a href="index.html#cite">Cite and share</a></p>
+  <p class="links"><a href="index.html">Overview</a><a href="why.html">Why</a><a href="template.html">The card</a><a href="examples.html">Worked examples</a><a href="compare.html">Compare</a><a href="poster.html">Poster</a><a href="decision-process-cards-neurips-2026.pdf" target="_blank" rel="noopener">Paper (PDF)</a><a href="index.html#cite">Cite and share</a></p>
 </div></footer>
 
 <script>

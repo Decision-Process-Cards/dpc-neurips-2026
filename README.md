@@ -6,6 +6,7 @@ accepted at NeurIPS 2026 as a position paper.
 
 - Site: https://decision-process-cards.github.io/dpc-neurips-2026/
 - Paper: [decision-process-cards-neurips-2026.pdf](decision-process-cards-neurips-2026.pdf)
+- Poster: [poster.html](https://decision-process-cards.github.io/dpc-neurips-2026/poster.html) (zoomable), or the image [decision-process-cards-neurips-2026-poster.png](assets/poster/decision-process-cards-neurips-2026-poster.png)
 - Contact: Anvi Kohli, anvikohli.work@gmail.com
 
 ## Pages
@@ -17,12 +18,14 @@ accepted at NeurIPS 2026 as a position paper.
 | `template.html` | The card: ten fields, tiers, stage test, blank card (Markdown, LaTeX, JSON), FAQ |
 | `examples.html` | Seven worked cards, each with excerpts from the source paper |
 | `compare.html` | One field read across all seven worked cards |
+| `poster.html` | The NeurIPS 2026 poster in a zoomable viewer, with links to open or download the full-size image |
 
 ## Assets
 
 - `assets/site.css`, `assets/logo.svg`: shared style and logo.
 - `assets/cards/*.js`: the worked cards, one file per method. `assets/cards/cards.json` is the same data in the JSON form described by `assets/dpc.schema.json`.
 - `assets/shots/`: highlighted excerpts from the source papers, with `manifest.js`.
+- `assets/poster/`: the poster at full size (PNG, 3456 × 2304) and as WebP at 1200 px, 2000 px and full size for the viewer.
 
 ## Updating the cards
 

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster: Decision-Process Cards at NeurIPS 2026</title>
+<meta name="description" content="The NeurIPS 2026 poster for Decision-Process Cards: Rethinking How RL Claims Are Reported. Zoom into any panel on this page, or open the poster full size in its own tab.">
+<meta property="og:title" content="Poster: Decision-Process Cards at NeurIPS 2026">
+<meta property="og:image" content="https://decision-process-cards.github.io/dpc-neurips-2026/assets/poster/poster-1200.webp">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" as="image" href="assets/poster/poster-2000.webp">
+<style>
+  a { color: var(--blue); }
+  .site-nav a:not(.btn), .site-footer a { color: inherit; }
+  .site-nav a.btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  .ps-band { padding-block: var(--s7) var(--s6); }
+  .ps-band h1 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); max-width: 18ch; margin: 0 0 var(--s3); }
+  .ps-band .tagline { font-weight: 500; margin: 0; }
+
+  .ps-main { padding-block: var(--s6) var(--s8); }
+  .ps-actions { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin: 0 0 var(--s5); }
+  .ps-actions .ps-note { color: var(--ink-2); font-size: 0.95rem; margin: 0; }
+
+  /* the viewer */
+  .pv-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 1px 0 rgba(13,19,38,.04), 0 24px 48px -32px rgba(13,19,38,.45); }
+  .pv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .pv-bar button { font: inherit; font-size: 0.95rem; font-weight: 600; min-width: 44px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; }
+  .pv-bar button:disabled { color: #A3ABC2; cursor: default; }
+  @media (hover: hover) and (pointer: fine) { .pv-bar button:not(:disabled):hover { border-color: var(--ink); } }
+  .pv-bar .pv-sym { font-size: 1.25rem; line-height: 1; padding: 0; }
+  .pv-level { min-width: 4.2em; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.95rem; }
+  .pv-spacer { flex: 1; }
+  .pv-help { font-size: 0.875rem; color: var(--ink-2); margin: 0 var(--s2); }
+
+  .pv { position: relative; overflow: hidden; width: 100%; aspect-ratio: 3 / 2; max-height: calc(100vh - var(--nav-h) - 120px); max-height: calc(100svh - var(--nav-h) - 120px); min-height: 220px; background: #E4E8F2; cursor: zoom-in; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
+  .pv:focus-visible { box-shadow: inset 0 0 0 3px var(--blue); }
+  .pv.is-zoomed { cursor: grab; touch-action: none; }
+  .pv.is-dragging { cursor: grabbing; }
+  .pv img { position: absolute; left: 0; top: 0; width: 3456px; height: 2304px; max-width: none; transform-origin: 0 0; -webkit-user-drag: none; user-select: none; pointer-events: none; background: #fff; box-shadow: 0 2px 18px rgba(13,19,38,.18); }
+  .pv:not(.is-ready) img { visibility: hidden; }
+  .pv.is-moving img { will-change: transform; }
+  .pv-hint { position: absolute; left: 50%; bottom: var(--s4); transform: translateX(-50%); background: rgba(13,19,38,.86); color: #fff; font-size: 0.9rem; font-weight: 500; padding: 8px 14px; border-radius: 10px; pointer-events: none; opacity: 0; transition: opacity .2s; white-space: nowrap; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
+  .pv-hint.is-on { opacity: 1; }
+
+  /* full screen, native or CSS fallback (iPhone has no element full screen) */
+  .pv-wrap:fullscreen { display: flex; flex-direction: column; border-radius: 0; border: 0; background: #1B2033; }
+  .pv-wrap:-webkit-full-screen { display: flex; flex-direction: column; border-radius: 0; border: 0; background: #1B2033; }
+  .pv-wrap.is-max { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; border-radius: 0; border: 0; background: #1B2033; }
+  .pv-wrap:fullscreen .pv, .pv-wrap.is-max .pv { flex: 1; aspect-ratio: auto; max-height: none; background: #1B2033; }
+  .pv-wrap:-webkit-full-screen .pv { flex: 1; aspect-ratio: auto; max-height: none; background: #1B2033; }
+  html.pv-lock, html.pv-lock body { overflow: hidden; }
+
+  .ps-help-line { color: var(--ink-2); font-size: 0.95rem; margin: var(--s3) 0 0; }
+
+  /* below the viewer */
+  .ps-below { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s8); margin-top: var(--s8); }
+  .ps-below h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin: 0 0 var(--s4); }
+  .ps-map { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .ps-map li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+  .ps-map b { font-weight: 600; }
+  .ps-map span { color: var(--ink-2); }
+  .ps-side p { margin: 0 0 var(--s4); line-height: 1.6; }
+  .ps-side dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s2) var(--s4); }
+  .ps-side dt { font-weight: 600; }
+  .ps-side dd { margin: 0; overflow-wrap: anywhere; }
+
+  @media (max-width: 900px) {
+    .ps-below { grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
+    .ps-map li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+  @media (max-width: 600px) {
+    .pv-help { display: none; }
+    .pv { min-height: 0; }
+    .pv-bar { gap: 6px; padding: 6px 8px; }
+    .pv-bar button { min-width: 40px; padding: 0 10px; font-size: 0.9rem; }
+    .pv-level { min-width: 3.4em; font-size: 0.9rem; }
+    .ps-actions .btn { min-height: 42px; }
+  }
+  @media print {
+    .pv-bar, .ps-actions, .ps-help-line, .pv-hint { display: none !important; }
+    .pv { aspect-ratio: auto; max-height: none; overflow: visible; background: none; }
+    .pv img { position: static; width: 100% !important; height: auto !important; transform: none !important; visibility: visible !important; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav"><div class="wrap"><a class="brand" href="index.html">Decision-Process Cards</a><nav aria-label="Primary"><a href="index.html">Overview</a><a href="why.html">Why</a><a href="template.html">The card</a><a href="examples.html">Worked examples</a><a href="compare.html">Compare</a><a href="poster.html" aria-current="page">Poster</a><a class="btn btn-small btn-primary" href="decision-process-cards-neurips-2026.pdf" target="_blank" rel="noopener">Read the paper</a></nav></div></header>
+
+<main id="main">
+  <section class="on-blue ps-band">
+    <div class="wrap">
+      <h1>The poster</h1>
+      <p class="tagline">NeurIPS 2026. Zoom into any panel here, or open it full size in its own tab.</p>
+    </div>
+  </section>
+
+  <section class="ps-main" aria-label="Poster">
+    <div class="wrap">
+      <div class="ps-actions">
+        <a class="btn btn-primary" href="assets/poster/decision-process-cards-neurips-2026-poster.png" target="_blank" rel="noopener">Open full size in a new tab</a>
+        <a class="btn btn-ghost" href="assets/poster/decision-process-cards-neurips-2026-poster.png" download="decision-process-cards-neurips-2026-poster.png">Download (PNG, 3456 × 2304)</a>
+        <a class="btn btn-ghost" href="decision-process-cards-neurips-2026.pdf" target="_blank" rel="noopener">Read the paper</a>
+      </div>
+
+      <div class="pv-wrap" id="pv-wrap">
+        <div class="pv-bar" role="toolbar" aria-label="Poster zoom controls" hidden id="pv-bar">
+          <button type="button" class="pv-sym" id="pv-out" aria-label="Zoom out">&minus;</button>
+          <span class="pv-level" id="pv-level" aria-live="polite">100%</span>
+          <button type="button" class="pv-sym" id="pv-in" aria-label="Zoom in">+</button>
+          <button type="button" id="pv-fit">Fit</button>
+          <span class="pv-help" id="pv-helptext">Scroll or pinch to zoom, drag to move</span>
+          <span class="pv-spacer"></span>
+          <button type="button" id="pv-full">Full screen</button>
+        </div>
+        <div class="pv" id="pv" tabindex="0" role="img" aria-roledescription="zoomable image" aria-label="Poster for Decision-Process Cards: Rethinking How RL Claims Are Reported, NeurIPS 2026. Use plus and minus to zoom, arrow keys to move, and 0 to fit.">
+          <img id="pv-img" src="assets/poster/poster-2000.webp" width="3456" height="2304" alt="" draggable="false" decoding="async">
+          <noscript><a href="assets/poster/decision-process-cards-neurips-2026-poster.png"><img src="assets/poster/poster-2000.webp" alt="The NeurIPS 2026 poster for Decision-Process Cards" style="position:static;width:100%;height:auto;visibility:visible"></a></noscript>
+          <div class="pv-hint" id="pv-hint" aria-hidden="true">Click the poster first, then scroll to zoom</div>
+        </div>
+      </div>
+      <p class="ps-help-line">On a phone or tablet: pinch to zoom, drag to move, double-tap to zoom in or back out. On a computer: click the poster, then scroll to zoom and drag to move; double-click zooms in. Keys: + and − to zoom, arrows to move, 0 to fit.</p>
+
+      <div class="ps-below">
+        <section aria-labelledby="map-h">
+          <h2 id="map-h">What is on the poster</h2>
+          <ul class="ps-map">
+            <li><b><a href="why.html">Motivation and research gaps</a></b><span>Why reward gains alone do not identify the decision process, and five diagnostic questions.</span></li>
+            <li><b><a href="template.html#fields">The card's fields</a></b><span>What each field asks an author to report, and the overread it prevents.</span></li>
+            <li><b><a href="template.html#tiers">Tiered requirements</a></b><span>Which fields each claim tier needs, from preference fitting to deployed agents.</span></li>
+            <li><b><a href="template.html#stage">Stage-level distinctions</a></b><span>Reward-driven policy updates, fixed-data preference fitting, and search, memory or sequence models.</span></li>
+            <li><b><a href="examples.html#deepseekmath">Worked example: GRPO and DAPO</a></b><span>What the card exposes for verifiable-reward RL, and the overreads it blocks.</span></li>
+            <li><b><a href="examples.html#dpo">Other examples: DPO and tool agents</a></b><span>Fixed-data preference alignment and trace-level agent policy improvement.</span></li>
+            <li><b><a href="template.html#review">How to use the card</a></b><span>For authors and reviewers: pick the tier, fill the fields, enforce the ceiling.</span></li>
+          </ul>
+        </section>
+        <aside class="ps-side" aria-labelledby="side-h">
+          <h2 id="side-h">Share the poster</h2>
+          <p>Link to this page to let people zoom in on the site, or link straight to the image to open it on its own.</p>
+          <dl>
+            <dt>This page</dt><dd><a href="poster.html">decision-process-cards.github.io/dpc-neurips-2026/poster.html</a></dd>
+            <dt>The image</dt><dd><a href="assets/poster/decision-process-cards-neurips-2026-poster.png" target="_blank" rel="noopener">decision-process-cards-neurips-2026-poster.png</a></dd>
+            <dt>Contact</dt><dd>Anvi Kohli, <a href="mailto:anvikohli.work@gmail.com">anvikohli.work@gmail.com</a></dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <ul class="affil" aria-label="Venue and affiliations">
+    <li class="affil-venue"><img src="assets/affiliations/neurips.svg" alt="NeurIPS 2026" width="103" height="46"></li>
+    <li><img src="assets/affiliations/aiisc.png" alt="" width="41" height="40"><span>Artificial Intelligence Institute<br>(AIISC)</span></li>
+    <li class="affil-usc"><img src="assets/affiliations/usc.svg" alt="University of South Carolina" width="171" height="34"></li>
+    <li><img src="assets/affiliations/iairo.png" alt="" width="40" height="40"><span>Indian AI Research<br>Organization (IAIRO)</span></li>
+  </ul>
+  <p><strong>Decision-Process Cards: Rethinking How RL Claims Are Reported.</strong> Anvi Kohli, Vedant Khandelwal, Rishit Agrawal, Rahul Maity and Amit Sheth. Accepted at NeurIPS 2026 as a position paper.</p>
+  <p>Contact: Anvi Kohli, <a href="mailto:anvikohli.work@gmail.com">anvikohli.work@gmail.com</a></p>
+  <p><a href="index.html">Overview</a> &nbsp; <a href="why.html">Why</a> &nbsp; <a href="template.html">The card</a> &nbsp; <a href="examples.html">Worked examples</a> &nbsp; <a href="compare.html">Compare</a> &nbsp; <a href="poster.html">Poster</a> &nbsp; <a href="decision-process-cards-neurips-2026.pdf" target="_blank" rel="noopener">Paper (PDF)</a> &nbsp; <a href="index.html#cite">Cite and share</a></p>
+</div></footer>
+
+<script>
+(function () {
+  'use strict';
+  var IW = 3456, IH = 2304, FULL = 'assets/poster/poster-full.webp';
+  var vp = document.getElementById('pv'), img = document.getElementById('pv-img'), wrap = document.getElementById('pv-wrap');
+  var bar = document.getElementById('pv-bar'), level = document.getElementById('pv-level'), hint = document.getElementById('pv-hint');
+  var inBtn = document.getElementById('pv-in'), outBtn = document.getElementById('pv-out'), fitBtn = document.getElementById('pv-fit'), fullBtn = document.getElementById('pv-full');
+  var helpText = document.getElementById('pv-helptext');
+  var z = 1, x = 0, y = 0, fitZ = 1, maxZ = 2, last = { w: 0, h: 0 }, moveTimer = 0;
+  bar.hidden = false;
+  if (window.matchMedia && matchMedia('(pointer: coarse)').matches) helpText.textContent = 'Pinch to zoom, drag to move';
+
+  function size() { return { w: vp.clientWidth, h: vp.clientHeight }; }
+  function clamp() {
+    var s = size(), w = IW * z, h = IH * z;
+    x = w <= s.w ? (s.w - w) / 2 : Math.min(0, Math.max(s.w - w, x));
+    y = h <= s.h ? (s.h - h) / 2 : Math.min(0, Math.max(s.h - h, y));
+  }
+  function apply(anim) {
+    clamp();
+    img.style.transition = anim ? 'transform .24s cubic-bezier(.2,.8,.2,1)' : 'none';
+    img.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + z + ')';
+    level.textContent = Math.round(z / fitZ * 100) + '%';
+    var zoomed = z > fitZ * 1.01;
+    vp.classList.toggle('is-zoomed', zoomed);
+    outBtn.disabled = !zoomed; fitBtn.disabled = !zoomed; inBtn.disabled = z >= maxZ * 0.999;
+    vp.classList.add('is-moving'); clearTimeout(moveTimer);
+    moveTimer = setTimeout(function () { vp.classList.remove('is-moving'); }, 260);
+  }
+  function limits(s) { fitZ = Math.min(s.w / IW, s.h / IH); maxZ = Math.max(1.5, fitZ * 8); }
+  function fit(anim) {
+    var s = size(); if (!s.w || !s.h) return;
+    limits(s); z = fitZ; last = s; apply(anim);
+  }
+  function zoomAt(nz, cx, cy, anim) {
+    nz = Math.max(fitZ, Math.min(maxZ, nz));
+    var k = nz / z; x = cx - (cx - x) * k; y = cy - (cy - y) * k; z = nz; apply(anim);
+  }
+  function zoomCentre(f) { var s = size(); zoomAt(z * f, s.w / 2, s.h / 2, true); }
+  function relayout() {
+    var s = size(); if (!s.w || !s.h) return;
+    if (!last.w) { fit(false); return; }
+    var r = z / fitZ, icx = (last.w / 2 - x) / z, icy = (last.h / 2 - y) / z;
+    limits(s); z = Math.max(fitZ, Math.min(maxZ, fitZ * r));
+    x = s.w / 2 - icx * z; y = s.h / 2 - icy * z; last = s; apply(false);
+  }
+
+  /* hint for a plain scroll over the poster before it is selected */
+  var hintTimer = 0;
+  function showHint(text) {
+    hint.textContent = text; hint.classList.add('is-on'); clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () { hint.classList.remove('is-on'); }, 1600);
+  }
+  function active() { return document.activeElement === vp || isFull(); }
+
+  vp.addEventListener('wheel', function (e) {
+    if (!(e.ctrlKey || e.metaKey || active())) {
+      showHint(/Mac/.test(navigator.platform) ? 'Click the poster first, then scroll to zoom (or pinch)' : 'Click the poster first, then scroll to zoom');
+      return;
+    }
+    e.preventDefault();
+    var r = vp.getBoundingClientRect(), dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+    zoomAt(z * Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0022)), e.clientX - r.left, e.clientY - r.top, false);
+  }, { passive: false });
+
+  /* drag, pinch, double tap */
+  var pts = new Map(), start = null, moved = false, lastTap = { t: 0, x: 0, y: 0 };
+  function rel(e) { var r = vp.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function begin() {
+    var a = Array.from(pts.values());
+    if (a.length === 1) start = { mode: 'pan', px: a[0].x, py: a[0].y, x: x, y: y };
+    else if (a.length >= 2) {
+      var p = a[0], q = a[1];
+      start = { mode: 'pinch', d: Math.hypot(p.x - q.x, p.y - q.y) || 1, mx: (p.x + q.x) / 2, my: (p.y + q.y) / 2, z: z, x: x, y: y };
+    }
+  }
+  vp.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (document.activeElement !== vp) vp.focus({ preventScroll: true });
+    try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+    pts.set(e.pointerId, rel(e)); moved = false; begin();
+    if (vp.classList.contains('is-zoomed')) vp.classList.add('is-dragging');
+  });
+  vp.addEventListener('pointermove', function (e) {
+    if (!pts.has(e.pointerId) || !start) return;
+    pts.set(e.pointerId, rel(e));
+    var a = Array.from(pts.values());
+    if (start.mode === 'pan' && a.length === 1) {
+      var dx = a[0].x - start.px, dy = a[0].y - start.py;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      if (z > fitZ * 1.01) { x = start.x + dx; y = start.y + dy; apply(false); }
+    } else if (start.mode === 'pinch' && a.length >= 2) {
+      var p = a[0], q = a[1], d = Math.hypot(p.x - q.x, p.y - q.y), mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
+      var nz = Math.max(fitZ, Math.min(maxZ, start.z * d / start.d)), k = nz / start.z;
+      x = mx - (start.mx - start.x) * k; y = my - (start.my - start.y) * k; z = nz; moved = true; apply(false);
+    }
+  });
+  function toggleZoom(cx, cy) { if (z < fitZ * 2.4) zoomAt(fitZ * 3, cx, cy, true); else fit(true); }
+  function end(e) {
+    if (!pts.has(e.pointerId)) return;
+    var p = pts.get(e.pointerId); pts.delete(e.pointerId);
+    if (pts.size) { begin(); return; }
+    vp.classList.remove('is-dragging'); start = null;
+    if (e.type === 'pointerup' && !moved && e.pointerType !== 'mouse') {
+      var now = Date.now();
+      if (now - lastTap.t < 320 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 30) { toggleZoom(p.x, p.y); lastTap.t = 0; }
+      else lastTap = { t: now, x: p.x, y: p.y };
+    }
+  }
+  vp.addEventListener('pointerup', end);
+  vp.addEventListener('pointercancel', end);
+  vp.addEventListener('dblclick', function (e) { var p = rel(e); toggleZoom(p.x, p.y); });
+  /* Safari trackpad pinch */
+  var gz = 1;
+  vp.addEventListener('gesturestart', function (e) { e.preventDefault(); gz = z; });
+  vp.addEventListener('gesturechange', function (e) { e.preventDefault(); var r = vp.getBoundingClientRect(); zoomAt(gz * e.scale, e.clientX - r.left, e.clientY - r.top, false); });
+
+  vp.addEventListener('keydown', function (e) {
+    var k = e.key, step = 80, zoomed = z > fitZ * 1.01;
+    if (k === '+' || k === '=') zoomCentre(1.5);
+    else if (k === '-' || k === '_') zoomCentre(1 / 1.5);
+    else if (k === '0') fit(true);
+    else if (zoomed && k === 'ArrowLeft') { x += step; apply(true); }
+    else if (zoomed && k === 'ArrowRight') { x -= step; apply(true); }
+    else if (zoomed && k === 'ArrowUp') { y += step; apply(true); }
+    else if (zoomed && k === 'ArrowDown') { y -= step; apply(true); }
+    else return;
+    e.preventDefault();
+  });
+
+  inBtn.addEventListener('click', function () { zoomCentre(1.6); });
+  outBtn.addEventListener('click', function () { zoomCentre(1 / 1.6); });
+  fitBtn.addEventListener('click', function () { fit(true); });
+
+  /* full screen: native where supported, a fixed overlay otherwise */
+  function nativeFull() { return document.fullscreenElement === wrap || document.webkitFullscreenElement === wrap; }
+  function isFull() { return nativeFull() || wrap.classList.contains('is-max'); }
+  function afterFull() {
+    fullBtn.textContent = isFull() ? 'Close' : 'Full screen';
+    requestAnimationFrame(function () { fit(false); if (isFull()) vp.focus({ preventScroll: true }); });
+  }
+  function overlay(on) { wrap.classList.toggle('is-max', on); document.documentElement.classList.toggle('pv-lock', on); afterFull(); }
+  fullBtn.addEventListener('click', function () {
+    if (nativeFull()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    if (wrap.classList.contains('is-max')) { overlay(false); return; }
+    var req = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+    if (!req) { overlay(true); return; }
+    try { var r = req.call(wrap); if (r && r.catch) r.catch(function () { overlay(true); }); } catch (err) { overlay(true); }
+  });
+  document.addEventListener('fullscreenchange', afterFull);
+  document.addEventListener('webkitfullscreenchange', afterFull);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('is-max')) overlay(false); });
+
+  if (window.ResizeObserver) new ResizeObserver(relayout).observe(vp);
+  else window.addEventListener('resize', relayout);
+  fit(false);
+  vp.classList.add('is-ready');
+
+  /* sharper image for zooming: load the full-resolution version once the page has settled */
+  function upgrade() {
+    var hi = new Image(); hi.src = FULL;
+    (hi.decode ? hi.decode() : Promise.resolve()).then(function () { img.src = FULL; }, function () {});
+  }
+  if (document.readyState === 'complete') setTimeout(upgrade, 300);
+  else window.addEventListener('load', function () { setTimeout(upgrade, 300); });
+})();
+</script>
+</body>
+</html>

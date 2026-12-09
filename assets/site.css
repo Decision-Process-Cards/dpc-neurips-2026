@@ -514,3 +514,11 @@ a { color: var(--blue); }
 .affil-hero { margin-top: var(--s2); }
 @media (max-width: 520px) { .affil { gap: var(--s3) var(--s5); padding: var(--s3) var(--s4); } .affil img { height: 34px; } .affil .affil-usc img { height: 28px; } }
 @media print { .affil { padding: 0; } }
+
+/* ---------- venue ---------- */
+.affil .affil-venue { padding-right: var(--s5); border-right: 1px solid var(--line, #D5DBEC); }
+.site-footer .affil .affil-venue { border-right-color: #D5DBEC; }
+.affil .affil-venue img { height: 46px; }
+.venue-badge { display: inline-flex !important; align-items: center; gap: var(--s3); background: #fff; color: var(--ink) !important; font-weight: 600; padding: 6px var(--s4) 6px var(--s3); border-radius: 14px; }
+.venue-badge img { display: block; height: 42px; width: auto; }
+@media (max-width: 520px) { .affil .affil-venue { border-right: 0; padding-right: 0; } .venue-badge { font-size: 0.875rem; } .venue-badge img { height: 36px; } }
